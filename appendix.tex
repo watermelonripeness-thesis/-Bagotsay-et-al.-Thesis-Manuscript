@@ -86,17 +86,17 @@
 \includegraphics[width=0.980\linewidth,height=.66\textheight,keepaspectratio]{\detokenize{figures/appendix-A10-1.png}}\par}
 \end{figure}
 
-\thesisappendix{B}{Acoustic Feature Definitions and Specifications}
+\begingroup\setstretch{1}\thesisappendix{B}{Acoustic Feature Definitions and Specifications}
 
 \FloatBarrier
 \appendixexhibit{table}{B1}{Acoustic Feature Definitions and Specifications}
 \begingroup
-\small
+\footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.00}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.45000\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.20600\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.34400\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.45000\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Feature Name}} & {\bfseries \textbf{Description}} & {\bfseries \textbf{Specification /\allowbreak{} Formula}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
@@ -140,7 +140,7 @@ mfcc13\_\allowbreak{}std & Variation of this detail within the thump window. & \
 \end{longtable}
 \endgroup
 
-\textit{Note.} \(S(k)\) is the magnitude of frequency bin \(k\), \(f(k)\) is its frequency in hertz, \(x(n)\) is the \(n\)-th sample of a frame, \(N\) is the number of samples per frame, and \(T\) is the number of frames in the thump window. The MFCC of frame \(t\) is computed as
+\textit{Note.} \(S(k)\) is the magnitude of frequency bin \(k\), \(f(k)\) is its frequency in hertz, \(x(n)\) is the \(n\)-th sample of a frame, \(N\) is the number of samples per frame, and \(T\) is the number of frames in the thump window. The MFCC of frame \(t\) is computed as\endgroup
 
 \thesisappendix{C}{Acoustic Model Training and Validation Results}
 
@@ -342,12 +342,13 @@ K-Nearest Neighbors & Without aug. & 0.967 & 0.967 & 0.967 & 0.967 & 0.967 & 0.9
 \end{landscape}
 
 \FloatBarrier
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
 \begin{landscape}
 \appendixexhibit{table}{E2}{Per-Sample Inference Time in Milliseconds of Image Preprocessing, Image Inference, Acoustic DSP \& Decision Tree, and Fused Decision, (46 Attempts, 43 Watermelons)}
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.12}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.05907\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19368\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16209\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16071\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13462\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13187\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15797\linewidth-2\tabcolsep\relax}}
@@ -381,6 +382,7 @@ K-Nearest Neighbors & Without aug. & 0.967 & 0.967 & 0.967 & 0.967 & 0.967 & 0.9
 20 & 1,728.191 ms & 15,218.783 ms & 16,946.975 ms & 6.529 ms & 0.070 ms & 16,953.574 ms \\
 21 & 1,722.102 ms & 15,226.186 ms & 16,948.287 ms & 6.508 ms & 0.062 ms & 16,954.857 ms \\
 22 & 1,723.941 ms & 15,189.547 ms & 16,913.488 ms & 6.517 ms & 0.056 ms & 16,920.062 ms \\
+\pagebreak[4]
 23 & 1,713.019 ms & 15,154.438 ms & 16,867.457 ms & 6.466 ms & 0.060 ms & 16,873.984 ms \\
 24 & 1,721.554 ms & 15,223.553 ms & 16,945.107 ms & 5.330 ms & 0.057 ms & 16,950.494 ms \\
 25 & 1,713.506 ms & 15,144.998 ms & 16,858.504 ms & 6.519 ms & 0.057 ms & 16,865.080 ms \\
@@ -409,13 +411,14 @@ K-Nearest Neighbors & Without aug. & 0.967 & 0.967 & 0.967 & 0.967 & 0.967 & 0.9
 \end{longtable}
 \endgroup
 \end{landscape}
+\restoregeometry
 
-\FloatBarrier
+\clearpage
 \appendixexhibit{table}{E3}{Signal-to-Noise Ratio When the Device Is Off the Watermelon (25 Trials)}
 \begingroup
-\footnotesize
+\small
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.25}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep\relax}}
@@ -456,12 +459,12 @@ K-Nearest Neighbors & Without aug. & 0.967 & 0.967 & 0.967 & 0.967 & 0.967 & 0.9
 \end{longtable}
 \endgroup
 
-\FloatBarrier
+\clearpage
 \appendixexhibit{table}{E4}{Signal-to-Noise Ratio When the Device Is On the Watermelon (25 Trials)}
 \begingroup
-\footnotesize
+\small
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.25}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep\relax}}
@@ -2263,50 +2266,58 @@ Department Head &  \\
 \includepdf[pages=-,noautoscale,pagecommand={\thispagestyle{empty}}]{figures/appendix-f-responses.pdf}
 
 \clearpage
-\FloatBarrier\begin{landscape}
+\FloatBarrier
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
 \appendixexhibit{table}{F1}{System Usability Scale Tally per Questions}
 \begingroup
-\footnotesize
+\setstretch{1}\fontsize{10}{11.6}\selectfont
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.125pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\centering\arraybackslash}p{\dimexpr 0.08446\linewidth-2\tabcolsep-2.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.35618\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.09058\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.08201\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.10404\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.09302\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.11628\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.07344\linewidth-2\tabcolsep-1.125pt\relax}|}
-\hline
-\cellcolor[HTML]{CFE2F3}{\bfseries Number} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.35618\linewidth-2\tabcolsep-1.125pt\relax}|}{\cellcolor[HTML]{CFE2F3}{\bfseries Questions}} & \cellcolor[HTML]{CFE2F3}{\bfseries 1} & \cellcolor[HTML]{CFE2F3}{\bfseries 2} & \cellcolor[HTML]{CFE2F3}{\bfseries 3} & \cellcolor[HTML]{CFE2F3}{\bfseries 4} & \cellcolor[HTML]{CFE2F3}{\bfseries 5} & \cellcolor[HTML]{CFE2F3}{\bfseries Total Row} \\
-\cline{3-7}
-\endfirsthead
-\hline
-\cellcolor[HTML]{CFE2F3}{\bfseries Number} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.35618\linewidth-2\tabcolsep-1.125pt\relax}|}{\cellcolor[HTML]{CFE2F3}{\bfseries Questions}} & \cellcolor[HTML]{CFE2F3}{\bfseries 1} & \cellcolor[HTML]{CFE2F3}{\bfseries 2} & \cellcolor[HTML]{CFE2F3}{\bfseries 3} & \cellcolor[HTML]{CFE2F3}{\bfseries 4} & \cellcolor[HTML]{CFE2F3}{\bfseries 5} & \cellcolor[HTML]{CFE2F3}{\bfseries Total Row} \\
-\cline{3-7}
-\endhead
-\multicolumn{1}{|>{\raggedright\arraybackslash}p{\dimexpr 0.08446\linewidth-2\tabcolsep-2.25pt\relax}|}{\cellcolor[HTML]{CFE2F3}} & \cellcolor[HTML]{CFE2F3} & \cellcolor[HTML]{F4CCCC}Strongly Disagree & \cellcolor[HTML]{FCE5CD}Disagree & \cellcolor[HTML]{CCCCCC}Neither Agree nor Disagree & \cellcolor[HTML]{FFE599}Agree & \cellcolor[HTML]{B6D7A8}Strongly Agree & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.07344\linewidth-2\tabcolsep-1.125pt\relax}|}{\cellcolor[HTML]{CFE2F3}} \\
-\hline
+\renewcommand{\arraystretch}{1.08}
+\noindent\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.47\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\rowcolor[HTML]{CFE2F3}
+\textbf{Number} & \textbf{Questions} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{Total Row} \\
+ & & \cellcolor[HTML]{F4CCCC}Strongly Disagree & \cellcolor[HTML]{FCE5CD}Disagree & \cellcolor[HTML]{CCCCCC}Neither Agree nor Disagree & \cellcolor[HTML]{FFE599}Agree & \cellcolor[HTML]{B6D7A8}Strongly Agree & \\
+\midrule
 1 & I think that I would like to use this system frequently. \textit{(Sa akong hunahuna, gusto nako nga gamiton kanunay kini nga sistema.)} & 0 & 0 & 5 & 15 & 0 & 20 \\
-\hline
+\midrule
 2 & I found the system unnecessarily complex. \textit{(Para nako, mas komplikado ang sistema kaysa gikinahanglan.)} & 3 & 17 & 0 & 0 & 0 & 20 \\
-\hline
+\midrule
 3 & I thought the system was easy to use. \textit{(Para nako, sayon ra gamiton ang sistema.)} & 0 & 0 & 0 & 17 & 3 & 20 \\
-\hline
+\midrule
 4 & I think that I would need the support of a technical person to be able to use this system. \textit{(Sa akong hunahuna, kinahanglan nako ang tabang sa usa ka tawo nga adunay teknikal nga kahibalo aron magamit nako kini nga sistema.)} & 0 & 19 & 1 & 0 & 0 & 20 \\
-\hline
+\midrule
 5 & I found the various functions in this system were well integrated. \textit{(Para nako, maayo ang pagkahiusa sa nagkalainlaing mga gimbuhaton niini nga sistema.)} & 0 & 0 & 1 & 15 & 4 & 20 \\
-\hline
+\midrule
 6 & I thought there was too much inconsistency in this system. \textit{(Para nako, daghan kaayong dili magkatakdo sa paagi sa paglihok niini nga sistema.)} & 3 & 10 & 7 & 0 & 0 & 20 \\
-\hline
+\midrule
 7 & I would imagine that most people would learn to use this system very quickly. \textit{(Sa akong hunahuna, kadaghanan sa mga tawo dali ra kaayong makakat-on sa paggamit niini nga sistema.)} & 0 & 0 & 0 & 20 & 0 & 20 \\
-\hline
+\midrule
 8 & I found the system very cumbersome to use. \textit{(Para nako, hasol kaayo gamiton ang sistema.)} & 4 & 15 & 1 & 0 & 0 & 20 \\
-\hline
+\midrule
 9 & I felt very confident using the system. \textit{(Kompyansa kaayo ko sa akong paggamit sa sistema.)} & 0 & 0 & 0 & 20 & 0 & 20 \\
-\hline
+\midrule
 10 & I needed to learn a lot of things before I could get going with this system. \textit{(Kinahanglan pa nako nga makat-on og daghang butang sa dili pa ko makasugod sa paggamit niini nga sistema.)} & 3 & 17 & 0 & 0 & 0 & 20 \\
-\hline
-\multicolumn{2}{|>{\centering\arraybackslash}p{\dimexpr 0.44064\linewidth-2\tabcolsep-2.25pt\relax}|}{\cellcolor[HTML]{CFE2F3}Total Column} & 10 & 42 & 15 & 123 & 10 & 200 \\
-\hline
-\end{longtable}
+\midrule
+\rowcolor[HTML]{CFE2F3}
+\multicolumn{2}{l}{\textbf{Total Column}} & 10 & 42 & 15 & 123 & 10 & 200 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
 \endgroup
 \end{landscape}
+\restoregeometry
 
 
 

@@ -452,34 +452,61 @@ Figure~\ref{app:figure-D5} in \hyperref[app:section-D]{Appendix~D} compares held
 Figure~\ref{app:figure-D6} gives equal weight to the ripe and unripe F1-scores for each run. Both configurations that classified all test images correctly had a macro F1-score of 1.000. A larger difference between the two metrics appeared for MobileNetV3 Small with Adadelta. Its accuracy was 53.06\%, while its macro F1-score was about 0.412. ShuffleNetV2 stayed near 0.33 across the optimizer sweep. The confusion matrices for the retained runs show how the errors were distributed between the two classes.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}}
-\caption{Held-out Test Performance of the Selected Image Configurations}\label{tab:held-out-test-performance-of-the-selected-image-1135}\\
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{Macro F1}} & {\bfseries \textbf{ROC AUC}} & {\bfseries \textbf{Average precision}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{Macro F1}} & {\bfseries \textbf{ROC AUC}} & {\bfseries \textbf{Average precision}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Held-out Test Performance of the Selected Image Configurations}\label{tab:held-out-test-performance-of-the-selected-image-1135}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.24\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{Macro F1} & \textbf{ROC AUC} & \textbf{Average precision} \\
+\midrule
 \textbf{EfficientNet-B0} & \textbf{0.9592} & \textbf{0.9615} & \textbf{0.9600} & \textbf{0.9592} & \textbf{0.9967} & \textbf{0.9966} \\
+\addlinespace[3pt]
 EfficientNet-Lite0 & 0.9592 & 0.9592 & 0.9592 & 0.9592 & 0.9883 & 0.9899 \\
+\addlinespace[3pt]
 ShuffleNetV1 & 0.9388 & 0.9444 & 0.9400 & 0.9387 & 0.9933 & 0.9936 \\
+\addlinespace[3pt]
 MobileNetV2 & 0.8980 & 0.9032 & 0.8992 & 0.8978 & 0.9733 & 0.9722 \\
+\addlinespace[3pt]
 MobileNetV3 Small & 0.8571 & 0.8871 & 0.8600 & 0.8550 & 0.9933 & 0.9936 \\
+\addlinespace[3pt]
 MobileNetV1 & 0.8163 & 0.8293 & 0.8183 & 0.8151 & 0.9367 & 0.9380 \\
+\addlinespace[3pt]
 SqueezeNet v1.1 & 0.8163 & 0.8167 & 0.8167 & 0.8163 & 0.9150 & 0.9290 \\
+\addlinespace[3pt]
 ShuffleNetV2 & 0.5102 & 0.2551 & 0.5000 & 0.3378 & 0.4017 & 0.4461 \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 
 \begin{figure}[htbp]
@@ -777,29 +804,55 @@ As shown in Figure~\ref{fig:confusion-matrix-of-farmer-classification-agains-122
 While the individual evaluations against the ground truth highlight the capabilities of both the system and the farmer, a direct, side-by-side comparison is necessary to fully evaluate the system's viability as a supplementary tool. Table~\ref{tab:three-way-comparison-of-system-ground-truth-and-1239} consolidates the performance metrics of the automated system and the farmer across all evaluation points into a comprehensive three-way comparison.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.12576\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.09646\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}}
-\caption{Three-Way Comparison of System, Ground Truth, and Farmer Performance (Transposed)}\label{tab:three-way-comparison-of-system-ground-truth-and-1239}\\
-\hline
-{\bfseries \textbf{Comparison Type}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Macro F1-Score}} & {\bfseries \textbf{Precision (Ripe)}} & {\bfseries \textbf{Recall (Ripe)}} & {\bfseries \textbf{Precision (Unripe)}} & {\bfseries \textbf{Recall (Unripe)}} & {\bfseries \textbf{False Positives}} & {\bfseries \textbf{False Negatives}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Comparison Type}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Macro F1-Score}} & {\bfseries \textbf{Precision (Ripe)}} & {\bfseries \textbf{Recall (Ripe)}} & {\bfseries \textbf{Precision (Unripe)}} & {\bfseries \textbf{Recall (Unripe)}} & {\bfseries \textbf{False Positives}} & {\bfseries \textbf{False Negatives}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Three-Way Comparison of System, Ground Truth, and Farmer Performance (Transposed)}\label{tab:three-way-comparison-of-system-ground-truth-and-1239}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+ & & & \multicolumn{2}{c}{\textbf{Ripe}} & \multicolumn{2}{c}{\textbf{Unripe}} & \multicolumn{2}{c}{\textbf{False}} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Comparison Type} & \textbf{Accuracy} & \textbf{Macro F1-Score} & \textbf{Precision} & \textbf{Recall} & \textbf{Precision} & \textbf{Recall} & \textbf{Positives} & \textbf{Negatives} \\
+\midrule
 System vs. Farmer & 97.67\% & 96.62\% & 100.00\% & 97.06\% & 90.00\% & 100.00\% & 0 & 1 \\
+\midrule
 System vs. Ground Truth & 95.35\% & 92.98\% & 100.00\% & 94.29\% & 80.00\% & 100.00\% & 0 & 2 \\
+\midrule
 Farmer vs. Ground Truth & 97.67\% & 96.34\% & 100.00\% & 97.14\% & 88.89\% & 100.00\% & 0 & 1 \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 As shown in Table~\ref{tab:three-way-comparison-of-system-ground-truth-and-1239}, the system's performance closely follows that of the human expert across all metrics. The system agreed with the farmer on 97.67\% of the 43 definitive classifications, and its accuracy against the ground truth was 95.35\%, compared with the farmer's 97.67\%. The 2.32-percentage-point gap corresponds to a single fruit. Examining the errors shows why. The farmer made one error against the ground truth, a ripe watermelon judged unripe. The system made two errors of the same kind, and one of them was that same fruit. The other was a ripe fruit that the farmer classified correctly, which is the single disagreement between the system and the farmer. The system's accuracy is therefore slightly below the farmer's, and the difference is one additional conservative error.
 
@@ -1063,35 +1116,58 @@ All 25 coupled trials comfortably exceeded the 20 dB operational floor identifie
 
 \subsubsection{Inference Time and Operational Efficiency}\label{sec:runtime}
 
+\enlargethispage{12pt}
 To evaluate the system's performance efficiency, on-device execution latency was benchmarked directly on the deployed ESP32-S3 microcontroller using the identical firmware, quantized model weights, and PSRAM memory allocation used during field validation. Because the prototype operates in a sequential two-step workflow—capturing and classifying the rind image first, followed by operator repositioning of the barrel against the rind for solenoid actuation and acoustic classification—manual handling time between button presses and fixed 1.24s I2S audio capture windows (400 ms pre-trigger, 40 ms solenoid pulse, and 800 ms post-trigger recording) were excluded. High-resolution hardware timers (esp\_\allowbreak{}timer\_\allowbreak{}get\_\allowbreak{}time()) measured pure computational execution across 46 consecutive assessment cycles, which is the number of times the watermelon was evaluated during testing including the three inconclusive results. The measured time does not include the manual process of the user aiming or physically aligning the device on the watermelon during operation. Inference times for all 46 assessment attempts are listed in Appendix~\ref{app:section-E}.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}
-\caption{Summary of On-Device Inference and Processing Times on the ESP32-S3 (N = 46)}\label{tab:summary-of-on-device-inference-and-processing-ti-1307}\\
-\hline
-{\bfseries \textbf{Modality /\allowbreak{} Stage}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Mean Inference Time (ms)}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{SD (ms)}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Min–Max (ms)}}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Modality /\allowbreak{} Stage}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Mean Inference Time (ms)}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{SD (ms)}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Min–Max (ms)}}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Summary of On-Device Inference and Processing Times on the ESP32-S3 (N = 46)}\label{tab:summary-of-on-device-inference-and-processing-ti-1307}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.37\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedleft\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedleft\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedleft\arraybackslash}p{\dimexpr 0.30\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Modality / Stage} & \textbf{Mean Inference Time (ms)} & \textbf{SD (ms)} & \textbf{Min–Max (ms)} \\
+\midrule
 Optical Preprocessing (\(240 \times 240\) Crop, \(224 \times 224\) CLAHE/\allowbreak{}Sharpen/\allowbreak{}LAB, \(96 \times 96\) Resize) & 1,723.102 ms & 10.354 ms & 1,682.084 – 1,747.173 ms \\
+\midrule
 Optical Model Inference (INT8 EfficientNet-B0) & 15,197.800 ms & 38.749 ms & 15,135.180 – 15,276.626 ms \\
+\midrule
 \textbf{Optical Modality Subtotal} & 16,920.902 ms & 44.020 ms & 16,830.137 – 17,007.572 ms \\
+\midrule
 Acoustic Modality (Windowing, 31 - Feature DSP Extraction \& Decision Tree) & 23.861 ms & 20.853 ms & 5.330 – 59.772 ms \\
+\midrule
 Decision Fusion (LLR Calculation + Confidence Weighting) & 0.059 ms & 0.003 ms & 0.056 – 0.070 ms \\
+\midrule
 \textbf{Total Computational Pipeline} & 16,944.821 ms & 43.468 ms & 16,865.080 – 17,014.104 ms \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 
 As summarized in Table~\ref{tab:summary-of-on-device-inference-and-processing-ti-1307}, the optical modality accounted for 99.86\% of total on-device computation time, averaging 16,920.902 ms (SD = 44.020 ms; range: 16,830.137 – 17,007.572 ms). Within this branch, optical preprocessing—comprising center-cropping of the RGB565 frame, glare reduction (tile CLAHE), sharpening, CIE brightness normalization, and downscaling—required a mean of 1,723.102 ms (SD = 10.354 ms; range: 1,682.084 – 1,747.173 ms, or 10.17\% of total compute time). INT8 EfficientNet-B0 inference executed via TensorFlow Lite Micro within the PSRAM tensor arena accounted for the remaining 15,197.800 ms (SD = 38.749 ms; range: 15,135.180 – 15,276.626 ms, or 89.69\% of total compute time), reflecting the computational cost of depthwise-separable convolutions and external Octal SPI PSRAM memory transfers on the microcontroller.
@@ -1115,34 +1191,52 @@ The present study also strikes the fruit, but uses a solenoid so that each tap i
 A fixed peak-frequency threshold was not used because the relationship between dominant frequency and ripeness depended on the range examined. Within 50 to 400 Hz, the median dominant frequency was lower for ripe watermelons, consistent with \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)}. However, ripe recordings also carried more energy between about 551 and 1,417 Hz, so when the range extended to 2,000 Hz the median for ripe recordings was more than twice that of unripe recordings. Spectral centroid, which summarizes where this energy is concentrated, accounted for about 0.90 of the deployed model's feature importance, while the MFCCs contributed relatively little. Part of this higher-frequency energy may reflect collection conditions rather than ripeness itself, since ripe watermelons were recorded on market display surfaces while unripe watermelons were recorded on the vine, whereas \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)} tested all their fruit detached and on the same holder.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.24566\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.31886\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.43548\linewidth-2\tabcolsep\relax}}
-\caption{Acoustic measurements used to assess fruit maturity}\label{tab:acoustic-measurements-used-to-assess-fruit-matur-1321}\\
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Excitation and capture}} & {\bfseries \textbf{Feature or decision rule}} \\
-\noalign{{\color[HTML]{000000}\hrule height 0.75pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Excitation and capture}} & {\bfseries \textbf{Feature or decision rule}} \\
-\noalign{{\color[HTML]{000000}\hrule height 0.75pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Acoustic measurements used to assess fruit maturity}\label{tab:acoustic-measurements-used-to-assess-fruit-matur-1321}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.24\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.33\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.43\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Author(s)} & \textbf{Excitation and capture} & \textbf{Feature or decision rule} \\
+\midrule
 \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)} & Transmitted tones, vibration sensor & Received amplitude at 129 and 172 Hz \\
+\midrule
 \hyperlink{cite.pamungkas2021}{Pamungkas \& Bintoro (2021)} & Spring-loaded knock, clip-on microphone & Dominant frequency and magnitude \\
+\midrule
 \hyperlink{cite.chen2022}{Chen et al. (2022)} & Induced vibration, acoustic coupler & Wavelet features from pineapple vibrations \\
+\midrule
 \hyperlink{cite.okafor2020}{Okafor (2020)} & Mechanical thump, microphone & FFT magnitude threshold of 0.00025 \\
-\noalign{{\color[HTML]{000000}\hrule height 0.75pt}}
+\midrule
 \textbf{This Study (2026)} & Solenoid-driven tap, INMP441 microphone at 16 kHz & 31 features (13 MFCC means and SDs, spectral centroid, bandwidth, rolloff, ZCR, RMS energy) \\
-\noalign{{\color[HTML]{999999}\hrule height 1.5pt}}
-\end{longtable}
-\endgroup
-
-\textit{Note.} MFCC = mel-frequency cepstral coefficient; ZCR = zero-crossing rate; SD = standard deviation.
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\raggedright \textit{Note.} MFCC = mel-frequency cepstral coefficient; ZCR = zero-crossing rate; SD = standard deviation.
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 
 \subsection{Machine Learning for Ripeness Classification}
@@ -1156,31 +1250,53 @@ The present study compared seven classifiers on the 31 acoustic features, tuning
 The Decision Tree result also differs from that of \hyperlink{cite.ibba2021}{Ibba et al. (2021)}, whose decision tree had the largest drop in F1 from training to testing, falling from 0.715 to 0.470. In the present study, tuning limited the tree to a depth of three with at least 15 samples per leaf, which raised its test F1 from 0.933 to 0.984. However, the bootstrap confidence intervals of the top five classifiers overlapped (Section~\ref{sec:acoustic-comparison}), so their differences in F1 were not statistically meaningful, and the final choice was made on deployability. Among the reviewed studies, only \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} ran their classifier on the device, using a Raspberry Pi Zero W, while \hyperlink{cite.ibba2021}{Ibba et al. (2021)} left on-device classification to future work and \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} evaluated their models in Python. The selected Decision Tree was converted to C for the ESP32-S3, where it matched its Python predictions on all 99 test recordings and added about 0.05 KB of flash memory, compared with 71.72 KB for the support vector machine.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.16867\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16867\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19980\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11847\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12751\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11446\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10241\linewidth-2\tabcolsep\relax}}
-\caption{Classifier Performance in the Reviewed Studies and the Present Study}\label{tab:classifier-performance-in-the-reviewed-studies-a-1330}\\
-\hline
-{\bfseries \textbf{Study}} & {\bfseries \textbf{Classifiers compared}} & {\bfseries \textbf{Best classifier}} & {\bfseries \textbf{Accuracy (\%)}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{F1}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Study}} & {\bfseries \textbf{Classifiers compared}} & {\bfseries \textbf{Best classifier}} & {\bfseries \textbf{Accuracy (\%)}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{F1}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Classifier Performance in the Reviewed Studies and the Present Study}\label{tab:classifier-performance-in-the-reviewed-studies-a-1330}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Study} & \textbf{Classifiers compared} & \textbf{Best classifier} & \textbf{Accuracy (\%)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
 \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} & SVM only & SVM & 92.5 & 0.87 & 1.00 & 0.93 \\
+\midrule
 \hyperlink{cite.ibba2021}{Ibba et al. (2021)} & LR, DT, NB, KNN, SVM, MLP (1 and 2 layers) & MLP, 1 layer & – & – & – & 0.722 \\
+\midrule
 \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} & GNB, SVM, FANN & FANN & 93.6 & 0.914 & – & – \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
+\midrule
 This Study (2026) & NB, SVM, DT, RF, XGBoost, LR, KNN & Decision Tree & 99.0 & 1.000 & 0.968 & 0.984 \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 \subsection{Deep Learning}
 
@@ -1193,66 +1309,102 @@ Table~\ref{tab:comparison-of-related-deep-learning-studies-and-1341} compares th
 The present study divided 485 rind photographs into 388 training, 48 validation, and 49 test images. It evaluated eight architectures with 17 optimizer configurations each and retained the run with the lowest validation loss for each architecture. It compared those models on 96 \ensuremath{\times} 96 RGB rind photographs and evaluated the models again after conversion for the ESP32-S3. Before conversion, EfficientNet-B0 and EfficientNet-Lite0 each classified 47 of 49 held-out photographs correctly. After conversion, their results diverged: EfficientNet-B0 classified 48 correctly, while EfficientNet-Lite0 classified 40. Quantized EfficientNet-B0 was therefore selected for the device, with 97.96\% accuracy and a macro F1 of 0.9796. The quantized model recognized all 24 unripe images and 24 of 25 ripe images. Testing the converted models mattered because the tie observed during model development would otherwise have concealed an eight-image difference at deployment.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14039\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17365\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11453\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}}
-\caption{Comparison of Related Deep Learning Studies and the Present Study}\label{tab:comparison-of-related-deep-learning-studies-and-1341}\\
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Technology Used}} & {\bfseries \textbf{Processing Technique}} & {\bfseries \textbf{Architecture}} & {\bfseries \textbf{Portability}} & {\bfseries \textbf{Primary Limitation}} & {\bfseries \textbf{Metrics}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Technology Used}} & {\bfseries \textbf{Processing Technique}} & {\bfseries \textbf{Architecture}} & {\bfseries \textbf{Portability}} & {\bfseries \textbf{Primary Limitation}} & {\bfseries \textbf{Metrics}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Comparison of Related Deep Learning Studies and the Present Study}\label{tab:comparison-of-related-deep-learning-studies-and-1341}
+\centering
+\fontsize{9.5}{11}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Author(s)} & \textbf{Technology Used} & \textbf{Processing Technique} & \textbf{Architecture} & \textbf{Portability} & \textbf{Primary Limitation} & \textbf{Metrics} \\
+\midrule
 \hyperlink{cite.qi2024}{Qi et al. (2024)} & NIR hyperspectral camera (1053–1681 nm, 256 bands) & Successive Projections Algorithm (SPA) band selection; Savitzky-Golay smoothing; Standard Normal Variate (SNV) normalization & SVM, XGBoost; 1D CNN ensemble (LeNet, GoogLeNet, ResNet) with weighted scoring mechanism & Yes & Cannot distinguish co-occurring same-color objects; requires sufficient color contrast & Weighted ensemble accuracy: 87.97\%; SPA reduces 256 bands to discriminative subset \\
-\hyperlink{cite.xu2024}{Xu et al. (2024)} & RGB camera (greenhouse environment) & RFAConv backbone, C2f-FE module (FasterNet + EMA attention), WIoU loss function & YOLO-RFEW (enhanced YOLOv8n) & Yes & Visual cues only;\par no internal ripeness\par assessment;\par designed for greenhouse\par robotics & Precision: 93.16\%; Recall: 83.22\%; F1: 87.91\%; mAP: 90.82\%; Model size: 4.75 MB; Inference: 1.5 ms \\
-\hyperlink{cite.shah2025}{Shah et al. (2025)} & Specim IQ portable hyperspectral camera (400–1000 nm, 204 bands); SONY A7R3 RGB camera & SPA band selection, U\textsuperscript{2}Net image segmentation, RGB and HSI preprocessing pipelines & 11 CNN architectures trained from scratch: ResNet18, ResNet101, SqueezeNet, ShuffleNet, MobileNet-v2, MobileNet-v3-l, RegNet-y-800mf, RegNet-y-8gf, EfficientNet-v2-s & Limited & Greenhouse only; limited cultivar diversity; expensive HSI hardware required & N (HSI): R\textsuperscript{2}=0.958 (MobileNet-v3-l); K (HSI): R\textsuperscript{2}=0.947 (MobileNet-v2); Reducing sugar (RGB): R\textsuperscript{2}=0.936 (ResNet18); Sucrose (RGB): R\textsuperscript{2}=0.958 (RegNet-y-8gf); RGB outperforms HSI for sugar \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
+\midrule
+\hyperlink{cite.xu2024}{Xu et al. (2024)} & RGB camera (greenhouse environment) & RFAConv backbone, C2f-FE module (FasterNet + EMA attention), WIoU loss function & YOLO-RFEW (enhanced YOLOv8n) & Yes & Visual cues only; no internal ripeness assessment; designed for greenhouse robotics & Precision: 93.16\%; Recall: 83.22\%; F1: 87.91\%; mAP: 90.82\%; Model size: 4.75 MB; Inference: 1.5 ms \\
+\midrule
+\hyperlink{cite.shah2025}{Shah et al. (2025)} & Specim IQ portable hyperspectral camera (400–1000 nm, 204 bands); SONY A7R3 RGB camera & SPA band selection, U\textsuperscript{2}Net image segmentation, RGB and HSI preprocessing pipelines & 11 CNN architectures trained from scratch: ResNet18, ResNet101, SqueezeNet, ShuffleNet, MobileNet-v2, MobileNet-v3-l, RegNet-y-\allowbreak{}800mf, RegNet-y-\allowbreak{}8gf, EfficientNet-v2-s & Limited & Greenhouse only; limited cultivar diversity; expensive HSI hardware required & N (HSI): R\textsuperscript{2}=0.958 (MobileNet-v3-l); K (HSI): R\textsuperscript{2}=0.947 (MobileNet-v2); Reducing sugar (RGB): R\textsuperscript{2}=0.936 (ResNet18); Sucrose (RGB): R\textsuperscript{2}=0.958 (RegNet-y-\allowbreak{}8gf); RGB outperforms HSI for sugar \\
+\midrule
 \textbf{This Study (2026)} & OV5640 RGB camera on a handheld ESP32-S3 device & Rind images resized to 96 \ensuremath{\times} 96 pixels for RGB classification & EfficientNet-B0 (INT8) & Yes & Image assessment uses external rind features & Accuracy 97.96\%, macro precision 98.00\%, macro recall 98.00\%, macro F1 97.96\% (49 test images) \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
 \end{landscape}
+\restoregeometry
+\endgroup
 
 \subsection{Synthesis}
 
 Table~\ref{tab:comparison-of-related-studies-on-digital-signal-1348} compares the ten reviewed studies with the present study in terms of crop, sensing method, classification approach, and assessment target. \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)}, \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)}, and \hyperlink{cite.okafor2020}{Okafor (2020)} assessed watermelon maturity from its acoustic response, while \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} classified watermelon ripeness using near-infrared reflectance. \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} combined several measurements from the same mango, using skin color, weight, and capacitance to classify ripeness. The present study likewise draws on more than one measurement, pairing a solenoid-driven tap with an RGB photograph of the rind while the watermelon is still on the vine. A decision tree evaluates the tap sound, quantized EfficientNet-B0 evaluates the photograph, and the ESP32-S3 combines their predictions into a single harvest verdict. Across 43 Sweet 16 F1 watermelons assessed at the Balubal farm, the acoustic model correctly classified 35, the image model 39, and the fused system 41 (95.35\%), based on cut-fruit inspection. Three fruit required a second assessment. In this field trial, combining the two measurements corrected two of the image model's four errors, one ripe fruit it had called unripe and one unripe fruit it had called ripe.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.18378\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27123\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27123\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27376\linewidth-2\tabcolsep\relax}}
-\caption{Comparison of related studies on Digital Signal Processing, Machine Learning, and Deep Learning for fruit ripeness assessment}\label{tab:comparison-of-related-studies-on-digital-signal-1348}\\
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Crop and measurement}} & {\bfseries \textbf{Architectures, classifiers, or decision rule}} & {\bfseries \textbf{Assessment target or outcome}} \\
-\hline
-\endfirsthead
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Crop and measurement}} & {\bfseries \textbf{Architectures, classifiers, or decision rule}} & {\bfseries \textbf{Assessment target or outcome}} \\
-\hline
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Comparison of related studies on Digital Signal Processing, Machine Learning, and Deep Learning for fruit ripeness assessment}\label{tab:comparison-of-related-studies-on-digital-signal-1348}
+\centering
+\fontsize{11}{13.2}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Author(s)} & \textbf{Crop and measurement} & \textbf{Architectures, classifiers, or decision rule} & \textbf{Assessment target or outcome} \\
+\midrule
 \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)} & Watermelon, transmitted tones & Feedforward artificial neural network using FFT amplitudes at 129 and 172 Hz & Not fully ripe, ripe, or near rotten \\
+\midrule
 \hyperlink{cite.pamungkas2021}{Pamungkas \& Bintoro (2021)} & Watermelon, spring-loaded knock & Dominant-frequency threshold of 150 Hz or lower & Harvest maturity \\
+\midrule
 \hyperlink{cite.chen2022}{Chen et al. (2022)} & Pineapple, induced vibration & Wavelet kernel decomposition, unsupervised clustering, then AdaBoost classification & Ripeness screening on acoustic frames \\
+\midrule
 \hyperlink{cite.okafor2020}{Okafor (2020)} & Watermelon, mechanical thump & FFT magnitude threshold of 0.00025 & Ripeness \\
+\midrule
 \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} & Watermelon, near-infrared reflectance & Support vector machine (SVM) & Ripe or unripe, 92.5\% accuracy \\
+\midrule
 \hyperlink{cite.qi2024}{Qi et al. (2024)} & Watermelon seeds, near-infrared hyperspectral images & One-dimensional LeNet, GoogLeNet, and ResNet, each with full and selected bands, plus a weighted scoring ensemble & Ten seed varieties, 87.97\% ensemble accuracy \\
+\midrule
 \hyperlink{cite.xu2024}{Xu et al. (2024)} & Muskmelon, greenhouse RGB images & YOLO-RFEW & Fruit detection by ripeness class, 90.82\% mean average precision for YOLO-RFEW \\
+\midrule
 \hyperlink{cite.shah2025}{Shah et al. (2025)} & Muskmelon leaves and fruit, RGB and hyperspectral images & RegNetY-8GF & Leaf nutrients and fruit sugars, RGB sucrose regression R\textsuperscript{2} of 0.958 for RegNetY-8GF \\
-\hline
+\midrule
 \textbf{This Study (2026)} & Sweet 16 F1 watermelon, solenoid tap and 96 \ensuremath{\times} 96 RGB rind image & Decision tree and EfficientNet-B0 with log-likelihood ratio weighting. & Preharvest ripe or unripe verdict, with retest when evidence is inconclusive. Of 43 definitive classifications, 41 agreed with flesh inspection. \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
 \end{landscape}
+\restoregeometry
+\endgroup
 
 \end{thesisprose}

@@ -320,61 +320,95 @@ Protection Circuit & Typically requires an external Battery Management System (B
 \end{itemize}
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}>{\raggedright\arraybackslash}p{\dimexpr 0.14137\linewidth-2\tabcolsep-2pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}>{\raggedright\arraybackslash}p{\dimexpr 0.14236\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}>{\raggedright\arraybackslash}p{\dimexpr 0.14038\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.18304\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.20238\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.19048\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Complete Comparison Table of Hardware Requirements}\label{tab:complete-comparison-table-of-hardware-requiremen-306}\\
-\noalign{{\color[HTML]{1F1F1F}\hrule height 1pt}}
-{\bfseries \textbf{Component}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.14236\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Models}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.14038\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Key Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.18304\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Advantages}}} & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.20238\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Disadvantages}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.19048\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Suitability to System}}} \\
-\noalign{{\color[HTML]{1F1F1F}\hrule height 1pt}}
-\endfirsthead
-\noalign{{\color[HTML]{1F1F1F}\hrule height 1pt}}
-{\bfseries \textbf{Component}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.14236\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Models}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.14038\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Key Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.18304\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Advantages}}} & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.20238\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Disadvantages}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.19048\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Suitability to System}}} \\
-\noalign{{\color[HTML]{1F1F1F}\hrule height 1pt}}
-\endhead
-Microcontroller \& Microprocessor & Raspberry Pi Zero W 2 & 1GHz Quad, 512MB RAM & Medium performance & High power, complex setup & Moderately suitable \\
-\cline{2-2}\cline{3-6}
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Complete Comparison Table of Hardware Requirements}\label{tab:complete-comparison-table-of-hardware-requiremen-306}
+\centering
+\fontsize{10.5}{12.2}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Component} & \textbf{Models} & \textbf{Key Features} & \textbf{Advantages} & \textbf{Disadvantages} & \textbf{Suitability to System} \\
+\midrule
+Micro\-controller \& Micro\-processor & Raspberry Pi Zero W 2 & 1GHz Quad, 512MB RAM & Medium performance & High power, complex setup & Moderately suitable \\
+\addlinespace[3pt]
  & ESP32 & Dual-core, 240 MHz, wireless, 4MB-16MB External SPI Flash Memory & Good for sensors, moderate processing & Limited for image processing & Partially suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
  & ESP32-CAM & Built-in camera, Wi-Fi, MicroSD Compatible & Compact, cost-effective & Limited RAM and performance & Limited multimodal use \\
-\cline{2-2}\cline{3-6}
- & \textbf{ESP32-\allowbreak{}S3-CAM} & AI instructions, camera support, MicroSD Compatible,\par 8MB-32MB External SPI Flash Memory & Balanced performance for ML + DSP & Still\par resource-constrained & Highly suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
+ & \textbf{ESP32-\allowbreak{}S3-CAM} & AI instructions, camera support, MicroSD Compatible, 8MB-32MB External SPI Flash Memory & Balanced performance for ML + DSP & Still resource-constrained & Highly suitable \\
+\addlinespace[3pt]
  & Raspberry Pi 4 & Quad-core, up to 8GB RAM & High performance, full ML support & High power, complex setup & Highly suitable \\
-\cline{1-2}\cline{3-6}
+\midrule
 Microphone & MAX9814 Electret Microphone Amplifier & Analog with auto gain & Stabilizes signal amplitude & May distort amplitude features & Moderately suitable \\
-\cline{2-2}\cline{3-6}
- & \textbf{INMP441 MEMS}\par \textbf{Microphone} & Digital I2S output & Low noise, compact & Requires digital interface & Highly suitable \\
-\cline{2-2}\cline{3-6}
- & SPH0645LM4H\par MEMS Microphone & Digital MEMS, I2S & Stable frequency response & Slightly higher cost & Highly suitable \\
-\cline{1-2}\cline{3-6}
+\addlinespace[3pt]
+ & \textbf{INMP441 MEMS} \textbf{Microphone} & Digital I2S output & Low noise, compact & Requires digital interface & Highly suitable \\
+\addlinespace[3pt]
+ & SPH0645LM4H MEMS Microphone & Digital MEMS, I2S & Stable frequency response & Slightly higher cost & Highly suitable \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\newpage
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\centering
+\fontsize{10.5}{12.2}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Component} & \textbf{Models} & \textbf{Key Features} & \textbf{Advantages} & \textbf{Disadvantages} & \textbf{Suitability to System} \\
+\midrule
 Camera & OV7670 Camera Module & Low resolution & Used for basic projects & High processing load, runs hot & Slightly suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
  & OV2640 Camera Module & High resolution, 2MP & Lower processing demand & Moderate cost & Suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
  & \textbf{OV5640} \textbf{Camera} & High resolution, 5MP & Better color acquisition & Runs Hot & Highly Suitable \\
-\cline{1-2}\cline{3-6}
-LCD Display & 16X2 LCD with I2C\par Module & Character display & Low power, simple & Limited visuals & Suitable \\
-\cline{2-2}\cline{3-6}
+\midrule
+LCD Display & 16X2 LCD with I2C Module & Character display & Low power, simple & Limited visuals & Suitable \\
+\addlinespace[3pt]
  & \textbf{OLED/\allowbreak{}IPS Display} & High contrast & Clear output, low power & Smaller size & Highly suitable \\
-\cline{1-2}\cline{3-6}
-Power Supply & \textbf{Li-ion Battery 18650}\par \textbf{3.6V 2200mah} & Rechargeable & Portable & Requires protection circuit & Suitable \\
-\cline{2-2}\cline{3-6}
+\midrule
+Power Supply & \textbf{Li-ion Battery 18650} \textbf{3.6V 2200mah} & Rechargeable & Portable & Requires protection circuit & Suitable \\
+\addlinespace[3pt]
  & Li-Po Battery & Lightweight & High energy density & Sensitive to overcharge & Suitable \\
-\cline{1-2}\cline{3-6}
-Pulse Thumper & \textbf{Push-Pull Solenoid} & Electromagnetic & Fast, controllable & High power\par consumption & Suitable \\
-\cline{2-2}\cline{3-6}
+\midrule
+Pulse Thumper & \textbf{Push-Pull Solenoid} & Electromagnetic & Fast, controllable & High power consumption & Suitable \\
+\addlinespace[3pt]
  & Servo-based Tapper & Controlled motion & Adjustable force & Slower response & Moderately suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
  & Motor-driven Mechanism & Rotational impact & Continuous operation & Less precise & Less suitable \\
-\cline{1-2}\cline{3-6}
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
 \end{landscape}
+\restoregeometry
+\endgroup
 
 
 \subsubsection{Justification of Selected Hardware Components}
@@ -647,22 +681,19 @@ Figure~\ref{fig:pictorial-diagram-408} illustrates the physical connections of t
 
 Tables~\ref{tab:battery-configuration-414} through~\ref{tab:estimated-time-for-full-battery-charge-426} present the power profile of the portable watermelon ripeness evaluation system, outlining the battery configuration selected to sustain all active components throughout continuous field operation. It details the operating voltage and current draw of each hardware component according to their datasheets, taking into account the peak computational demands placed on the microcontroller while running machine learning inference models alongside camera acquisition and peripheral control. A converter efficiency factor is also applied to reflect real-world power losses between the battery and the components, ensuring that the figures presented are grounded in practical operating conditions rather than ideal assumptions.
 
-\FloatBarrier
-\begingroup
-\small
+\par\addvspace{7pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}
+\captionsetup{type=table,font={normalsize,stretch=1},skip=5pt}
+\caption{Battery configuration}\label{tab:battery-configuration-414}
+\footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Battery configuration}\label{tab:battery-configuration-414}\\
+\setlength{\arrayrulewidth}{.6pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
 \hline
 \multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{BATTERY}}} \\
 \hline
-\endfirsthead
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{BATTERY}}} \\
-\hline
-\endhead
+
 Configuration & 2\ensuremath{\times} Li-ion 18650 in series \\
 \hline
 Voltage (nominal) & 7.2 V (3.6V \ensuremath{\times} 2) 8.4 V (Max charge) \\
@@ -671,8 +702,8 @@ Capacity & 2200 mAh \\
 \hline
 Total usable energy & 12.72 Wh (85\% DoD) \\
 \hline
-\end{longtable}
-\endgroup
+\end{tabular}
+\end{minipage}\par
 
 \FloatBarrier
 \begingroup
@@ -871,17 +902,15 @@ Finally, the system displays the result, ending the process. The diagram illustr
 \end{figure}
 
 \FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-01 \\
+\textbf{Use Case ID:} & \textbf{UC-01} \\
 \hline
-Use Case Name: & Capture Image \\
+\textbf{Use Case Name:} & \textbf{Capture Image} \\
 \hline
 Description: & The camera module captures an image of the watermelon rind for visual analysis. \\
 \hline
@@ -901,21 +930,18 @@ Main Flow: & The farmer presses the trigger and the microcontroller activates th
 \hline
 Alternative Flow: & The system loops back and attempts to capture again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-02 \\
+\textbf{Use Case ID:} & \textbf{UC-02} \\
 \hline
-Use Case Name: & Preprocess Image \\
+\textbf{Use Case Name:} & \textbf{Preprocess Image} \\
 \hline
 Description: & The system preprocesses the captured image to prepare it for classification. \\
 \hline
@@ -935,21 +961,18 @@ Main Flow: & The microcontroller receives the captured image.\par The system app
 \hline
 Alternative Flow: & The system loops back to capture the image again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-03 \\
+\textbf{Use Case ID:} & \textbf{UC-03} \\
 \hline
-Use Case Name: & Classify Image \\
+\textbf{Use Case Name:} & \textbf{Classify Image} \\
 \hline
 Description: & The system classifies the preprocessed image to determine its ripeness indicator. \\
 \hline
@@ -969,21 +992,18 @@ Main Flow: & The microcontroller feeds the preprocessed image into the trained c
 \hline
 Alternative Flow: & The system loops back to capture the image again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-04 \\
+\textbf{Use Case ID:} & \textbf{UC-04} \\
 \hline
-Use Case Name: & Image Classification Result \\
+\textbf{Use Case Name:} & \textbf{Image Classification Result} \\
 \hline
 Description: & The system outputs the result of the image classification as a ripeness indicator. \\
 \hline
@@ -1003,21 +1023,18 @@ Main Flow: & The system outputs the image classification result.\par The local d
 \hline
 Alternative Flow: & The system loops back to classify the image again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-05 \\
+\textbf{Use Case ID:} & \textbf{UC-05} \\
 \hline
-Use Case Name: & Trigger Pulse Thumper \\
+\textbf{Use Case Name:} & \textbf{Trigger Pulse Thumper} \\
 \hline
 Description: & The microcontroller activates the pulse thumper to strike the watermelon and produce an acoustic signal. \\
 \hline
@@ -1037,21 +1054,18 @@ Main Flow: & The pulse thumper strikes the watermelon surface.\par The system pr
 \hline
 Alternative Flow: & The system does not proceed to record audio. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-06 \\
+\textbf{Use Case ID:} & \textbf{UC-06} \\
 \hline
-Use Case Name: & Record Audio \\
+\textbf{Use Case Name:} & \textbf{Record Audio} \\
 \hline
 Description: & The microphone captures the acoustic signal produced by the pulse thumper striking the watermelon. \\
 \hline
@@ -1071,21 +1085,18 @@ Main Flow: & The microcontroller activates the microphone.\par The microphone ca
 \hline
 Alternative Flow: & The system loops back and attempts to record again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-07 \\
+\textbf{Use Case ID:} & \textbf{UC-07} \\
 \hline
-Use Case Name: & Preprocess Audio \\
+\textbf{Use Case Name:} & \textbf{Preprocess Audio} \\
 \hline
 Description: & The system preprocesses the recorded audio to prepare it for classification. \\
 \hline
@@ -1105,21 +1116,18 @@ Main Flow: & The microcontroller receives the recorded audio signal.\par The sys
 \hline
 Alternative Flow: & The system loops back to record the audio again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-08 \\
+\textbf{Use Case ID:} & \textbf{UC-08} \\
 \hline
-Use Case Name: & Classify Audio \\
+\textbf{Use Case Name:} & \textbf{Classify Audio} \\
 \hline
 Description: & The system classifies the preprocessed audio to determine its ripeness indicator. \\
 \hline
@@ -1139,21 +1147,18 @@ Main Flow: & The microcontroller feeds the preprocessed audio into the trained m
 \hline
 Alternative Flow: & The system loops back to preprocess the audio again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-09 \\
+\textbf{Use Case ID:} & \textbf{UC-09} \\
 \hline
-Use Case Name: & Audio Classification Result \\
+\textbf{Use Case Name:} & \textbf{Audio Classification Result} \\
 \hline
 Description: & The system outputs the result of the audio classification as a ripeness indicator. \\
 \hline
@@ -1173,21 +1178,18 @@ Main Flow: & The system outputs the audio classification result.\par The local d
 \hline
 Alternative Flow: & The system loops back to record the audio again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-10 \\
+\textbf{Use Case ID:} & \textbf{UC-10} \\
 \hline
-Use Case Name: & Cross Validate Results \\
+\textbf{Use Case Name:} & \textbf{Cross Validate Results} \\
 \hline
 Description: & The system retrieves the image and audio classification results from the local database and cross-validates them through log-likelihood ratio fusion to determine the final result. \\
 \hline
@@ -1207,21 +1209,18 @@ Main Flow: & The microcontroller retrieves the image and audio classification re
 \hline
 Alternative Flow: & The system loops back to retrieve the classification results again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-11 \\
+\textbf{Use Case ID:} & \textbf{UC-11} \\
 \hline
-Use Case Name: & Store Ripeness Result \\
+\textbf{Use Case Name:} & \textbf{Store Ripeness Result} \\
 \hline
 Description: & The system stores the final ripeness classification result in the local database for retrieval and display. \\
 \hline
@@ -1241,21 +1240,18 @@ Main Flow: & The microcontroller sends the final ripeness classification to the 
 \hline
 Alternative Flow: & The system loops back to cross validate the results again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-12 \\
+\textbf{Use Case ID:} & \textbf{UC-12} \\
 \hline
-Use Case Name: & Display Result \\
+\textbf{Use Case Name:} & \textbf{Display Result} \\
 \hline
 Description: & The system displays the final ripeness classification result on the LCD screen for the farmer to view. \\
 \hline
@@ -1275,8 +1271,8 @@ Main Flow: & The microcontroller retrieves the ripeness result from the local da
 \hline
 Alternative Flow: & The system loops back to retrieve the ripeness result from the local database again. \\
 \hline
-\end{longtable}
-\endgroup
+\end{tabular}
+\end{minipage}\par
 
 \paragraph{Algorithm}
 
@@ -1841,29 +1837,40 @@ All 494 recordings produced a valid thump window. Sample recordings are shown in
 
 To verify that the windowing behaved consistently across the dataset, the statistics of the detected thump windows were examined, as summarized in Table~\ref{tab:statistics-of-the-detected-thump-windows-709}. The thump peak occurred at around 0.70 seconds for both classes, which indicates that the recording procedure and the peak detection were consistent regardless of the class. The detected windows averaged 43.4 ms for ripe and 49.1 ms for unripe recordings, showing that the windows mainly captured the initial strike of the thump. The ripe windows were also more variable in length, suggesting that the initial response of the ripe samples faded faster and less uniformly than that of the unripe samples.
 
-\FloatBarrier
-\begin{landscape}
+\par\addvspace{9pt}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.10553\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.07873\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19430\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16248\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16918\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13903\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15075\linewidth-2\tabcolsep\relax}}
-\caption{Statistics of the Detected Thump Windows}\label{tab:statistics-of-the-detected-thump-windows-709}\\
-\hline
-{\bfseries \textbf{Class}} & {\bfseries \textbf{n}} & {\bfseries \textbf{Peak Time Mean \ensuremath{\pm} SD (s)}} & {\bfseries \textbf{Peak Time Range (s)}} & {\bfseries \textbf{Window Length Mean \ensuremath{\pm} SD (ms)}} & {\bfseries \textbf{Window Length Median (ms)}} & {\bfseries \textbf{Window Length Range (ms)}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Class}} & {\bfseries \textbf{n}} & {\bfseries \textbf{Peak Time Mean \ensuremath{\pm} SD (s)}} & {\bfseries \textbf{Peak Time Range (s)}} & {\bfseries \textbf{Window Length Mean \ensuremath{\pm} SD (ms)}} & {\bfseries \textbf{Window Length Median (ms)}} & {\bfseries \textbf{Window Length Range (ms)}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\setstretch{1}
+\setlength{\tabcolsep}{1.6pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Statistics of the Detected Thump Windows}\label{tab:statistics-of-the-detected-thump-windows-709}
+\centering
+\fontsize{9}{10.5}\selectfont
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Class} & \textbf{n} & \textbf{Peak Time Mean \ensuremath{\pm} SD (s)} & \textbf{Peak Time Range (s)} & \textbf{Window Length Mean \ensuremath{\pm} SD (ms)} & \textbf{Window Length Median (ms)} & \textbf{Window Length Range (ms)} \\
+\midrule
 Ripe & 155 & 0.704 \ensuremath{\pm} 0.021 & 0.593–0.782 & 43.4 \ensuremath{\pm} 9.6 & 40.0 & 26.6–105.0 \\
+\addlinespace[3pt]
 Unripe & 339 & 0.707 \ensuremath{\pm} 0.021 & 0.676–0.785 & 49.1 \ensuremath{\pm} 4.7 & 50.0 & 35.0–70.0 \\
-\hline
-\end{longtable}
+\bottomrule
+\end{tabular}
+\end{minipage}\par
 \endgroup
-\end{landscape}
+\par\addvspace{9pt}
 
 With the thump response isolated, 31 acoustic features were extracted from each window using the librosa library. These features fall into three groups, summarized in Table~\ref{tab:extracted-acoustic-features-715}. The spectral features and MFCCs were computed using librosa’s default short-time Fourier transform settings, with windows shorter than the FFT length zero-padded by the library. The five spectral and time-domain features were averaged across the frames of the thump window, while the mean and standard deviation of each MFCC were taken across the same frames. The definition and formula of each feature are provided in Table~\ref{app:table-B1} in \hyperref[app:section-B]{Appendix~B}.
 
@@ -1993,31 +2000,48 @@ Audio augmentation was applied to the training recordings using NumPy and libros
 
 To select the noise types and levels, a sensitivity test was conducted on the training recordings using white, pink, brown, and real background noise at SNRs of 30, 20, 10, and 5 dB. The share of noisy copies assigned to the wrong class by a reference classifier trained on the clean data was measured, along with the length of the detected thump windows. At 10 dB and below, the windows lengthened for all noise types, reaching the 0.6-second limit for white and pink noise, and the misclassification rate rose sharply, with 30\% to 41\% of the ripe copies misclassified even under real and brown noise. White and pink noise also shifted the spectral features toward the opposite class at higher SNRs, while real and brown noise kept the misclassification rate near that of the clean data at 20 and 30 dB, as summarized in Table~\ref{tab:misclassification-rate-of-noisy-training-copies-758} and Figure~\ref{fig:noise-sensitivity-of-classification-and-window-d-760}. Real and brown noise were therefore selected, each added at an SNR drawn at random between 20 and 30 dB relative to the power of the clean thump window.
 
-\FloatBarrier
-\begin{landscape}
+\par\addvspace{9pt}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.11551\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10231\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13201\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08911\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11881\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08911\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12211\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11386\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11716\linewidth-2\tabcolsep\relax}}
-\caption{Misclassification Rate of Noisy Training Copies (\%)}\label{tab:misclassification-rate-of-noisy-training-copies-758}\\
-\hline
-{\bfseries \textbf{Noise Type}} & {\bfseries \textbf{30 dB Ripe}} & {\bfseries \textbf{30 dB Unripe}} & {\bfseries \textbf{20 dB Ripe}} & {\bfseries \textbf{20 dB Unripe}} & {\bfseries \textbf{10 dB Ripe}} & {\bfseries \textbf{10 dB Unripe}} & {\bfseries \textbf{5 dB Ripe}} & {\bfseries \textbf{5 dB Unripe}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Noise Type}} & {\bfseries \textbf{30 dB Ripe}} & {\bfseries \textbf{30 dB Unripe}} & {\bfseries \textbf{20 dB Ripe}} & {\bfseries \textbf{20 dB Unripe}} & {\bfseries \textbf{10 dB Ripe}} & {\bfseries \textbf{10 dB Unripe}} & {\bfseries \textbf{5 dB Ripe}} & {\bfseries \textbf{5 dB Unripe}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\setstretch{1}
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Misclassification Rate of Noisy Training Copies (\%)}\label{tab:misclassification-rate-of-noisy-training-copies-758}
+\centering
+\fontsize{9.5}{11.4}\selectfont
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+ & \multicolumn{2}{c}{\textbf{30 dB}} & \multicolumn{2}{c}{\textbf{20 dB}} & \multicolumn{2}{c}{\textbf{10 dB}} & \multicolumn{2}{c}{\textbf{5 dB}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Noise Type} & \textbf{Ripe} & \textbf{Unripe} & \textbf{Ripe} & \textbf{Unripe} & \textbf{Ripe} & \textbf{Unripe} & \textbf{Ripe} & \textbf{Unripe} \\
+\midrule
 White & 28.2 & 0.4 & 82.3 & 1.1 & 99.2 & 0.0 & 99.2 & 0.0 \\
+\addlinespace[3pt]
 Pink & 7.3 & 0.7 & 21.0 & 8.5 & 83.9 & 8.1 & 99.2 & 0.0 \\
+\addlinespace[3pt]
 Brown & 2.4 & 2.6 & 4.0 & 12.2 & 29.8 & 31.7 & 59.7 & 29.2 \\
+\addlinespace[3pt]
 Real & 3.2 & 2.2 & 4.0 & 3.3 & 41.1 & 7.4 & 62.1 & \textbf{7.7} \\
-\hline
-\end{longtable}
+\bottomrule
+\end{tabular}
+\end{minipage}\par
 \endgroup
-\end{landscape}
+\par\addvspace{9pt}
 
 \begin{figure}[htbp]
   \caption{Noise Sensitivity of Classification and Window Detection}
