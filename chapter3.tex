@@ -17,7 +17,7 @@ This chapter describes the methodological framework used in developing the machi
 
 The study adopted the Modified Waterfall Methodology, which has a linear and sequential structure but with overlapping phases or feedback loops. This methodology is well suited for systems that combine hardware and software, making it a fit for this study.
 
-The research design chosen for this study was the System Development Life Cycle (SDLC), specifically the modified Waterfall Model shown in Figure~\ref{fig:the-modified-waterfall-model-244} sequential structure of the Waterfall Model, which consists of requirements gathering, requirements analysis, system design and development, and testing, aligned with the implementation of image and audio classification for pre-harvest watermelons. Additionally, the modified Waterfall Model allowed the researchers to return to a previous phase whenever errors occurred in the current phase.
+The research design chosen for this study was the System Development Life Cycle (SDLC), specifically the modified Waterfall Model shown in Figure~\ref{fig:the-modified-waterfall-model-244}. The sequential structure of the Waterfall Model, which consists of data gathering, requirements analysis, system design and development, and testing, aligned with the implementation of image and audio classification for pre-harvest watermelons. Additionally, the modified Waterfall Model allowed the researchers to return to a previous phase whenever errors occurred in the current phase.
 
 Because the core requirements of the system, such as the link between a watermelon’s acoustic response and its ripeness (\hyperlink{cite.wongkalasin2021}{Wongkalasin et al., 2021}; \hyperlink{cite.pamungkas2021}{Pamungkas \& Bintoro, 2021}) and the efficacy of machine learning classification and model fusion (\hyperlink{cite.arboleda2020}{Arboleda et al., 2020}; \hyperlink{cite.qi2024}{Qi et al., 2024}), were already well defined, a structured and sequential framework provided the necessary discipline for development. However, the modified aspect of this model was critical in addressing the transition from controlled laboratory conditions to the real-world field conditions targeted in this study, since the system deals with pre-harvest watermelons that are still attached to the vine.
 
@@ -391,7 +391,7 @@ The ESP32-S3-N16R8 also satisfies the deterministic timing, multimodal interfaci
 
 The OV5640 camera module is selected for image acquisition due to its high-resolution imaging capability and onboard image signal processing (ISP). Compared to lower-resolution alternatives such as the OV7670 and OV2640, the OV5640 provides improved detail through its 5-megapixel resolution, enabling more accurate extraction of visual features such as color variation and surface texture associated with ripeness. The module’s built-in JPEG compression reduces memory and bandwidth requirements, while ISP functions such as auto-exposure and auto white balance partially offload low-level image processing from the microcontroller. However, consistent with its documented characteristics, the OV5640 still imposes moderate processing and integration requirements, including driver configuration and memory management. Despite its relatively higher power consumption, its superior image quality and processing support justify its selection for CNN-based classification tasks.
 
-The INMP441 MEMS  is chosen to support acoustic analysis due to its digital I2S output and stable signal characteristics. Unlike analog microphones that rely on analog-to-digital conversion and may introduce noise or distortion, the INMP441 directly outputs 24-bit PCM digital audio, ensuring higher signal integrity. This allows the system to capture subtle variations in resonance and damping properties produced during the thumping process. Additionally, the absence of automatic gain control (AGC) preserves the consistency of amplitude-related features, which is critical for machine learning-based classification. Although its frequency response is limited to approximately 60 Hz to 15 kHz, this range remains sufficient to capture the dominant acoustic signatures relevant to watermelon ripeness detection.
+The INMP441 MEMS microphone is chosen to support acoustic analysis due to its digital I2S output and stable signal characteristics. Unlike analog microphones that rely on analog-to-digital conversion and may introduce noise or distortion, the INMP441 directly outputs 24-bit PCM digital audio, ensuring higher signal integrity. This allows the system to capture subtle variations in resonance and damping properties produced during the thumping process. Additionally, the absence of automatic gain control (AGC) preserves the consistency of amplitude-related features, which is critical for machine learning-based classification. Although its frequency response is limited to approximately 60 Hz to 15 kHz, this range remains sufficient to capture the dominant acoustic signatures relevant to watermelon ripeness detection.
 
 A 6V push-pull solenoid will be employed to generate controlled acoustic excitation. This actuator provides direct linear motion, producing consistent and repeatable impacts on the watermelon surface. Such repeatability is essential to ensure that variations in recorded acoustic signals are attributable to differences in fruit properties rather than inconsistencies in the excitation mechanism. The solenoid’s simple ON/OFF control also facilitates precise timing synchronization with the microphone using minimal control logic. While the device exhibits moderate durability and relatively higher power consumption compared to alternatives such as servo-based or motor-driven mechanisms, it remains more suitable for this application due to its simplicity, strong impulse force, and high repeatability under intermittent operation conditions.
 
@@ -494,7 +494,7 @@ Relay Module & 1 & \textasciitilde{}\pesos{}45 \\
 
 \item \textbf{Signal Processing.} The signal processing component extracted acoustic features from the recorded thump signal to identify patterns that correlate with watermelon ripeness. Each recording was first segmented to isolate the thump response, then transformed from the time domain into the frequency domain using the Fast Fourier Transform (FFT). The resulting spectrum was mapped onto the Mel scale, log-compressed, and passed through a Discrete Cosine Transform (DCT) to produce Mel-Frequency Cepstral Coefficients (MFCCs), which, together with spectral and time-domain features, formed the feature set for audio classification. Frequency-domain and cepstral analysis techniques are commonly used for feature extraction in audio-based classification tasks (\hyperlink{cite.zhang2023}{Zhang \& Li, 2023}). Feature extraction was prototyped in Python using the librosa library, which was used to process the full dataset and generate the features for model training. For on-device processing, the same pipeline was reimplemented in C++ on the ESP32-S3. The Mel filterbank, DCT basis, and feature scaling parameters were precomputed in Python and exported as header files. The exported DCT basis was checked against librosa’s implementation and agreed to within about 10\textsuperscript{-}\textsuperscript{6}, and the exported Decision Tree produced the same predictions as the Python model on all 99 test recordings when run on a computer.
 
-\item \textbf{Deep Learning.} The image processing component analyzed captured watermelon rind images, which served as inputs to a deep learning–based classification model. The implementation of such models requires careful consideration of resource constraints, including memory usage, computational complexity, and accuracy, which can significantly influence system performance and feasibility (\hyperlink{cite.biglari2023}{Biglari \& Tang, 2023}; \hyperlink{cite.zhang2023}{Zhang \& Li, 2023}). Consequently, multiple deep learning architectures were evaluated and tested to ensure that the selected model maintained acceptable classification performance while remaining computationally efficient. Without this evaluation, there would be a risk of selecting a model that operates inefficiently or fails to meet practical implementation requirements.
+\item \textbf{Deep Learning.} The image processing component analyzed captured watermelon rind images, which served as inputs to a deep learning-based classification model. The implementation of such models requires careful consideration of resource constraints, including memory usage, computational complexity, and accuracy, which can significantly influence system performance and feasibility (\hyperlink{cite.biglari2023}{Biglari \& Tang, 2023}; \hyperlink{cite.zhang2023}{Zhang \& Li, 2023}). Consequently, multiple deep learning architectures were evaluated and tested to ensure that the selected model maintained acceptable classification performance while remaining computationally efficient. Without this evaluation, there would be a risk of selecting a model that operates inefficiently or fails to meet practical implementation requirements.
 
 \item \textbf{Acoustic Classification.} The ripeness of the watermelon was determined from the acoustic pipeline using a trained machine learning classifier, which classified the 31 standardized acoustic features of each thump as ripe or unripe. The selected Decision Tree was converted into C code and deployed directly on the microcontroller, allowing it to run without requiring a separate inference framework. For result fusion, the outputs of the acoustic classifier and the deep learning–based image classifier were cross-validated through log-likelihood ratio fusion, in which each prediction is weighted according to the reliability of its classifier, producing a final classification of ripe or unripe, or an inconclusive result when the two classifiers disagree without a clear decision.
 
@@ -596,7 +596,7 @@ This section outlines the design and development process of the system, focusing
 
 \subsection{Hardware Development}
 
-This subsection details the design and development of the hardware components required for the system. It covers the system architecture, circuit diagrams, and hardware design, providing an overview of how each element contributes to the overall functionality. The development process includes both schematic and pictorial representations of the circuit, as well as 3D and 2D models of the hardware, offering a clear view of the system's physical layout and design specifications.
+This section details the design and development of the hardware components required for the system. It covers the system architecture, circuit diagrams, and hardware design, providing an overview of how each element contributes to the overall functionality. The development process includes both schematic and pictorial representations of the circuit, as well as 3D and 2D models of the hardware, offering a clear view of the system's physical layout and design specifications.
 
 \subsubsection{Hardware Architecture}
 
@@ -624,7 +624,7 @@ This section presents a detailed view for the connections of the system. Schemat
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/schematic-diagram-48.png}}
 \end{figure}
 
-The schematic diagram shown in Figure~\ref{fig:schematic-diagram-400} illustrates the detailed connections of the system using the selected components chosen during hardware requirements. At the center of the system is the ESP32-S3 N16N8 WROOM1 CAM microcontroller, which serves as the brain or the hub for processing both audio and image analysis. Key components include the INMP441 microphone, OV5640 camera, solenoid, and ST7789 TFT IPS display.
+The schematic diagram shown in Figure~\ref{fig:schematic-diagram-400} illustrates the detailed connections of the system using the selected components chosen during hardware requirements analysis. At the center of the system is the ESP32-S3 N16N8 WROOM1 CAM microcontroller, which serves as the brain or the hub for processing both audio and image analysis. Key components include the INMP441 microphone, OV5640 camera, solenoid, and ST7789 TFT IPS display.
 
 Based on the datasheet of the ESP32-S3-WROOM CAM, the built-in camera port shares the same connections as the left GPIO pins of the ESP32-S3 board except GPIO 14, which the OV5640 camera will use. GPIO pins 15, 16, 17, 18, 8, 19, 20, and 3 of the MCU is the 8-bit parallel bus, which are grouped to allow the ESP32-S3's LCD-CAM peripheral to "read" the state of all 8 pins at once in a single clock cycle. Pin 46 (PCLK) of the MCU tells the ESP32 when a new pixel of data is ready, pin 6 (XCLK) provides a high-frequency (usually 20MHz or 24MHz) clock to "drive" the camera's internal brain, pins 7 \& 15 (HSYNC/VSYNC) signal the end of a line (Horizontal) and the end of a frame (Vertical). They are essential for the ESP32 to "reconstruct" the image in memory, and pin 45 (PWDN) is used to put the camera to sleep. The microcontroller is powered by two rechargeable 18650 batteries through a stable 5V step down buck converter with its output pins connected to the 5V and GND pins of the ESP32-S3. The batteries are connected to a BMS module for protection and a 2S charger with a USB Type-C port for charging. Two kinds of switches are connected to the microcontroller, one connected to the 5V rail to turn the system on and off, and a pushbutton connected to GPIO45 to trigger the camera then both the solenoid and microphone.
 
@@ -641,7 +641,7 @@ The push-pull solenoid, which is responsible for thumping the watermelon, is con
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/pictorial-diagram-51.png}}
 \end{figure}
 
-Figure~\ref{fig:pictorial-diagram-408} illustrates the physical connections of the system in a realistic way, using the chosen components during hardware requirements. At the center of the system is the ESP32-S3 N16N8 CAM microcontroller, which serves as the brain or the hub for processing both audio and image analysis. Key components include the INMP441 microphone, OV5640 camera, ST7789 TFT IPS display, two 18650 batteries connected in a series, and a push-pull solenoid. Other components include a buck converter to bring down the total voltage of the battery to a stable 5V which the microcontroller needs, a relay to control the solenoid, and a flyback diode to protect the microcontroller from the EMF produced by the push-pull solenoid when it operates.
+Figure~\ref{fig:pictorial-diagram-408} illustrates the physical connections of the system in a realistic way, using the chosen components during hardware requirements. At the center of the system is the ESP32-S3 N16N8 CAM microcontroller, which serves as the brain or the hub for processing both audio and image analysis. Key components include the INMP441 microphone, OV5640 camera, ST7789 TFT IPS display, two 18650 batteries connected in series, and a push-pull solenoid. Other components include a buck converter to bring down the total voltage of the battery to a stable 5V which the microcontroller needs, a relay module to control the solenoid, and a flyback diode to protect the microcontroller from the EMF produced by the push-pull solenoid when it operates.
 
 \subsubsection{Power Management and Consumption Analysis}
 
@@ -712,7 +712,7 @@ Total from battery & 1.546 W — 215 mA @ 7.2V \\
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Estimated total system runtime on battery}\label{tab:estimated-total-system-runtime-on-battery-422}\\
+\caption{Theoretical Power-Budget Estimate (Datasheet-Based, Not Field-Tested)}\label{tab:estimated-total-system-runtime-on-battery-422}\\
 \hline
 \multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{RUNTIME}}} \\
 \hline
@@ -729,6 +729,8 @@ Watermelons per charge & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{1,47
 \hline
 \end{longtable}
 \endgroup
+
+\textit{Note.} These values are analytical design estimates calculated from component datasheet ratings (1.546 W nominal draw) and an assumed 20 s per assessment cycle, rather than measured field performance. Because the field prototype was operated from an external power bank rather than the dual-18650 pack, actual runtime and assessments per charge were not verified during deployment. Field-validated cycle timing and operational volume are reported in Chapter 4 (Section~\ref{sec:runtime}).
 
 \FloatBarrier
 \begingroup
@@ -757,14 +759,14 @@ Full recharge time & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{1.1 – 
 
 \subsubsection{Hardware Design}
 
-This subsection describes the physical structure of the proposed system used for watermelon ripeness analysis. The design includes a three-dimensional (3D) model to visualize the overall structure and a two-dimensional (2D) model that presents the dimensional layout and component placement.
+This subsection describes the physical structure of the system used for watermelon ripeness analysis. The design includes a three-dimensional (3D) model to visualize the overall structure and a two-dimensional (2D) model that presents the dimensional layout and component placement. The dimensions of the system can be found in Appendix~\ref{app:section-A}.
 
 \subsubsection*{3D Model}
 
 This section shows the arrangement of major components such as the camera module, microphone sensor, tapping mechanism, and LCD display. The model provides a clear visualization of how the components are integrated within the enclosure.
 
 \begin{figure}[htbp]
-  \caption{3D Model of the proposed watermelon analysis device.}
+  \caption{3D Model of the watermelon analysis device.}
   \label{fig:3d-model-of-the-proposed-watermelon-analysis-dev-436}
   \centering
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/3d-model-of-the-proposed-watermelon-analysis-device-51.png}}
@@ -774,31 +776,31 @@ The design ensures proper positioning of the imaging and acoustic sensing compon
 
 \subsubsection*{2D Model}
 
-The two-dimensional (2D) model of the proposed device. This section includes multiple orthographic views, such as the top, side, front, and back views, to illustrate the structural layout of the hardware system. These views provide a clearer representation of the device’s dimensions, component placement, and overall configuration.
+The two-dimensional (2D) model of the device. This section includes multiple orthographic views, such as the top, side, front, and back views, to illustrate the structural layout of the hardware system. These views provide a clearer representation of the device’s dimensions, component placement, and overall configuration.
 
 \begin{figure}[htbp]
-  \caption{Front view of the proposed watermelon analysis device.}
+  \caption{Front view of the watermelon analysis device.}
   \label{fig:front-view-of-the-proposed-watermelon-analysis-d-441}
   \centering
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/front-view-of-the-proposed-watermelon-analysis-device-54.png}}
 \end{figure}
 
 \begin{figure}[htbp]
-  \caption{Top view of the proposed watermelon analysis device.}
+  \caption{Top view of the watermelon analysis device.}
   \label{fig:top-view-of-the-proposed-watermelon-analysis-dev-443}
   \centering
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/top-view-of-the-proposed-watermelon-analysis-device-55.png}}
 \end{figure}
 
 \begin{figure}[htbp]
-  \caption{Rear view of the proposed watermelon analysis device.}
+  \caption{Rear view of the watermelon analysis device.}
   \label{fig:rear-view-of-the-proposed-watermelon-analysis-de-445}
   \centering
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/rear-view-of-the-proposed-watermelon-analysis-device-56.png}}
 \end{figure}
 
 \begin{figure}[htbp]
-  \caption{Side view of the proposed watermelon analysis device.}
+  \caption{Side view of the watermelon analysis device.}
   \label{fig:side-view-of-the-proposed-watermelon-analysis-de-447}
   \centering
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/side-view-of-the-proposed-watermelon-analysis-device-57.png}}
@@ -809,6 +811,8 @@ The two-dimensional (2D) model of the proposed device. This section includes mul
 This section presents the software development aspect of the system, covering the architectural design and algorithmic foundations that govern its operation. The software architecture is described through a series of diagrams that illustrate the system's structure, data flow, and behavioral logic, followed by a discussion of the algorithm underlying the ripeness detection and classification process.
 
 \subsubsection{Software Architecture}
+
+This section describes how the device software processes the rind image and tap sound and combines their predictions to assess watermelon ripeness.
 
 \paragraph{Context Level Diagram}
 
@@ -1360,7 +1364,7 @@ Alternative Flow: & The system loops back to retrieve the ripeness result from t
   \includegraphics[width=0.886\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/system-pipeline-65.png}}
 \end{figure}
 
-The model development pipeline begins with two datasets, one of rind images and one of audio recordings of the thump, which are each prepared separately. Preprocessing and feature engineering turn the raw data into inputs that the models can learn from. The images are standardized to a uniform size, checked for duplicates, and divided into training, validation and test sets. The audio recordings are converted into numerical features. The prepared data is then passed to two independent training branches. In the image branch, lightweight convolutional neural network architectures are trained to classify the rind as ripe or unripe. In the audio branch, machine learning classifiers are trained on the extracted acoustic features. Within each branch, the candidate models are compared against one another on held-out data. The best-performing model from each modality is then selected and exported for deployment, where the two models serve as the visual and acoustic components of the fused classification described in Section 3.4.3.
+The model development pipeline begins with two datasets, one of rind images and one of audio recordings of the thump, which are each prepared separately. Preprocessing and feature engineering turn the raw data into inputs that the models can learn from. The images are standardized to a uniform size, checked for duplicates, and divided into training, validation, and test sets. The audio recordings are converted into numerical features. The prepared data is then passed to two independent training branches. In the image branch, lightweight convolutional neural network architectures are trained to classify the rind as ripe or unripe. In the audio branch, machine learning classifiers are trained on the extracted acoustic features. Within each branch, the candidate models are compared against one another on held-out data. The best-performing model from each modality is then selected and exported for deployment, where the two models serve as the visual and acoustic components of the fused classification described in Section 3.4.3.
 
 \subsection{System Integration}
 
@@ -1418,15 +1422,15 @@ The system architecture utilizes a multimodal processing framework that integrat
 
 The operational flow begins with image classification through a convolutional neural network, which triggers a mechanical pulse, followed by the capture and processing of acoustic signals through cepstral and spectral feature extraction and classification. The two classifications are then cross-validated through LLR fusion, as described in Section 3.4.3, to determine the final result, which is communicated to the user through the integrated LCD interface.
 
-\section{System Testing}
+\section{System Testing}\label{sec:field}
 
-Field testing was conducted at a watermelon farm in Barangay Balubal, Cagayan de Oro City. Each watermelon was assessed with the handheld prototype, which captured a rind image at approximately 10 cm and was then placed against the fruit for tapping and acoustic recording. The same fruit was also assessed by an experienced farm harvester and then cut open, with the internal flesh inspection serving as the ground truth. In total, 46 assessments were recorded on 43 watermelons, comprising 35 ripe and 8 unripe watermelons according to the destructive inspection.
+Field testing was conducted at a watermelon farm in Barangay Balubal, Cagayan de Oro City, in a single session under open-field conditions, with natural lighting and ambient background noise.
 
-Ripe and Unripe were the two prediction classes. An Inconclusive result was coded as an assessment error and prompted a retrial on the same fruit. The three Inconclusive results were excluded from the binary confusion matrix, which used the retrial result for each affected fruit, but they remained errors in the first-attempt evaluation.
+Watermelons selected for testing were assessed by the system and by an experienced farm harvester, then cut open for destructive inspection, which served as the ground truth. The system was operated in its intended handheld configuration, with each watermelon tested individually by holding the device at a 10 cm distance from the watermelon to capture an image of the rind, and then placing the device against the fruit to tap using the thumper and record the generated audio. For each assessment, the individual predictions of the acoustic and image classifiers were recorded alongside the fused result, so that each could be evaluated separately.
 
-Watermelons selected for testing were assessed by the system and by an experienced farm harvester, then cut open for destructive inspection, which served as the ground truth. The system was operated in its intended handheld configuration, with each watermelon tested individually by holding the device at a 10 cm distance from the watermelon to capture an image of the watermelon fruit rind, and then placing the device against the fruit to tap using the thumper and record the generated audio. A retrial was performed only when the system returned an Inconclusive result.
+After each watermelon was cut open, its internal condition was judged by the experienced farm harvester through visual and tactile inspection of the flesh. A watermelon was classified as ripe when its flesh showed the deep red color characteristic of the Sweet 16 variety and a firm, crisp texture, and as unripe when its flesh was pale, whitish, or only lightly colored and lacked this texture. No instruments were used during the inspection, and sugar content, Brix, or total soluble solids were not measured, so the ground truth reflects the harvester's judgment of the cut flesh.
 
-Testing was conducted in a single session under open-field conditions, with natural lighting and ambient background noise. For each assessment, the individual predictions of the acoustic and image classifiers were recorded alongside the fused result, so that each could be evaluated separately.
+Ripe and Unripe were the two prediction classes. An Inconclusive result was coded as an assessment error and prompted a retrial on the same fruit. Only the retrial result was used in the binary confusion matrix, while the first attempt was still counted as an error in the Error Rate.
 
 The testing procedure followed a structured approach:
 
@@ -1649,7 +1653,7 @@ Cohen’s Kappa measures the level of agreement between two raters, correcting f
 \end{longtable}
 \endgroup
 
-In this study, Cohen’s Kappa was used to quantify the practical inter-rater reliability between the automated system’s definitive ripeness classifications (Ripe or Unripe) and the manual assessment of an experienced farm harvester.Because the system utilizes a safety mechanism that outputs an "Inconclusive" result when the combined evidence from the acoustic and optical modalities is too weak to support either class, these abstentions were excluded from the Kappa computation to maintain a strictly binary 2\ensuremath{\times}2 matrix, and were instead evaluated separately as an error/re-trial metric.
+In this study, Cohen’s Kappa was used to quantify the practical inter-rater reliability between the automated system’s definitive ripeness classifications (Ripe or Unripe) and the manual assessment of an experienced farm harvester. Because the system utilizes a safety mechanism that outputs an "Inconclusive" result when the combined evidence from the acoustic and optical modalities is too weak to support either class, these abstentions were excluded from the Kappa computation to maintain a strictly binary 2\ensuremath{\times}2 matrix, and were instead accounted for separately through the Error Rate.
 
 A high kappa value indicates that the automated system's decisions align strongly with the expert human judgment of the farmer, building confidence in the system's field utility and facilitating adoption. Conversely, a low kappa value would reveal systematic disagreements between the machine and the human, which would require recalibration of the acoustic thresholds or visual classification logic. Ultimately, the Kappa statistic validates whether the system functions as a reliable decision-support tool for pre-harvest operations.
 
@@ -1703,9 +1707,9 @@ A high SUS score suggests that users found the system easy to learn and operate,
 \label{eq:error-rate}
 \end{equation}
 
-The Error Rate is an operational metric used to evaluate the system's field performance, particularly in how it handles ambiguous cases. Unlike accuracy, which is computed only from definitive predictions, the Error Rate is a stricter measure because it also counts the system's failure to reach a decision. In Equation~\eqref{eq:error-rate}, $FP$ (false positives) is the number of assessments in which the system classified the fruit as Ripe but the reference assessment judged it Unripe, and $FN$ (false negatives) is the number of assessments in which the system classified the fruit as Unripe but the reference judged it Ripe. $E$ is the number of inconclusive outputs, which occur when the combined evidence from the acoustic and optical classifiers is too weak to support either class. $N$ is the total number of assessments, including those that ended in an inconclusive output.
+The Error Rate is an operational metric used to evaluate the system's field performance, particularly in how it handles ambiguous cases. Unlike accuracy, which is computed only from definitive predictions, the Error Rate is a stricter measure because it also counts the system's failure to reach a decision. In Equation~\eqref{eq:error-rate}, $FP$ (false positives) is the number of assessments in which the system classified the fruit as Ripe but the reference assessment judged it Unripe, and $FN$ (false negatives) is the number of assessments in which the system classified the fruit as Unripe but the reference judged it Ripe. $E$ is the number of inconclusive outputs, which occur when the acoustic and optical classifications conflict and the system abstains from giving a Ripe or Unripe answer. $N$ is the total number of assessments, including those that ended in an inconclusive output.
 
-In this study, the Error Rate was used to account for the three assessments that produced an ``Inconclusive'' result. The system is designed to defer ambiguous cases instead of forcing a potentially incorrect classification. An abstention is not an incorrect classification, but it is also not a usable result, so it was counted as an error to avoid overstating performance. Reporting the Error Rate together with accuracy and kappa therefore gives a more transparent view of the system's operational reliability: accuracy and kappa describe how well the system performs when it commits to a decision, while the Error Rate shows how often the system fails to give a correct answer.
+In this study, the Error Rate was used to account for the three assessments that produced an "Inconclusive" result. The system is designed to abstain from classifying when its two classifiers disagree, instead of forcing a potentially incorrect answer. An abstention is not an incorrect classification, but it is also not a usable result, so it was counted as an error to avoid overstating performance. Reporting the Error Rate together with accuracy and kappa therefore gives a more transparent view of the system's operational reliability: accuracy and kappa describe how well the system performs when it commits to a decision, while the Error Rate shows how often the system fails to give a correct answer.
 
 \section{Data Set Preparation}
 
@@ -1717,7 +1721,9 @@ The datasets used for both the visual and audio components of the system were co
 
 Unripe watermelon image and audio samples were collected on September 10, 2026, in the field at a farm in Purok 4, Brgy. Balubal, about 7 days before the farm’s first scheduled harvest, while the watermelons were still attached to the vine and resting on the soil. The unripe state of the watermelons was confirmed by the farmer.
 
-For both classes, multiple recordings were taken from each watermelon, and the images and recordings were collected independently, so individual fruits were not tracked and the image and audio samples were not paired by fruit. Since the two classes were collected at different sites, on different dates, and in different fruit positions, differences between them may partly reflect these collection conditions, which is examined in Section 4.2.1.4. All samples were organized and stored according to their assigned binary label prior to preprocessing.
+The labels in the dataset were assigned through non-destructive judgment, based on the vendors' confirmation for the ripe class and the farmer's assessment for the unripe class, and no fruit was cut during data collection. This differs from the field testing described in Section~\ref{sec:actual}, where each assessed watermelon was cut open and its internal flesh inspected to establish the ground truth. Destructive inspection was therefore used only to evaluate the completed system and not to label the training data. In this study, each sample is defined by the watermelon fruit itself and not by the setting in which it was collected. Although the ripe and unripe samples came from different environments, the image model was trained only on photographs of the watermelon rind, and the appearance of the rind is a property of the fruit that remains the same whether the fruit is on a vendor's display or still on the vine. Since watermelon is a non-climacteric fruit that does not continue to ripen after harvest (\hyperlink{cite.tipu2024}{Tipu \& Sherif, 2024}), the ripe fruits sampled at the market had already reached ripeness before they were harvested and not while on display.
+
+For both classes, multiple recordings were taken from each watermelon, and the images and recordings were collected independently, so individual fruits were not tracked and the image and audio samples were not paired by fruit. Since the two classes were collected at different sites, on different dates, and in different fruit positions, differences between them may partly reflect these collection conditions, which is examined in Section~\ref{sec:selected-model-deployment}. All samples were organized and stored according to their assigned binary label prior to preprocessing.
 
 \subsubsection*{Audio Data Collection}
 
@@ -2177,6 +2183,8 @@ MobileNetV1 is built on depthwise separable convolutions, which split a standard
 
 The ImageNet weights were frozen and the input was scaled to the range \ensuremath{-}1 to 1. The backbone has 218,544 parameters, and the dense layer adds 257 trainable parameters.
 
+MobileNetV1 served as a compact reference model for classifying the 96 \ensuremath{\times} 96 rind photographs. As a photograph passed through the network, its filters produced feature maps, or grids showing where particular visual patterns appeared. The model averaged each of its 256 final maps into one value, giving the classifier 256 numbers to describe the rind. During training, only the final classification layer learned from the ripe and unripe labels. This provided a reference for how well a narrow, pretrained network could perform the task within the storage limits of a handheld device.
+
 \subsubsection*{MobileNetV2}
 
 \begin{figure}[htbp]
@@ -2188,7 +2196,7 @@ The ImageNet weights were frozen and the input was scaled to the range \ensurema
 
 MobileNetV2 replaces the blocks of its predecessor with inverted residual blocks and linear bottlenecks (\hyperlink{cite.sandler2018}{Sandler et al., 2018}). Each block expands the channels with a 1\ensuremath{\times}1 convolution by a factor of six, filters them with a 3\ensuremath{\times}3 depthwise convolution, and projects them back to a narrow representation with a 1\ensuremath{\times}1 convolution that has no activation. The input is added to the output when the stride is 1 and the channel counts match. ReLU6 follows the expansion and depthwise layers. The network has a 3\ensuremath{\times}3 stride-2 stem of 32 filters, 17 blocks, and a final 1\ensuremath{\times}1 convolution to 1280 channels. The first block has no expansion and produces 16 channels. The remaining blocks form six stages with 24, 32, 64, 96, 160 and 320 output channels, containing 2, 3, 4, 3, 3 and 1 blocks. Stride-2 convolutions at the start of the 24-, 32-, 64- and 160-channel stages reduce the feature map to 3\ensuremath{\times}3. The backbone outputs 3\ensuremath{\times}3\ensuremath{\times}1280 features, and ten of its blocks have skip connections.
 
-This study used the full-width model (width multiplier 1.0) with frozen ImageNet weights and the input scaled to the range \ensuremath{-}1 to 1. The backbone has 2,257,984 parameters, and the dense layer adds 1,281 trainable parameters.
+This study used the full-width model (width multiplier 1.0) with frozen ImageNet weights and the input scaled to the range \ensuremath{-}1 to 1. The backbone has 2,257,984 parameters, and the dense layer adds 1,281 trainable parameters. The study used the full-width MobileNetV2 to examine whether a more detailed description of the same rind photograph would improve classification. Within each block, the model expanded the incoming maps into more combinations, examined neighboring areas, and compressed the results before passing them forward. At the end of the network, each photograph was represented by 1,280 values. The final layer learned which combinations of those values were associated with ripe and unripe fruit. Evaluating MobileNetV1 and MobileNetV2 on the same photographs allowed their predictions and storage requirements to be compared directly.
 
 \subsubsection*{MobileNetV3}
 
@@ -2201,7 +2209,7 @@ This study used the full-width model (width multiplier 1.0) with frozen ImageNet
 
 MobileNetV3 was designed with hardware-aware architecture search and combines the inverted residual blocks of MobileNetV2 with squeeze-and-excitation modules and the hard-swish activation (\hyperlink{cite.howard2019}{Howard et al., 2019}). This study used the minimalistic variant of the Small model, which removes squeeze-and-excitation and hard-swish and uses ReLU with 3\ensuremath{\times}3 depthwise kernels only. The network has a 3\ensuremath{\times}3 stride-2 stem of 16 filters, 11 inverted residual blocks, and a final 1\ensuremath{\times}1 convolution to 576 channels. The first block has no expansion and a stride of 2. The next ten blocks have expansion sizes of 72, 88, 96, 240, 240, 120, 144, 288, 576 and 576 channels and output 24, 24, 40, 40, 40, 48, 48, 96, 96 and 96 channels. Blocks 1, 3 and 8 use stride 2, so the feature map is reduced to 3\ensuremath{\times}3, and six blocks have skip connections.
 
-The ImageNet weights were frozen, and the scaling of the input to the range \ensuremath{-}1 to 1 is part of the Keras model. The backbone has 441,000 parameters, and the dense layer adds 577 trainable parameters.
+The ImageNet weights were frozen, and the scaling of the input to the range \ensuremath{-}1 to 1 is part of the Keras model. The backbone has 441,000 parameters, and the dense layer adds 577 trainable parameters. The Small minimalistic version of MobileNetV3 was evaluated as a compact alternative to MobileNetV2. It examined each rind photograph through a series of 3 \ensuremath{\times} 3 filters. Early filters covered small patches of the rind, while later filters combined responses from several patches and could therefore represent patterns extending across a larger area. The network summarized the photograph in 576 values, which the final layer used to predict ripeness. This allowed the study to assess how much classification performance was retained with a smaller image representation.
 
 \subsubsection*{EfficientNet-B0}
 
@@ -2214,7 +2222,7 @@ The ImageNet weights were frozen, and the scaling of the input to the range \ens
 
 EfficientNet-B0 is the baseline network of the EfficientNet family, which was found by architecture search and is enlarged by scaling depth, width and resolution together with a compound coefficient (\hyperlink{cite.tan2019}{Tan \& Le, 2019}). It is built from mobile inverted bottleneck (MBConv) blocks. Each block has a 1\ensuremath{\times}1 expansion convolution, a depthwise convolution, a squeeze-and-excitation module (\hyperlink{cite.hu2018}{Hu et al., 2018}), and a 1\ensuremath{\times}1 projection convolution, with batch normalization and the swish activation. The squeeze-and-excitation module reduces the channels to a quarter of the block input and rescales the channels of the expanded feature map. The network has a 3\ensuremath{\times}3 stride-2 stem of 32 filters and 16 MBConv blocks in seven stages, followed by a 1\ensuremath{\times}1 convolution to 1280 channels. The stages have 1, 2, 2, 3, 3, 4 and 1 blocks, output 16, 24, 40, 80, 112, 192 and 320 channels, use depthwise kernels of 3\ensuremath{\times}3, 3\ensuremath{\times}3, 5\ensuremath{\times}5, 3\ensuremath{\times}3, 5\ensuremath{\times}5, 5\ensuremath{\times}5 and 3\ensuremath{\times}3, and use an expansion factor of 1 in the first stage and 6 in the others. Stride-2 convolutions in stages 2, 3, 4 and 6 reduce the feature map to 3\ensuremath{\times}3, and nine blocks have skip connections.
 
-The Keras model contains its own rescaling and normalization layers, so it received pixel values from 0 to 255. The ImageNet weights were frozen. The backbone has 4,049,571 parameters, and the dense layer adds 1,281 trainable parameters. An L2 penalty of 0.001 was applied to the weights of the dense layer.
+The Keras model contains its own rescaling and normalization layers, so it received pixel values from 0 to 255. The ImageNet weights were frozen. The backbone has 4,049,571 parameters, and the dense layer adds 1,281 trainable parameters. An L2 penalty of 0.001 was applied to the weights of the dense layer. EfficientNet-B0 was used to assess whether giving different visual patterns different emphasis for each photograph helped distinguish ripe from unripe watermelons. Within a block, the model summarized the response of each feature map and used those summaries to adjust how much each map contributed to the next stage. The final layer learned how to combine the resulting image measurements into a ripeness prediction. EfficientNet-B0 was subsequently selected for the handheld device. On the ESP32-S3, it processed the prepared camera image and supplied the image prediction and its confidence to the software that combined the image and acoustic assessments.
 
 \subsubsection*{EfficientNet-Lite0}
 
@@ -2227,7 +2235,7 @@ The Keras model contains its own rescaling and normalization layers, so it recei
 
 EfficientNet-Lite0 is a variant of EfficientNet-B0 adapted for mobile and edge devices (\hyperlink{cite.liu2020}{Liu, 2020}). It keeps the stage layout of B0, with the same block counts, kernel sizes, strides and channel widths, and a 1280-channel final convolution. It removes the squeeze-and-excitation modules and replaces swish with ReLU6, which makes the network easier to quantize. Its stem and final convolution are also left unscaled.
 
-This study loaded a pretrained feature-extraction version from TensorFlow Hub and kept it frozen. Its input was scaled to the range 0 to 1, and it returns a vector of 1280 values, so no additional pooling was needed. The model has 3,414,305 parameters, of which 1,281 in the dense layer were trained. An L2 penalty of 0.001 was applied to the weights of the dense layer.
+This study loaded a pretrained feature-extraction version from TensorFlow Hub and kept it frozen. Its input was scaled to the range 0 to 1, and it returns a vector of 1280 values, so no additional pooling was needed. The model has 3,414,305 parameters, of which 1,281 in the dense layer were trained. An L2 penalty of 0.001 was applied to the weights of the dense layer. EfficientNet-Lite0 provided a direct comparison with EfficientNet-B0 for use on the handheld device. Both models processed the same rind photographs and summarized each image in 1,280 values. Lite0 used simpler operations and omitted the step that adjusts the emphasis of individual feature maps for each photograph. Its pretrained feature extractor produced the 1,280 values directly, and a classification layer was trained on the watermelon labels. Both models were also evaluated after conversion to the reduced-precision format used for deployment, allowing the study to compare their predictions in the form intended for the device.
 
 \subsubsection*{ShuffleNetV1}
 
@@ -2240,7 +2248,7 @@ This study loaded a pretrained feature-extraction version from TensorFlow Hub an
 
 ShuffleNetV1 lowers the cost of the 1\ensuremath{\times}1 convolutions, which dominate the computation of efficient networks, by replacing them with group convolutions. A channel shuffle operation lets information pass between the groups (\hyperlink{cite.zhang2018}{Zhang et al., 2018}). Each unit contains a 1\ensuremath{\times}1 group convolution, a channel shuffle, a 3\ensuremath{\times}3 depthwise convolution, and a second 1\ensuremath{\times}1 group convolution, with batch normalization throughout and ReLU after the first convolution. The bottleneck width of a unit is one quarter of its output channels. In a unit with stride 1, the input is added to the output. In a unit with stride 2, a 3\ensuremath{\times}3 stride-2 average pooling of the input is concatenated with the output instead. This study used 3 groups. The network has a 3\ensuremath{\times}3 stride-2 stem of 24 filters followed by 3\ensuremath{\times}3 stride-2 max pooling, and then three stages of 4, 8 and 4 units with 240, 480 and 960 output channels at resolutions of 12\ensuremath{\times}12, 6\ensuremath{\times}6 and 3\ensuremath{\times}3. The first 1\ensuremath{\times}1 convolution of the first unit is not grouped because its input has only 24 channels.
 
-The network was trained from scratch with the input scaled to the range \ensuremath{-}1 to 1. The backbone has 929,208 parameters, and the dense layer adds 961.
+The network was trained from scratch with the input scaled to the range \ensuremath{-}1 to 1. The backbone has 929,208 parameters, and the dense layer adds 961. ShuffleNetV1 was used to determine how well an image model could learn visual patterns directly from the study’s labeled rind photographs. Its filters were trained from scratch. Within each block, separate groups processed different feature maps. The model then rearranged the maps so that the next groups received information from several earlier groups. During training, an incorrect prediction could lead to adjustments throughout the network, from the filters examining local rind patterns to the final layer assigning the ripeness label. This gave the study a comparison with the models that used fixed, pretrained filters.
 
 \subsubsection*{ShuffleNetV2}
 
@@ -2253,7 +2261,7 @@ The network was trained from scratch with the input scaled to the range \ensurem
 
 ShuffleNetV2 was designed using practical guidelines about memory access cost and parallelism, which led to equal channel widths in the convolutions of a unit, no group convolutions, and fewer element-wise operations (\hyperlink{cite.ma2018}{Ma et al., 2018}). Each basic unit splits its input channels into two halves. One half is passed through unchanged, and the other goes through a 1\ensuremath{\times}1 convolution, a 3\ensuremath{\times}3 depthwise convolution and a second 1\ensuremath{\times}1 convolution, with batch normalization and ReLU. The two halves are concatenated and a channel shuffle follows. The first unit of each stage downsamples. In this unit both branches receive the full input, the left branch applies a 3\ensuremath{\times}3 stride-2 depthwise convolution and a 1\ensuremath{\times}1 convolution, the right branch applies a 1\ensuremath{\times}1 convolution, a 3\ensuremath{\times}3 stride-2 depthwise convolution and a 1\ensuremath{\times}1 convolution, and the branches are concatenated and shuffled. The network has the same stem as ShuffleNetV1, then three stages of 4, 8 and 4 units with 116, 232 and 464 output channels at resolutions of 12\ensuremath{\times}12, 6\ensuremath{\times}6 and 3\ensuremath{\times}3, and a final 1\ensuremath{\times}1 convolution to 1024 channels. It has no addition-based skip connections.
 
-The network was trained from scratch with the input scaled to the range \ensuremath{-}1 to 1. The backbone has 1,269,784 parameters, and the dense layer adds 1,025.
+The network was trained from scratch with the input scaled to the range \ensuremath{-}1 to 1. The backbone has 1,269,784 parameters, and the dense layer adds 1,025. ShuffleNetV2 was trained on the same rind photographs as ShuffleNetV1. In a typical block, one half of the feature maps passed forward unchanged while the other half underwent further filtering. The two halves were then joined and shuffled, giving the next block access to both the earlier patterns and the newly processed information. The ripe and unripe labels guided the training of both the filters and the final classifier. Using the same training and test sets for both ShuffleNet versions allowed their different ways of processing the maps to be evaluated on the same fruit images.
 
 \subsubsection*{SqueezeNet v1.1}
 
@@ -2266,7 +2274,7 @@ The network was trained from scratch with the input scaled to the range \ensurem
 
 SqueezeNet reduces the number of parameters by building the network from fire modules (\hyperlink{cite.iandola2016}{Iandola et al., 2016}). A fire module contains a 1\ensuremath{\times}1 squeeze convolution, followed by an expand layer in which 1\ensuremath{\times}1 and 3\ensuremath{\times}3 convolutions run in parallel and their outputs are concatenated. Version 1.1 starts with a 3\ensuremath{\times}3 stride-2 convolution of 64 filters instead of the 7\ensuremath{\times}7 convolution of 96 filters used in the original version, followed by 3\ensuremath{\times}3 stride-2 max pooling. Eight fire modules follow, with max pooling after the first pair and after the second pair. The squeeze layers have 16, 16, 32, 32, 48, 48, 64 and 64 filters, and each expand branch has 64, 64, 128, 128, 192, 192, 256 and 256 filters. The module outputs therefore have 128, 128, 256, 256, 384, 384, 512 and 512 channels, and the backbone outputs 5\ensuremath{\times}5\ensuremath{\times}512 features. All convolutions use ReLU, and the network has neither batch normalization nor skip connections.
 
-The network was assembled layer by layer and loaded with published ImageNet weights, which were frozen. The input was converted to BGR channel order and the ImageNet channel means were subtracted, without scaling. The backbone has 722,496 parameters, and the dense layer adds 513 trainable parameters.
+The network was assembled layer by layer and loaded with published ImageNet weights, which were frozen. The input was converted to BGR channel order and the ImageNet channel means were subtracted, without scaling. The backbone has 722,496 parameters, and the dense layer adds 513 trainable parameters. SqueezeNet v1.1 was evaluated as another way to keep the image classifier small enough for a portable device. As a rind photograph passed through each Fire module, one branch combined responses at the same position, while a second branch included responses from neighboring positions. This allowed a location on the rind to be represented both by its local appearance and by the pattern immediately around it. The final maps were averaged into 512 values, and the classification layer learned how those values corresponded to the ripe and unripe labels. Its classification results and converted model size were compared with those of the other compact architectures.
 
 % Scope the temporary page layout and its baseline to this landscape page.
 \begingroup
@@ -2495,5 +2503,30 @@ To examine how image preparation affected the results, each prepared test photog
 The eight retained configurations were converted to TensorFlow Lite with 8-bit integer inputs and outputs. A representative set of 100 prepared training images was sampled without replacement to calibrate the conversion. The saved weights were converted with augmentation and dropout disabled. Each model was exported as a TensorFlow Lite file and a C array.
 
 Each converted model was tested on the same 49 prepared images. The input scale and zero point converted the RGB values to integers, and the output scale and zero point were used to recover the unripe score. Predictions were assigned at the same 0.5 cutoff.
+
+\subsection{Testing Documentation}
+
+Photographs were taken during field testing at the Balubal farm to document the procedure. Figure~\ref{fig:field-testing} shows the device placed on a watermelon during assessment, Figure~\ref{fig:device-output} shows a classification result displayed on the device screen, and Figure~\ref{fig:cut-verification} shows an assessed watermelon being cut open to establish the ground truth.
+
+\begin{figure}[htbp]
+  \caption{Field Testing}
+  \label{fig:field-testing}
+  \centering
+  \includegraphics[trim=0 639.86 0 204.19,clip,width=.82\linewidth,height=.60\textheight,keepaspectratio]{figures/field-testing.jpg}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Device Output Screens}
+  \label{fig:device-output}
+  \centering
+  \includegraphics[width=.90\linewidth,height=.60\textheight,keepaspectratio]{figures/device-output.png}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Ground Truth Verification}
+  \label{fig:cut-verification}
+  \centering
+  \includegraphics[trim=0 307.73 0 385.37,clip,width=.82\linewidth,height=.60\textheight,keepaspectratio]{figures/cut-verification.jpg}
+\end{figure}
 
 \end{thesisprose}
