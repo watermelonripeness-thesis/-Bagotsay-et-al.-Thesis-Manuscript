@@ -809,7 +809,7 @@ While the individual evaluations against the ground truth highlight the capabili
 \fontsize{12}{15}\selectfont
 \begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
 \begin{tabular}{%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
   >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
   >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
   >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
@@ -820,14 +820,12 @@ While the individual evaluations against the ground truth highlight the capabili
   >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
 }
 \toprule
- & & & \multicolumn{2}{c}{\textbf{Ripe}} & \multicolumn{2}{c}{\textbf{Unripe}} & \multicolumn{2}{c}{\textbf{False}} \\
-\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-\textbf{Comparison Type} & \textbf{Agreement or accuracy} & \textbf{Macro F1-Score} & \textbf{Precision} & \textbf{Recall} & \textbf{Precision} & \textbf{Recall} & \textbf{Positives} & \textbf{Negatives} \\
+\textbf{Comparison Type} & \textbf{Agreement or accuracy} & \textbf{Macro F1-Score} & \textbf{Precision (Ripe)} & \textbf{Recall (Ripe)} & \textbf{Precision (Unripe)} & \textbf{Recall (Unripe)} & \textbf{False Positives} & \textbf{False Negatives} \\
 \midrule
 System vs. Farmer & 97.67\% & 96.62\% & 100.00\% & 97.06\% & 90.00\% & 100.00\% & 0 & 1 \\
-\midrule
+\addlinespace[4pt]
 System vs. Ground Truth & 95.35\% & 92.97\% & 100.00\% & 94.29\% & 80.00\% & 100.00\% & 0 & 2 \\
-\midrule
+\addlinespace[4pt]
 Farmer vs. Ground Truth & 97.67\% & 96.33\% & 100.00\% & 97.14\% & 88.89\% & 100.00\% & 0 & 1 \\
 \bottomrule
 \end{tabular}
@@ -1128,15 +1126,15 @@ To evaluate the system's performance efficiency, on-device execution latency was
 \textbf{Modality / Stage} & \textbf{Mean Inference Time (ms)} & \textbf{SD (ms)} & \textbf{Min–Max (ms)} \\
 \midrule
 Optical Preprocessing (\(240 \times 240\) Crop, \(224 \times 224\) CLAHE/\allowbreak{}Sharpen/\allowbreak{}LAB, \(96 \times 96\) Resize) & 1,722.244 ms & 10.005 ms & 1,682.084 – 1,747.173 ms \\
-\midrule
+\addlinespace[4pt]
 Optical Model Inference (INT8 EfficientNet-B0) & 15,194.857 ms & 39.352 ms & 15,135.180 – 15,276.626 ms \\
-\midrule
+\addlinespace[4pt]
 \textbf{Optical Modality Subtotal} & 16,917.101 ms & 45.101 ms & 16,830.137 – 17,007.572 ms \\
-\midrule
+\addlinespace[4pt]
 Acoustic Modality (Windowing, 31 - Feature DSP Extraction \& Decision Tree) & 22.187 ms & 20.870 ms & 5.330 – 59.772 ms \\
-\midrule
+\addlinespace[4pt]
 Decision Fusion (LLR Calculation + Confidence Weighting) & 0.059 ms & 0.003 ms & 0.056 – 0.070 ms \\
-\midrule
+\addlinespace[4pt]
 \textbf{Total Computational Pipeline} & 16,939.347 ms & 44.743 ms & 16,865.080 – 17,014.104 ms \\
 \bottomrule
 \end{tabular}
@@ -1220,21 +1218,21 @@ A fixed peak-frequency threshold was not used because the relationship between d
 \fontsize{12}{15}\selectfont
 \begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
 \begin{tabular}{%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.24\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.33\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.43\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.24\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.33\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.43\linewidth-2\tabcolsep\relax}%
 }
 \toprule
 \textbf{Author(s)} & \textbf{Excitation and capture} & \textbf{Feature or decision rule} \\
 \midrule
 \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)} & Transmitted tones, vibration sensor & Received amplitude at 129 and 172 Hz \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.pamungkas2021}{Pamungkas \& Bintoro (2021)} & Spring-loaded knock, clip-on microphone & Dominant frequency and magnitude \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.chen2022}{Chen et al. (2022)} & Induced vibration, acoustic coupler & Wavelet features from pineapple vibrations \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.okafor2020}{Okafor (2020)} & Mechanical thump, microphone & FFT magnitude threshold of 0.00025 \\
-\midrule
+\addlinespace[4pt]
 \textbf{This Study (2026)} & Solenoid-driven tap, INMP441 microphone at 16 kHz & 31 features (13 MFCC means and SDs, spectral centroid, bandwidth, rolloff, ZCR, RMS energy) \\
 \bottomrule
 \end{tabular}
@@ -1280,9 +1278,9 @@ The Decision Tree result also differs from that of \hyperlink{cite.ibba2021}{Ibb
 \fontsize{12}{15}\selectfont
 \begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
 \begin{tabular}{%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
   >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
   >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
   >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
@@ -1292,11 +1290,11 @@ The Decision Tree result also differs from that of \hyperlink{cite.ibba2021}{Ibb
 \textbf{Study} & \textbf{Classifiers compared} & \textbf{Best classifier} & \textbf{Accuracy (\%)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
 \midrule
 \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} & SVM only & SVM & 92.5 & 0.87 & 1.00 & 0.93 \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.ibba2021}{Ibba et al. (2021)} & LR, DT, NB, KNN, SVM, MLP (1 and 2 layers) & MLP, 1 layer & – & – & – & 0.722 \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} & GNB, SVM, FANN & FANN & 93.6 & 0.914 & – & – \\
-\midrule
+\addlinespace[4pt]
 This Study (2026) & NB, SVM, DT, RF, XGBoost, LR, KNN & Decision Tree & 99.0 & 1.000 & 0.968 & 0.984 \\
 \bottomrule
 \end{tabular}
@@ -1337,23 +1335,23 @@ The present study divided 485 rind photographs into 388 training, 48 validation,
 \fontsize{9.5}{11}\selectfont
 \begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
 \begin{tabular}{%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
   >{\centering\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
 }
 \toprule
 \textbf{Author(s)} & \textbf{Technology Used} & \textbf{Processing Technique} & \textbf{Architecture} & \textbf{Portability} & \textbf{Primary Limitation} & \textbf{Metrics} \\
 \midrule
 \hyperlink{cite.qi2024}{Qi et al. (2024)} & NIR hyperspectral camera (1053–1681 nm, 256 bands) & Successive Projections Algorithm (SPA) band selection; Savitzky-Golay smoothing; Standard Normal Variate (SNV) normalization & SVM, XGBoost; 1D CNN ensemble (LeNet, GoogLeNet, ResNet) with weighted scoring mechanism & Yes & Cannot distinguish co-occurring same-color objects; requires sufficient color contrast & Weighted ensemble accuracy: 87.97\%; SPA reduces 256 bands to discriminative subset \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.xu2024}{Xu et al. (2024)} & RGB camera (greenhouse environment) & RFAConv backbone, C2f-FE module (FasterNet + EMA attention), WIoU loss function & YOLO-RFEW (enhanced YOLOv8n) & Yes & Visual cues only; no internal ripeness assessment; designed for greenhouse robotics & Precision: 93.16\%; Recall: 83.22\%; F1: 87.91\%; mAP: 90.82\%; Model size: 4.75 MB; Inference: 1.5 ms \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.shah2025}{Shah et al. (2025)} & Specim IQ portable hyperspectral camera (400–1000 nm, 204 bands); SONY A7R3 RGB camera & SPA band selection, U\textsuperscript{2}Net image segmentation, RGB and HSI preprocessing pipelines & 11 CNN architectures trained from scratch: ResNet18, ResNet101, SqueezeNet, ShuffleNet, MobileNet-v2, MobileNet-v3-l, RegNet-y-\allowbreak{}800mf, RegNet-y-\allowbreak{}8gf, EfficientNet-v2-s & Limited & Greenhouse only; limited cultivar diversity; expensive HSI hardware required & N (HSI): R\textsuperscript{2}=0.958 (MobileNet-v3-l); K (HSI): R\textsuperscript{2}=0.947 (MobileNet-v2); Reducing sugar (RGB): R\textsuperscript{2}=0.936 (ResNet18); Sucrose (RGB): R\textsuperscript{2}=0.958 (RegNet-y-\allowbreak{}8gf); RGB outperforms HSI for sugar \\
-\midrule
+\addlinespace[4pt]
 \textbf{This Study (2026)} & OV5640 RGB camera on a handheld ESP32-S3 device & Rind images resized to 96 \ensuremath{\times} 96 pixels for RGB classification & EfficientNet-B0 (INT8) & Yes & Image assessment uses external rind features & Accuracy 97.96\%, macro precision 98.00\%, macro recall 98.00\%, macro F1 97.96\% (49 test images) \\
 \bottomrule
 \end{tabular}
@@ -1385,30 +1383,34 @@ Table~\ref{tab:comparison-of-related-studies-on-digital-signal-1348} compares th
 \fontsize{11}{13.2}\selectfont
 \begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
 \begin{tabular}{%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}%
-  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}%
 }
 \toprule
 \textbf{Author(s)} & \textbf{Crop and measurement} & \textbf{Architectures, classifiers, or decision rule} & \textbf{Assessment target or outcome} \\
 \midrule
 \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)} & Watermelon, transmitted tones & Feedforward artificial neural network using FFT amplitudes at 129 and 172 Hz & Not fully ripe, ripe, or near rotten \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.pamungkas2021}{Pamungkas \& Bintoro (2021)} & Watermelon, spring-loaded knock & Dominant-frequency threshold of 150 Hz or lower & Harvest maturity \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.chen2022}{Chen et al. (2022)} & Pineapple, induced vibration & Wavelet kernel decomposition, unsupervised clustering, then AdaBoost classification & Ripeness screening on acoustic frames \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.okafor2020}{Okafor (2020)} & Watermelon, mechanical thump & FFT magnitude threshold of 0.00025 & Ripeness \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} & Watermelon, near-infrared reflectance & Support vector machine (SVM) & Ripe or unripe, 92.5\% accuracy \\
-\midrule
+\addlinespace[4pt]
+\hyperlink{cite.ibba2021}{Ibba et al. (2021)} & Strawberry, bioimpedance spectroscopy & Logistic regression, decision tree, naïve Bayes, KNN, SVM, and multilayer perceptrons (MLPs) with one or two hidden layers & Binary ripeness classification, F1 of 0.722 for the MLP with one hidden layer \\
+\addlinespace[4pt]
+\hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} & Mango, skin color, weight, and capacitance & Gaussian naïve Bayes, SVM, and feedforward artificial neural network (FANN) & Binary ripeness classification, 93.6\% accuracy for the FANN on balanced data \\
+\addlinespace[4pt]
 \hyperlink{cite.qi2024}{Qi et al. (2024)} & Watermelon seeds, near-infrared hyperspectral images & One-dimensional LeNet, GoogLeNet, and ResNet, each with full and selected bands, plus a weighted scoring ensemble & Ten seed varieties, 87.97\% ensemble accuracy \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.xu2024}{Xu et al. (2024)} & Muskmelon, greenhouse RGB images & YOLO-RFEW & Fruit detection by ripeness class, 90.82\% mean average precision for YOLO-RFEW \\
-\midrule
+\addlinespace[4pt]
 \hyperlink{cite.shah2025}{Shah et al. (2025)} & Muskmelon leaves and fruit, RGB and hyperspectral images & RegNetY-8GF & Leaf nutrients and fruit sugars, RGB sucrose regression R\textsuperscript{2} of 0.958 for RegNetY-8GF \\
-\midrule
+\addlinespace[4pt]
 \textbf{This Study (2026)} & Sweet 16 F1 watermelon, solenoid tap and 96 \ensuremath{\times} 96 RGB rind image & Decision tree and EfficientNet-B0 with log-likelihood ratio weighting. & Preharvest ripeness classification. After three retrials, 41 of 43 final verdicts agreed with cut-fruit inspection (95.35\%). \\
 \bottomrule
 \end{tabular}
