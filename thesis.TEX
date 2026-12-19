@@ -28,7 +28,12 @@
 \phantomsection\addcontentsline{toc}{chapter}{TABLE OF CONTENTS}
 \tableofcontents\newpage
 \phantomsection\addcontentsline{toc}{chapter}{LIST OF TABLES}
-\listoftables \newpage
+\begingroup
+\small
+\renewcommand{\cfttabindent}{0pt}
+\renewcommand{\cfttabnumwidth}{3em}
+\listoftables\clearpage
+\endgroup
 \phantomsection\addcontentsline{toc}{chapter}{LIST OF FIGURES} 
 \listoffigures\newpage
 

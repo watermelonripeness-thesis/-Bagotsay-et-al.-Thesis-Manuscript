@@ -826,9 +826,9 @@ While the individual evaluations against the ground truth highlight the capabili
 \midrule
 System vs. Farmer & 97.67\% & 96.62\% & 100.00\% & 97.06\% & 90.00\% & 100.00\% & 0 & 1 \\
 \midrule
-System vs. Ground Truth & 95.35\% & 92.98\% & 100.00\% & 94.29\% & 80.00\% & 100.00\% & 0 & 2 \\
+System vs. Ground Truth & 95.35\% & 92.97\% & 100.00\% & 94.29\% & 80.00\% & 100.00\% & 0 & 2 \\
 \midrule
-Farmer vs. Ground Truth & 97.67\% & 96.34\% & 100.00\% & 97.14\% & 88.89\% & 100.00\% & 0 & 1 \\
+Farmer vs. Ground Truth & 97.67\% & 96.33\% & 100.00\% & 97.14\% & 88.89\% & 100.00\% & 0 & 1 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -1155,6 +1155,36 @@ In contrast, the acoustic pipeline—spanning relay-click blanking, adaptive thu
 Combining the mean on-device computational pipeline (16.939 s) with the fixed I2S audio capture window (1.240 s: 400 ms pre-trigger, 40 ms solenoid pulse, and 800 ms post-trigger) gives a measured automated processing-and-capture time of 18.179 s per assessment attempt. Across the 46 field assessment attempts (779.2 s of measured computation and 57.0 s of fixed audio capture, or 836.2 s combined), this still excludes camera frame capture, manual camera aiming, repositioning the barrel onto the rind, reading the display, and the 3-second result hold prior to returning to live view. During actual deployment at Barangay Balubal, 43 Sweet 16 F1 watermelons were evaluated in 46 total attempts, with 3 initial Inconclusive outputs requiring a single retrial (a 6.98\% retrial rate). Because each fruit assessment paused for manual farmer evaluation and destructive cut-fruit verification and because the prototype ran on an external power bank rather than the dual-18650 battery pack, sustained hourly throughput (melons per hour) and total assessments per battery charge were not measured in the field. Consequently, this study does not extrapolate theoretical capacity estimates (such as hourly or per-charge counts) as achieved field performance.
 
 Although the system was developed to facilitate more efficient ripeness assessment, the approximate assessment duration of 30 seconds per watermelon may exceed the time required by an experienced farmer to manually evaluate a fruit. However, the practical value of the system also lies in its ability to provide a standardized assessment through acoustic and optical measurements, reducing reliance on individual experience and subjective judgment. As demonstrated in Section~\ref{sec:actual}, the system achieved 97.67\% agreement with the experienced farmer, supporting its potential as a supplementary decision-making tool, particularly for less experienced harvesters. Since a direct comparison of manual and automated assessment durations was not conducted, the extent to which the system reduces harvesting time remains unverified.
+
+\Needspace{155pt}
+\subsubsection{Component Testing Evaluation}\label{sec:component-evaluation}
+
+The researchers tested the seven hardware components individually before assembly, following the procedure in Section~\ref{sec:individual-component-tests}. Table~\ref{tab:component-evaluation} summarizes the results. Four components passed without qualification. The solenoid, battery pack, and battery management system (BMS) passed their individual tests, but the assembled device experienced a voltage drop when the solenoid fired.
+
+\FloatBarrier
+\begin{wholethesistable}
+\caption{Component Test Results}\label{tab:component-evaluation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.13\linewidth}@{}}
+\hline
+\textbf{Component} & \textbf{Test procedure} & \textbf{Observed result} & \textbf{Status} \\
+\hline
+OV5640 camera & Check focus, exposure, and frame transfer to PSRAM during streaming. & The central region remained clear and frames transferred without corruption. & Passed \\
+INMP441 MEMS microphone & Record at 16~kHz in open air and against the rind. & No dropouts or clipping occurred. The supplementary test yielded a median SNR of 48.14~dB against the rind. & Passed \\
+ST7789 TFT display & Display the live preview, alignment box, prompts, and verdicts over SPI. & The display rendered all items without freezing or visual glitches. & Passed \\
+6~V push-pull solenoid & Apply a 40~ms relay pulse against the rind. & The solenoid struck consistently. Battery voltage dropped by about 2~V during actuation. & Passed with note \\
+Two 18650 cells (3.6~V, 2{,}200~mAh each) & Monitor voltage at idle, during inference, and during actuation. & Voltage remained stable at idle and during inference but dropped under peak solenoid load. & Passed with note \\
+2S battery management system & Check overcharge, overdischarge, and short-circuit protection. & No unexpected cutouts occurred in bench tests. The BMS detected the solenoid current draw. & Passed with note \\
+2S charging module & Charge the two-cell pack through the USB Type-C input. & The pack charged without overheating or communication faults. & Passed \\
+\hline
+\end{tabularx}
+\par\smallskip
+\raggedright\textit{Note.} A status of \textit{Passed with note} indicates that the component operated individually but was part of the power circuit affected by the voltage drop.
+\end{wholethesistable}
+
+Adding bulk capacitors did not eliminate the voltage drop. The researchers therefore used an external power bank during field testing. The tests did not establish whether the BMS disconnected the pack during solenoid actuation.
 
 \section{Comparison with Related Literature}
 

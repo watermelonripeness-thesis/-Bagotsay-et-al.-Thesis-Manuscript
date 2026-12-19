@@ -1680,7 +1680,7 @@ The Error Rate is an operational metric used to evaluate the system's field perf
 
 In this study, the Error Rate was used to account for the three assessments that produced an "Inconclusive" result. The system abstains when the combined log-odds fall within the inconclusive range of $-0.40$ to $0.40$, inclusive. An abstention is not an incorrect classification, but it is also not a usable result, so it was counted as an error to avoid overstating performance. Reporting the Error Rate together with accuracy and kappa therefore gives a more transparent view of the system's operational reliability: accuracy and kappa describe how well the system performs when it commits to a decision, while the Error Rate shows how often the system fails to give a correct answer.
 
-\subsection{Component Testing}
+\subsection{Component Testing}\label{sec:individual-component-tests}
 Before integration, the researchers tested the OV5640 camera, INMP441 MEMS microphone, ST7789 TFT display, solenoid, two 18650 lithium-ion cells, battery management system (BMS), and 2S charging module individually using the ESP32-S3-N16R8. The tests checked electrical stability, communication, and mechanical operation. A component passed if it operated across repeated test cycles without communication errors, freezes, or unexpected resets. The researchers addressed faults observed in these individual tests before assembly. Integrated operation revealed a separate voltage drop during solenoid actuation, so the prototype used an external power bank for field testing.
 
 \section{Data Set Preparation}
@@ -1892,8 +1892,6 @@ Before training the classifiers, an exploratory data analysis was conducted to u
 \par{\small (b) Min-max normalized across both classes\par}
 \end{figure}
 \begin{figure}[htbp]
-  \ContinuedFloat
-  \caption[]{Pairplots of the five acoustic features most correlated with ripeness (continued)}
   \centering
 \includegraphics[width=.90\linewidth,height=.29\textheight,keepaspectratio]{\detokenize{figures/pairplots-of-the-five-acoustic-features-most-correlated-with-76.png}}
 \par{\small (c) Min-max normalized within each class\par}

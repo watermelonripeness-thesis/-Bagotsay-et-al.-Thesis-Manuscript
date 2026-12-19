@@ -140,14 +140,26 @@ mfcc13\_\allowbreak{}std & Variation of this detail within the thump window. & \
 \end{longtable}
 \endgroup
 
-\textit{Note.} \(S(k)\) is the magnitude of frequency bin \(k\), \(f(k)\) is its frequency in hertz, \(x(n)\) is the \(n\)-th sample of a frame, \(N\) is the number of samples per frame, and \(T\) is the number of frames in the thump window. The MFCC of frame \(t\) is computed as\endgroup
+\noindent\begin{minipage}{\linewidth}
+\textit{Note.} \(S(k)\) is the magnitude of frequency bin \(k\), \(f(k)\) is its frequency in hertz, \(x(n)\) is the \(n\)-th sample of a frame, \(N\) is the number of samples per frame, and \(T\) is the number of frames in the thump window. For frame \(t\), the \(m\)-th Mel-frequency cepstral coefficient is
+\[
+  c_t(m) = \alpha_m \sum_{j=1}^{M} L_{t,j}
+  \cos\!\left(\frac{\pi m(j-\tfrac{1}{2})}{M}\right),
+  \qquad m=0,\ldots,12,
+\]
+where \(M\) is the number of Mel filters, \(L_{t,j}\) is the log energy of filter \(j\) in frame \(t\), and \(\alpha_m\) is the normalization factor of the discrete cosine transform.
+\end{minipage}\par\endgroup
 
 \thesisappendix{C}{Acoustic Model Training and Validation Results}
 
 \begin{figure}[htbp]
 \appendixexhibit{figure}{C1}{Cross-Validation F1-Scores of the Sampled Decision Tree Configurations by Maximum Depth}
 {\centering 
-\includegraphics[width=0.980\linewidth,height=.66\textheight,keepaspectratio]{\detokenize{figures/cross-validation-f1-scores-by-maximum-depth.png}}\par}
+\IfFileExists{figures/cross-validation-f1-scores-by-maximum-depth.png}{%
+  \includegraphics[width=.98\linewidth,height=.66\textheight,keepaspectratio]{figures/cross-validation-f1-scores-by-maximum-depth.png}%
+}{%
+  \includegraphics[width=.98\linewidth,height=.66\textheight,keepaspectratio]{figures/cross-validation-f1-scores-by-maximum-depth.png.png}%
+}\par}
 \end{figure}
 
 \begin{figure}[htbp]
