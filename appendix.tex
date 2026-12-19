@@ -93,7 +93,8 @@
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.00}
+\renewcommand{\arraystretch}{1.36}
+\setlength{\extrarowheight}{3pt}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.20600\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.34400\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.45000\linewidth-2\tabcolsep\relax}}
@@ -110,31 +111,31 @@ spectral\_\allowbreak{}bandwidth & Spread of the spectrum around the spectral ce
 spectral\_\allowbreak{}rolloff & Frequency below which 85\% of the spectral energy lies. & \(f_{roll} = \min_{}f(R):\sum_{k \leq R}^{}{}S(k) \geq 0.85\sum_{k}^{}{}S(k)\), averaged across frames \\
 zero\_\allowbreak{}crossing\_\allowbreak{}rate & Rate at which the signal changes sign. Higher values indicate noisier or higher-frequency content. & \(ZCR = \frac{1}{N}\sum_{n = 1}^{N - 1}{}1\lbrack x(n)x(n - 1) < 0\rbrack\), averaged across frames \\
 rms & Root mean square energy, indicating the loudness of the thump. & \(RMS = \sqrt{\frac{1}{N}\sum_{n = 0}^{N - 1}x(n)^{2}}\), averaged across frames \\
-mfcc1\_\allowbreak{}mean & Average overall log energy of the thump across the Mel bands. & \(\mu_{0} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(0)\) \\
+mfcc1\_\allowbreak{}mean & Average overall log energy of the thump across the Mel bands. & \(\mu_{0} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(0)\) \\*
 mfcc1\_\allowbreak{}std & Variation in overall energy within the thump window. & \(\sigma_{0} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(0) - \mu_{0})^{2}}\) \\
-mfcc2\_\allowbreak{}mean & Average balance of energy between low and high frequencies (spectral tilt). & \(\mu_{1} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(1)\) \\
+mfcc2\_\allowbreak{}mean & Average balance of energy between low and high frequencies (spectral tilt). & \(\mu_{1} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(1)\) \\*
 mfcc2\_\allowbreak{}std & Variation in spectral tilt within the thump window. & \(\sigma_{1} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(1) - \mu_{1})^{2}}\) \\
-mfcc3\_\allowbreak{}mean & Average energy of the middle frequencies relative to the low and high ends. & \(\mu_{2} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(2)\) \\
+mfcc3\_\allowbreak{}mean & Average energy of the middle frequencies relative to the low and high ends. & \(\mu_{2} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(2)\) \\*
 mfcc3\_\allowbreak{}std & Variation in the mid-frequency balance within the thump window. & \(\sigma_{2} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(2) - \mu_{2})^{2}}\) \\
-mfcc4\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{3} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(3)\) \\
+mfcc4\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{3} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(3)\) \\*
 mfcc4\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{3} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(3) - \mu_{3})^{2}}\) \\
-mfcc5\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{4} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(4)\) \\
+mfcc5\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{4} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(4)\) \\*
 mfcc5\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{4} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(4) - \mu_{4})^{2}}\) \\
-mfcc6\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{5} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(5)\) \\
+mfcc6\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{5} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(5)\) \\*
 mfcc6\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{5} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(5) - \mu_{5})^{2}}\) \\
-mfcc7\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{6} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(6)\) \\
+mfcc7\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{6} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(6)\) \\*
 mfcc7\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{6} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(6) - \mu_{6})^{2}}\) \\
-mfcc8\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{7} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(7)\) \\
+mfcc8\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{7} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(7)\) \\*
 mfcc8\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{7} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(7) - \mu_{7})^{2}}\) \\
-mfcc9\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{8} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(8)\) \\
+mfcc9\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{8} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(8)\) \\*
 mfcc9\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{8} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(8) - \mu_{8})^{2}}\) \\
-mfcc10\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{9} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(9)\) \\
+mfcc10\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{9} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(9)\) \\*
 mfcc10\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{9} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(9) - \mu_{9})^{2}}\) \\
-mfcc11\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{10} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(10)\) \\
+mfcc11\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{10} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(10)\) \\*
 mfcc11\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{10} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(10) - \mu_{10})^{2}}\) \\
-mfcc12\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{11} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(11)\) \\
+mfcc12\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{11} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(11)\) \\*
 mfcc12\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{11} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(11) - \mu_{11})^{2}}\) \\
-mfcc13\_\allowbreak{}mean & Average finest detail of the spectral envelope captured. & \(\mu_{12} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(12)\) \\
+mfcc13\_\allowbreak{}mean & Average finest detail of the spectral envelope captured. & \(\mu_{12} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(12)\) \\*
 mfcc13\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{12} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(12) - \mu_{12})^{2}}\) \\
 \hline
 \end{longtable}
