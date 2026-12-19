@@ -58,26 +58,26 @@ Different microcontroller and microprocessor platforms present trade-offs in ter
 \begin{wholethesistable}
 \caption{Detailed Comparison Table for Integrated Circuits}\label{tab:detailed-comparison-table-for-integrated-circuit-268}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{ESP32-S3-N16R8}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{Raspberry Pi Zero 2 W}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{Raspberry Pi 4}}} \\
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}}{{\bfseries \textbf{ESP32-S3-N16R8}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}}{{\bfseries \textbf{Raspberry Pi Zero 2 W}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}}{{\bfseries \textbf{Raspberry Pi 4}}} \\
+\noalign{\hrule height 1pt}
 CPU & 240MHz (dual-core) Xtensa LX7 32-bit & 1.0GHz (quad-core) Cortex A53 64-bit & 1.5GHz (quad-core) Cortex A72 64-bit \\
-\hline
+\noalign{\vskip .9pt}
 RAM/\allowbreak{}ROM & 512KB SRAM + 8MB PSRAM /\allowbreak{} 16MB Flash & 512MB LPDDR2 /\allowbreak{} MicroSD Slot & 1-8GB LPDDR4 /\allowbreak{} MicroSD Slot \\
-\hline
+\noalign{\vskip .9pt}
 Ports/\allowbreak{}Pins & 45 GPIOs, SPI, I2C, I2S, UART, ADC/\allowbreak{}DAC, USB OTG & 40-pin GPIO, 1x Micro-USB OTG, Mini HDMI, CSI-2 & 40-pin GPIO, 4x USB 2.0, HDMI, Ethernet, CSI, DSI \\
-\hline
+\noalign{\vskip .9pt}
 Power Consumption & Very Low (Active: 100–240mA; Sleep: <1mA) & Moderate (Active: 150mA–500mA) & High (Active: 500mA–1.5A) \\
-\hline
+\noalign{\vskip .9pt}
 Microphone & Requires External (I2S/\allowbreak{}PDM/\allowbreak{}Analog) & Requires External (USB/\allowbreak{}I2S HAT) & Requires External (USB/\allowbreak{}I2S HAT) \\
-\hline
+\noalign{\vskip .9pt}
 Audio Processing Capability & Hardware Accelerated (AI Vector Instructions for DSP/\allowbreak{}FFT) & Software-driven (High-level Linux libraries/\allowbreak{}FFmpeg) & Software-driven (High-level Linux libraries/\allowbreak{}FFmpeg) \\
-\hline
+\noalign{\vskip .9pt}
 Camera & DVP/\allowbreak{}LCD interface (supports OV2640/\allowbreak{}OV5640) & Dedicated CSI-2 (Requires Mini Adapter) & Dedicated CSI (Pi Camera Port) \\
-\hline
+\noalign{\vskip .9pt}
 Machine Learning Capability & TinyML (ESP-DL, 8-bit quantization focus) & Moderate (TFLite, limited by 512MB RAM) & High (Full TFLite, OpenCV, Scikit-learn) \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -97,32 +97,32 @@ Machine Learning Capability & TinyML (ESP-DL, 8-bit quantization focus) & Modera
 \begin{wholethesistable}
 \caption{Detailed Comparison Table for Thumper}\label{tab:detailed-comparison-table-for-thumper-273}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.22164\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.22862\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.27051\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.27923\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.22164\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22862\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.27051\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.27923\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Features}} & {\bfseries \textbf{Push-Pull Solenoid}} & {\bfseries \textbf{Servo-based Tapper}} & {\bfseries \textbf{Motor-driven Mechanism}} \\
-\hline
+\noalign{\hrule height 1pt}
 Motion Type & Linear (Direct Push/\allowbreak{}Pull) & Rotational to Linear (via arm/\allowbreak{} lever) & Rotational \\
-\hline
+\noalign{\vskip .9pt}
 Form & Open Frame (Rectangular) & Compact Motor with Arm Attachment & Motor with Mechanical Linkage \\
-\hline
+\noalign{\vskip .9pt}
 Force Profile & Highest at the end of the stroke & Adjustable depending on angle and speed & Variable, depends on motor speed and mechanism \\
-\hline
+\noalign{\vskip .9pt}
 Durability & Moderate (Standard Life) & High (designed for repeated motion) & High (continuous operation capable) \\
-\hline
+\noalign{\vskip .9pt}
 Magnetic Efficiency & Standard & Not applicable & Not applicable \\
-\hline
+\noalign{\vskip .9pt}
 Acoustic Profile & Significant “Frame Clack” & Softer, controlled tapping sound & Less consistent, may produce mechanical noise \\
-\hline
+\noalign{\vskip .9pt}
 Mounting Ease & Easiest & Moderate (requires linkage design) & Most complex (requires a mechanical setup) \\
-\hline
+\noalign{\vskip .9pt}
 Control Method & Simple ON/\allowbreak{} OFF (digital trigger) & PWM (precise control) & PWM or voltage control \\
-\hline
+\noalign{\vskip .9pt}
 Power Consumption & Moderate-High & Low & Moderate \\
-\hline
+\noalign{\vskip .9pt}
 Repeatability & High (consistent stroke) & Moderate-High (programmable) & Moderate \\
-\hline
+\noalign{\vskip .9pt}
 Suitability for “Thumping” & Highly Suitable & Moderately Suitable & Less Suitable \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -146,28 +146,28 @@ Different microphone categories offer various advantages regarding signal integr
 \begin{wholethesistable}
 \caption{Detailed Comparison Table for Microphone Module}\label{tab:detailed-comparison-table-for-microphone-module-281}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{MAX9814 Electret Microphone Amplifier}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{INMP441 MEMS Microphone}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{SPH0645LM4H MEMS Microphone}}} \\
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}}{{\bfseries \textbf{MAX9814 Electret Microphone Amplifier}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}}{{\bfseries \textbf{INMP441 MEMS Microphone}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}}{{\bfseries \textbf{SPH0645LM4H MEMS Microphone}}} \\
+\noalign{\hrule height 1pt}
 Output Type & Analog Voltage (V) & Digital (I2S) & Digital (I2S) \\
-\hline
+\noalign{\vskip .6pt}
 Automatic Gain Control (AGC) & Yes (Built-in Hardware) & No (Must be handled in Software) & No (Must be handled in Software) \\
-\hline
+\noalign{\vskip .6pt}
 Key Technology & Electret Condenser + Preamp & MEMS Sensor & MEMS Sensor (Higher Performance) \\
-\hline
+\noalign{\vskip .6pt}
 Signal-to-Noise Ratio (SNR) & \textasciitilde{}64 dB (Max gain) & \textasciitilde{}61 dBA (standard) & \textasciitilde{}65 dBA (cleaner signal) \\
-\hline
+\noalign{\vskip .6pt}
 Dynamic Range & High (due to AGC) & Moderate (\textasciitilde{}89 dB) & High (\textasciitilde{}91 dB) \\
-\hline
+\noalign{\vskip .6pt}
 Operating Current & \textasciitilde{}3 mA & \textasciitilde{}1.4 mA & \textasciitilde{}0.6 mA (Ultra-low power) \\
-\hline
+\noalign{\vskip .6pt}
 Resolution & Limited by Microcontroller ADC & 24-bit PCM & 24-bit PCM \\
-\hline
+\noalign{\vskip .6pt}
 Frequency Response & 20Hz - 20kHz (nonlinear) & 60Hz - 15kHz & 20Hz - 20kHz (very flat) \\
-\hline
+\noalign{\vskip .6pt}
 Software Integration & Easy (Single ADC pin reading) & Moderate (Requires I2S peripheral setup) & Moderate (Requires I2S peripheral setup) \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -189,34 +189,34 @@ Software Integration & Easy (Single ADC pin reading) & Moderate (Requires I2S pe
 \begin{wholethesistable}
 \caption{Detailed Comparison Table for Camera Modules}\label{tab:detailed-comparison-table-for-camera-modules-291}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}|}
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV7670 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV2640 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV5640 Camera Module}}} \\
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}}{{\bfseries \textbf{OV7670 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}}{{\bfseries \textbf{OV2640 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}}{{\bfseries \textbf{OV5640 Camera Module}}} \\
+\noalign{\hrule height 1pt}
 Resolution & VGA (640\ensuremath{\times}480) & UXGA (1600\ensuremath{\times}1200) & QSXGA (2592x1944) \\
-\hline
+\noalign{\vskip .6pt}
 Image Compression & None (RAW output) & Built-in JPEG compression & Built-in JPEG compression \\
-\hline
+\noalign{\vskip .6pt}
 Interface & DVP (parallel) & DVP (parallel) & DVP (parallel) and MIPI CSI-2 \\
-\hline
+\noalign{\vskip .6pt}
 Processing Requirement & High (no compression, heavy MCU load) & Lower (onboard compression reduces load) & Moderate (Hardware ISP handles AE/\allowbreak{}AF/\allowbreak{}AWB) \\
-\hline
+\noalign{\vskip .6pt}
 Memory Requirement & 614KB per frame (High) & 384KB per frame (Moderate) & 20-50KB \\
-\hline
+\noalign{\vskip .6pt}
 Power Consumption & \textasciitilde{}60mW (Active) & \textasciitilde{}120-140mW (Active) & \textasciitilde{}140-160mW (Active) \\
-\hline
+\noalign{\vskip .6pt}
 Compatibility & Standard MCUs (Arduino/\allowbreak{}ESP32) & Most ESP32-CAM boards & High-end ESP32-S3 /\allowbreak{} Pi Kits \\
-\hline
+\noalign{\vskip .6pt}
 Ease of Integration & Difficult (Requires complex FIFO/\allowbreak{}DMA & Moderate (Standardized libraries) & Moderate (Requires specific AF drivers) \\
-\hline
+\noalign{\vskip .6pt}
 Image Quality & Low (VGA, grainy) & Good (Sharp for static objects) & Excellent (Autofocus \& Color Depth) \\
-\hline
+\noalign{\vskip .6pt}
 Advantages & Low cost, simple hardware & Better resolution, efficient processing & Autofocus support, high resolution, excellent color/\allowbreak{}ISP \\
-\hline
+\noalign{\vskip .6pt}
 Disadvantages & No compression, high processing load & Slightly higher cost & Higher Cost \\
-\hline
+\noalign{\vskip .6pt}
 Suitability to System & Less suitable & Suitable & Highly Suitable \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -236,30 +236,30 @@ Suitability to System & Less suitable & Suitable & Highly Suitable \\
 \begin{wholethesistable}
 \caption{Detailed Comparison Table for LCD Display}\label{tab:detailed-comparison-table-for-lcd-display-296}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27730\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.38128\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.34142\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.27730\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.38128\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.34142\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Features}} & {\bfseries \textbf{16X2 LCD with I2C}\par \textbf{Module}} & {\bfseries \textbf{OLED/\allowbreak{}IPS Display}} \\
-\hline
+\noalign{\hrule height 1pt}
 Operating Voltage & 4.7V-5.3V & 3.3V or 5V \\
-\hline
+\noalign{\vskip .9pt}
 Display Technology & Liquid Crystal Display & Organic Light Emitting Diode/\allowbreak{}In-Plane Switching \\
-\hline
+\noalign{\vskip .9pt}
 Resolution & 16 characters x 2 rows & Varies (e.g., 128x64, 128x32 pixels) \\
-\hline
+\noalign{\vskip .9pt}
 Color & Monochrome & Monochrome or full-color \\
-\hline
+\noalign{\vskip .9pt}
 Backlight & Required (LED backlight) & None \\
-\hline
+\noalign{\vskip .9pt}
 Interface & Parallel (4-bit/\allowbreak{}8-bit) or I2C (via PCF8574) & I2C or SPI \\
-\hline
+\noalign{\vskip .9pt}
 Visibility in Sunlight & Good (reflective mode possible) & Poor (washes out) \\
-\hline
+\noalign{\vskip .9pt}
 Size/\allowbreak{}Form Factor & Larger, fixed form & Compact, slim \\
-\hline
+\noalign{\vskip .9pt}
 Microcontroller Compatibility & ESP32, Arduino, STM32, etc. & ESP32, Arduino, STM32, etc. \\
-\hline
+\noalign{\vskip .9pt}
 Library Support & LiquidCrystal, Liquid Crystal\_\allowbreak{}I2C & Adafruit SSD1306, U8g2 \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -279,24 +279,24 @@ Library Support & LiquidCrystal, Liquid Crystal\_\allowbreak{}I2C & Adafruit SSD
 \begin{wholethesistable}
 \caption{Detailed Comparison Table for Battery}\label{tab:detailed-comparison-table-for-battery-300}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Features}} & {\bfseries \textbf{Li-ion 18650 (3.6V, 2200mAh)}} & {\bfseries \textbf{Li-Po Battery}} \\
-\hline
+\noalign{\hrule height 1pt}
 Cycle Life & 500–1000 cycles & 200–400 cycles \\
-\hline
+\noalign{\vskip .9pt}
 Replaceability & Standardized size; easily sourced and replaced in the field & Replacement requires matching custom dimensions \\
-\hline
+\noalign{\vskip .9pt}
 Form Factor & Rigid cylindrical cell; fixed dimensions of 18mm \ensuremath{\times} 65mm & Flat soft-pouch; customizable shape and size to fit enclosure \\
-\hline
+\noalign{\vskip .9pt}
 Nominal Voltage & 3.6–3.7V per cell & 3.7V per cell \\
-\hline
+\noalign{\vskip .9pt}
 Energy Density & \textasciitilde{}500 Wh/\allowbreak{}L & Up to \textasciitilde{}600 Wh/\allowbreak{}L \\
-\hline
+\noalign{\vskip .9pt}
 Cost & Lower cost and widely available & Higher cost for equivalent capacity \\
-\hline
+\noalign{\vskip .9pt}
 Protection Circuit & Typically requires an external Battery Management System (BMS) or protection circuit & Requires LiPo-specific balance charger and no built-in protection by default \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -435,36 +435,37 @@ The proposed watermelon ripeness detection system integrates multiple hardware c
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
 \Needspace{195pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}m{\dimexpr 0.13000\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}m{\dimexpr 0.47000\linewidth-2\tabcolsep-1pt\relax}|}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.13000\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.47000\linewidth-2\tabcolsep-1pt\relax}}
 \caption{Table for Hardware Components and Their Functions}\label{tab:table-for-hardware-components-and-their-function-352}\\
-\hline
+\noalign{\hrule height 1.5pt}
 {\bfseries Component} & {\bfseries Ave. Weight} & {\bfseries Image} & {\bfseries Function} \\
-\hline
+\noalign{\hrule height 1pt}
 \endfirsthead
-\hline
+\noalign{\hrule height 1.5pt}
 {\bfseries Component} & {\bfseries Ave. Weight} & {\bfseries Image} & {\bfseries Function} \\
-\hline
+\noalign{\hrule height 1pt}
 \endhead
-ESP32-S3 WROOM CAM N16R8 & \textasciitilde{}12.30g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}|}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-37.png}}} & Main microcontroller that handles data processing, sensor interfacing, and on-device neural network and machine learning inference for both image and acoustic analysis. \\
-\hline
+\noalign{\hrule height 1.5pt}
+\endfoot
+ESP32-S3 WROOM CAM N16R8 & \textasciitilde{}12.30g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-37.png}}} & Main microcontroller that handles data processing, sensor interfacing, and on-device neural network and machine learning inference for both image and acoustic analysis. \\
+\noalign{\vskip 2pt}
 OV5640 Camera & \textasciitilde{}5g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-38.png}} & Captures images of the watermelon for visual feature extraction and CNN-based classification. \\
-\hline
+\noalign{\vskip 2pt}
 INMP441 MEMS Microphone & \textasciitilde{}2g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-39.png}} & Records the acoustic response of the watermelon using digital I2S output for accurate signal acquisition and processing \\
-\hline
+\noalign{\vskip 2pt}
 ST7789 TFT IPS Display 240*240 & \textasciitilde{}5.5g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-40.png}} & Displays the camera output, final ripeness classification, and system status to the user in a simple, readable format. \\
-\hline
+\noalign{\vskip 2pt}
 18650 3.6v Battery & \textasciitilde{}49g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-41.png}} & Provides portable power supply for the entire system, enabling standalone field operation. \\
-\hline
+\noalign{\vskip 2pt}
 6V Push-Pull Solenoid & \textasciitilde{}60g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-42.png}} & Generates a mechanical “thump” to produce consistent acoustic signals from the watermelon. \\
-\hline
+\noalign{\vskip 2pt}
 5V Buck Converter & \textasciitilde{}2g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-43.png}} & Steps down and produces stable voltage from the battery to safe operating levels for the microcontroller and peripherals. \\
-\hline
-Single Channel Relay Module & \textasciitilde{}26g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}|}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-44.png}}} & Acts as a switch to safely control the high-current solenoid using low-power signals from the microcontroller. \\
-\hline
-2S Battery Management System (BMS) & \textasciitilde{}3g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}|}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-45.png}}} & Protects the rechargeable battery from overcharge, over-discharge, overcurrent, and short circuit protection, ensuring safe and stable battery operation. \\
-\hline
+\noalign{\vskip 2pt}
+Single Channel Relay Module & \textasciitilde{}26g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-44.png}}} & Acts as a switch to safely control the high-current solenoid using low-power signals from the microcontroller. \\
+\noalign{\vskip 2pt}
+2S Battery Management System (BMS) & \textasciitilde{}3g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-45.png}}} & Protects the rechargeable battery from overcharge, over-discharge, overcurrent, and short circuit protection, ensuring safe and stable battery operation. \\
+\noalign{\vskip 2pt}
 2S Charger & \textasciitilde{}5g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-46.png}} & Responsible for charging the two 18650 batteries. \\
-\hline
 \end{longtable}
 \endgroup
 
@@ -477,32 +478,32 @@ Single Channel Relay Module & \textasciitilde{}26g & \multicolumn{1}{>{\centerin
 \begin{wholethesistable}
 \caption{Table for Hardware Costs}\label{tab:table-for-hardware-costs-360}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.47090\linewidth-2\tabcolsep-2pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.13933\linewidth-2\tabcolsep-1pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.38977\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.47090\linewidth-2\tabcolsep-2pt\relax}>{\centering\arraybackslash}p{\dimexpr 0.13933\linewidth-2\tabcolsep-1pt\relax}>{\centering\arraybackslash}p{\dimexpr 0.38977\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Component}} & {\bfseries \textbf{Qty.}} & {\bfseries \textbf{Cost Range}} \\
-\hline
+\noalign{\hrule height 1pt}
 ESP32-S3 WROOM CAM N16R8 & 1 & \textasciitilde{}\pesos{}350 \\
-\hline
+\noalign{\vskip .9pt}
 OV5640 Camera & 1 & \textasciitilde{}\pesos{}300 \\
-\hline
+\noalign{\vskip .9pt}
 INMP441 MEMS Microphone & 1 & \textasciitilde{}\pesos{}80 \\
-\hline
+\noalign{\vskip .9pt}
 ST7789 IPS Display 240*240 & 1 & \textasciitilde{}\pesos{}135 \\
-\hline
+\noalign{\vskip .9pt}
 18650 3.6v Battery & 2 & \textasciitilde{}\pesos{}180 \\
-\hline
+\noalign{\vskip .9pt}
 6V Push-Pull Solenoid & 1 & \textasciitilde{}\pesos{}215 \\
-\hline
+\noalign{\vskip .9pt}
 Buck Converter & 1 & \textasciitilde{}\pesos{}90 \\
-\hline
+\noalign{\vskip .9pt}
 Relay Module & 1 & \textasciitilde{}\pesos{}45 \\
-\hline
+\noalign{\vskip .9pt}
 2S Battery Management System (BMS) & 1 & \textasciitilde{}\pesos{}45 \\
-\hline
+\noalign{\vskip .9pt}
 2S Charger & 1 & \textasciitilde{}\pesos{}50 \\
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.47090\linewidth-2\tabcolsep-2pt\relax}|}{Total} & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.13933\linewidth-2\tabcolsep-1pt\relax}|}{} & \textasciitilde{}\pesos{}1,490 \\
-\hline
+\noalign{\vskip .9pt}
+\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.47090\linewidth-2\tabcolsep-2pt\relax}}{Total} & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.13933\linewidth-2\tabcolsep-1pt\relax}}{} & \textasciitilde{}\pesos{}1,490 \\
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -544,30 +545,30 @@ The functional requirements define the specific operations and capabilities that
 \begin{wholethesistable}
 \caption{Functional Requirements}\label{tab:functional-requirements-376}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.12153\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.87847\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.12153\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.87847\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{No.}} & {\bfseries \textbf{Functional Requirement}} \\
-\hline
+\noalign{\hrule height 1pt}
 1 & The system shall capture the image of a watermelon’s rind using an onboard camera module. \\
-\hline
+\noalign{\vskip .9pt}
 2 & The system shall generate an acoustic response of a watermelon using a custom pulse thumper. \\
-\hline
+\noalign{\vskip .9pt}
 3 & The system shall record the acoustic response generated by the pulse thumper using an integrated microphone. \\
-\hline
+\noalign{\vskip .9pt}
 4 & The system shall extract the features of the watermelon rind color using image pre-processing. \\
-\hline
+\noalign{\vskip .9pt}
 5 & The system shall extract the features of the watermelon acoustic response using digital signal processing. \\
-\hline
+\noalign{\vskip .9pt}
 6 & The system shall classify the watermelon as ripe or unripe based on the extracted watermelon rind image features. \\
-\hline
+\noalign{\vskip .9pt}
 7 & The system shall classify the watermelon as ripe or unripe based on the extracted watermelon acoustic response features. \\
-\hline
+\noalign{\vskip .9pt}
 8 & The system shall cross-verify the acoustic response classification with the rind image classification to produce a final ripeness classification. \\
-\hline
+\noalign{\vskip .9pt}
 9 & The system shall display the final ripeness classification result to the user through an output interface. \\
-\hline
+\noalign{\vskip .9pt}
 10 & The system shall operate as a standalone embedded device without requiring an external internet connection or paired computing device during field use. \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -585,24 +586,24 @@ The non-functional requirements define the quality attributes and constraints th
 \begin{wholethesistable}
 \caption{Non-functional Requirements}\label{tab:non-functional-requirements-384}
 \footnotesize\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.18403\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.81597\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.18403\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.81597\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Category}} & {\bfseries \textbf{Requirement}} \\
-\hline
+\noalign{\hrule height 1pt}
 Performance & The system shall successfully provide a final classification.\par The system shall complete acoustic capture with minimal delay after thumper activation.\par The system shall perform all processing and ML inference on-device without external connectivity. \\
-\hline
+\noalign{\vskip .9pt}
 Accuracy & The system shall maintain reliable classification accuracy against destructive ground-truth validation. \\
-\hline
+\noalign{\vskip .9pt}
 Portability & The system shall be hand-operable, lightweight, and suitable for field use. \\
-\hline
+\noalign{\vskip .9pt}
 Usability & The system shall provide clear and readable results under typical outdoor conditions.\par The system shall deliver the minimum force required to avoid fruit damage. \\
-\hline
+\noalign{\vskip .9pt}
 Reliability & The system shall operate consistently and achieve repeatable results for consecutive tests on the same fruit. \\
-\hline
+\noalign{\vskip .9pt}
 Scalability & The system shall allow future firmware updates for new ML models without hardware modifications. \\
-\hline
+\noalign{\vskip .9pt}
 Robustness & The system shall tolerate variations in outdoor ambient noise.\par The system shall maintain consistent color classification under varying outdoor illumination. \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -672,19 +673,19 @@ Tables~\ref{tab:battery-configuration-414} through~\ref{tab:estimated-time-for-f
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \setlength{\arrayrulewidth}{.6pt}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{BATTERY}}} \\
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{BATTERY}}} \\
+\noalign{\hrule height 1pt}
 
 Configuration & 2\ensuremath{\times} Li-ion 18650 in series \\
-\hline
+\noalign{\vskip .9pt}
 Voltage (nominal) & 7.2 V (3.6V \ensuremath{\times} 2) 8.4 V (Max charge) \\
-\hline
+\noalign{\vskip .9pt}
 Capacity & 2200 mAh \\
-\hline
+\noalign{\vskip .9pt}
 Total usable energy & 12.72 Wh (85\% DoD) \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{minipage}\par
 
@@ -697,22 +698,22 @@ Total usable energy & 12.72 Wh (85\% DoD) \\
 \begin{wholethesistable}
 \caption{Total system power draw}\label{tab:total-system-power-draw-418}
 \small
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{SYSTEM POWER DRAW}}} \\
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{SYSTEM POWER DRAW}}} \\
+\noalign{\hrule height 1pt}
 ESP32-S3 (dual TinyML peak) & 0.792 W — 240 mA @ 3.3V \\
-\hline
+\noalign{\vskip .9pt}
 OV5640 Camera & 0.392 W — 140 mA @ 2.8V \\
-\hline
+\noalign{\vskip .9pt}
 IPS Display & 0.297 W — 90 mA @ 3.3V \\
-\hline
+\noalign{\vskip .9pt}
 INMP441 Mic & 0.005 W — 1.4 mA @ 3.3V \\
-\hline
+\noalign{\vskip .9pt}
 Solenoid (avg over 20s session, per 100ms pulse) & 0.060 W — 12 W peak (2 A peak) @ 6V \\
-\hline
+\noalign{\vskip .9pt}
 Total from battery & 1.546 W — 215 mA @ 7.2V \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -726,16 +727,16 @@ Total from battery & 1.546 W — 215 mA @ 7.2V \\
 \begin{wholethesistable}
 \caption{Theoretical Power-Budget Estimate (Datasheet-Based, Not Field-Tested)}\label{tab:estimated-total-system-runtime-on-battery-422}
 \small
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{RUNTIME}}} \\
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{RUNTIME}}} \\
+\noalign{\hrule height 1pt}
 Continuous runtime & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{8.2 hours}} \\
-\hline
+\noalign{\vskip .9pt}
 Session pace & \textbf{\textit{20 seconds /\allowbreak{} melon}} \\
-\hline
+\noalign{\vskip .9pt}
 Watermelons per charge & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{1,476 melons}} \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -751,16 +752,16 @@ Watermelons per charge & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{1,47
 \begin{wholethesistable}
 \caption{Estimated time for full battery charge}\label{tab:estimated-time-for-full-battery-charge-426}
 \small
-\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{CHARGING}}} \\
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{CHARGING}}} \\
+\noalign{\hrule height 1pt}
 Module & TP5100 @ 2A (2S Li-ion) \\
-\hline
+\noalign{\vskip .9pt}
 Input required & 9V – 12V \\
-\hline
+\noalign{\vskip .9pt}
 Full recharge time & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{1.1 – 1.3 hours}} \\
-\hline
+\noalign{\hrule height 1.5pt}
 \end{tabular}
 \end{wholethesistable}
 \endgroup
@@ -1993,9 +1994,7 @@ To select the noise types and levels, a sensitivity test was conducted on the tr
   >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
 }
 \toprule
- & \multicolumn{2}{c}{\textbf{30 dB}} & \multicolumn{2}{c}{\textbf{20 dB}} & \multicolumn{2}{c}{\textbf{10 dB}} & \multicolumn{2}{c}{\textbf{5 dB}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-\textbf{Noise Type} & \textbf{Ripe} & \textbf{Unripe} & \textbf{Ripe} & \textbf{Unripe} & \textbf{Ripe} & \textbf{Unripe} & \textbf{Ripe} & \textbf{Unripe} \\
+\textbf{Noise Type} & \textbf{30~dB\newline Ripe} & \textbf{30~dB\newline Unripe} & \textbf{20~dB\newline Ripe} & \textbf{20~dB\newline Unripe} & \textbf{10~dB\newline Ripe} & \textbf{10~dB\newline Unripe} & \textbf{5~dB\newline Ripe} & \textbf{5~dB\newline Unripe} \\
 \midrule
 White & 28.2 & 0.4 & 82.3 & 1.1 & 99.2 & 0.0 & 99.2 & 0.0 \\
 \addlinespace[3pt]
