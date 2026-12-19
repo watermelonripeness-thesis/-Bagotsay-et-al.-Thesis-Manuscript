@@ -13,6 +13,8 @@
 
 \documentclass[12pt]{maththesis}
 \input{commands.tex}
+\input{manuscript-layout.tex}
+\counterwithin{equation}{chapter}
 \input{basicinfo.tex}
 %- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 \begin{document}
@@ -22,7 +24,7 @@
 \setcounter{page}{1}
 \setcounter{secnumdepth}{3}
 \input{titlepage}\newpage
-%\input{approval}\newpage
+\input{preliminaries}
 \phantomsection\addcontentsline{toc}{chapter}{TABLE OF CONTENTS}
 \tableofcontents\newpage
 \phantomsection\addcontentsline{toc}{chapter}{LIST OF TABLES}
@@ -43,5 +45,6 @@
 %back matter
 \include{bibliography}
 \include{appendix}
-%\include{caa}
+\IfFileExists{private-cvs.tex}{\input{private-cvs}}{}
+\input{certificates}
 \end{document}

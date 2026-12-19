@@ -39,3 +39,8 @@ Thumbs.db
 .overleaf*
 
 thesis.pdf
+
+# Local personal records
+/private-cvs.tex
+/V16_GDocs_Sync.zip
+/V16_GDocs_Sync.patch
