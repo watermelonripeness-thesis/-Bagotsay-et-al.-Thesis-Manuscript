@@ -1,77 +1,79 @@
+\newgeometry{left=1.5in,right=1in,top=1in,bottom=1in}
 \begingroup
-\setstretch{1.2}
+\sloppy
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{.5in}
+\setstretch{1}
+\fontsize{11bp}{13bp}\selectfont
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{APPROVAL SHEET}
-\begin{center}\large\bfseries APPROVAL SHEET\end{center}
-\bigskip
-\noindent This thesis entitled \textbf{“\title”}, prepared and submitted by \textbf{\MakeUppercase{\authorone, \authortwo, \authorthree, \authorfour, and \authorfive}} in partial fulfillment of the requirements for the degree of \textbf{BACHELOR OF SCIENCE IN COMPUTER ENGINEERING}, has been examined and approved.\par
-\vspace{18pt}
-\begin{flushright}
-\begin{minipage}{.57\linewidth}\centering
-\textbf{\adviser}\\Adviser
-\end{minipage}
-\end{flushright}
-\begin{center}\textbf{PANEL OF EXAMINERS}\end{center}
+{\centering\normalsize\bfseries APPROVAL SHEET\par}
+\vspace{18bp}
+\setlength{\leftskip}{24bp}\setlength{\rightskip}{24bp}
+\noindent This thesis entitled “\title”, prepared and submitted by {\MakeUppercase{\authorone, \authortwo, \authorthree, \authorfour, and \authorfive}} in partial fulfillment of the requirements for the degree of \textbf{BACHELOR OF SCIENCE IN COMPUTER ENGINEERING}, has been examined and approved.\par
+\vspace{42bp}
+{\centering\textbf{\adviser}\\Adviser\par}
+\vspace{26bp}
+{\centering PANEL OF EXAMINERS\par}
+\vspace{11bp}
 \noindent Approved by the committee on Oral Examination with a grade of \textbf{PASSED}.\par
-\vspace{18pt}
+\vspace{41bp}
 {\centering\textbf{\panelone}\\Chair\par}
-\vspace{20pt}
-\noindent\begin{minipage}[t]{.50\linewidth}\centering
+\vspace{32bp}
+\noindent\begin{minipage}[t]{\dimexpr.5\linewidth-24bp\relax}\centering
 \textbf{\paneltwo}\\Member
 \end{minipage}%
-\begin{minipage}[t]{.50\linewidth}\centering
+\begin{minipage}[t]{\dimexpr.5\linewidth-24bp\relax}\centering
 \textbf{\panelthree}\\Member
 \end{minipage}\par
-\bigskip
+\vspace{22bp}
 \noindent Approved and accepted in partial fulfillment of the requirements for the degree of \textbf{BACHELOR OF SCIENCE IN COMPUTER ENGINEERING}.\par
-\medskip
+\vspace{13bp}
 \noindent Approved:\par
-\vspace{18pt}
-\noindent\begin{minipage}[t]{.5\linewidth}\centering
-\textbf{\ceadean}\\Dean, CEA
-\end{minipage}%
-\begin{minipage}[t]{.5\linewidth}\centering
-\underline{December 1, 2026}\\Date of Final Defense
-\end{minipage}\par
+\vspace{44bp}
+{\centering\textbf{\ceadean}\\Dean, CEA\par}
+\vspace{18bp}
+{\centering\underline{December 1, 2026}\\Date of Final Defense\par}
 \clearpage
+\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}
+\normalsize
 \phantomsection
 \addcontentsline{toc}{chapter}{ABSTRACT}
-\begin{center}\large\bfseries ABSTRACT\end{center}
-\bigskip
-\setstretch{1.4}\noindent Watermelon is a nonclimacteric fruit that does not continue to ripen after harvest, so it must be picked at the right stage. In many farming communities, this decision still depends on tapping the fruit and inspecting the rind, which requires years of experience and gives no measurable output. This study developed a portable, nondestructive device that evaluates the ripeness of Sweet 16 F1 watermelons on the vine by combining the acoustic response to a solenoid-driven tap with a photograph of the rind. The handheld device is built around an ESP32-S3 microcontroller with an INMP441 microphone and an OV5640 camera, and it performs all processing on the device. For the acoustic branch, the thump response was isolated with an adaptive window and described by 31 spectral, time-domain, and cepstral features, and seven classifiers were compared. A tuned Decision Tree reached a ripe-class F1-score of 0.984 on 99 held-out recordings while adding only about 0.05 KB to the firmware. For the optical branch, eight lightweight convolutional neural networks were compared, and an INT8 EfficientNet-B0 correctly classified 48 of 49 held-out images. The two predictions were combined through log-likelihood ratio fusion, which also reports an Inconclusive result when the evidence is weak. In field testing on 43 watermelons with 46 assessments, the fused system classified 41 of the 43 watermelons correctly against cut-fruit inspection, for an accuracy of 95.35 percent, with no unripe fruit classified as ripe, and reached almost perfect agreement with an experienced farmer (Cohen’s kappa of 0.932).\par
-\bigskip
-{\raggedright\noindent\textbf{Keywords:} acoustic signal processing, decision-level fusion, embedded machine learning, nondestructive testing, watermelon ripeness\par}
+{\centering\bfseries ABSTRACT\par}
+\vspace{36bp}
+\doublespacing\indent Watermelon is a nonclimacteric fruit that does not continue to ripen after harvest, so it must be picked at the right stage. In many farming communities, this decision still depends on tapping the fruit and inspecting the rind, which requires years of experience and gives no measurable output. This study developed a portable, nondestructive device that evaluates the ripeness of Sweet 16 F1 watermelons on the vine by combining the acoustic response to a solenoid-driven tap with a photograph of the rind. The handheld device is built around an ESP32-S3 microcontroller with an INMP441 microphone and an OV5640 camera, and it performs all processing on the device. For the acoustic branch, the thump response was isolated with an adaptive window and described by 31 spectral, time-domain, and cepstral features, and seven classifiers were compared. A tuned Decision Tree reached a ripe-class F1-score of 0.984 on 99 held-out recordings while adding only about 0.05 KB to the firmware. For the optical branch, eight lightweight convolutional neural networks were compared, and an INT8 EfficientNet-B0 correctly classified 48 of 49 held-out images. The two predictions were combined through log-likelihood ratio fusion, which also reports an Inconclusive result when the evidence is weak. In field testing on 43 watermelons with 46 assessments, the fused system classified 41 of the 43 watermelons correctly against cut-fruit inspection, for an accuracy of 95.35 percent, with no unripe fruit classified as ripe, and reached almost perfect agreement with an experienced farmer (Cohen’s kappa of 0.932).\par
+\vspace{6bp}
+{\setstretch{1}\raggedright\noindent\textbf{Keywords:} \textit{acoustic signal processing, decision-level fusion, embedded machine learning, nondestructive testing, watermelon ripeness}\par}
 \clearpage
+\setstretch{1}
 \phantomsection
 \addcontentsline{toc}{chapter}{DEDICATION}
-\begin{center}\large\bfseries DEDICATION\end{center}
-\bigskip
-\vspace*{\fill}
-\begin{center}
-\begin{minipage}{.9\linewidth}
-\centering\setstretch{1.65}
+{\centering\bfseries DEDICATION\par}
+\vspace{24bp}
+{\centering\doublespacing
 We dedicate this thesis to our families, who made it possible for us to pursue our education. On the days when the prototype failed and we had to start again, your faith in us helped us find the patience to try once more.
-\par\bigskip
+\par\vspace{12bp}
 To our friends, who listened to our frustrations and celebrated even the smallest signs of progress with us, we share the joy of finishing this work with you.
-\par\bigskip
-We also dedicate this work to the watermelon farmers of Balubal and Cugman. You taught us how much a practiced ear can hear in a single tap. We hope this work honors the years you spent learning when a fruit is ready for harvest.
-\end{minipage}
-\end{center}
-\vspace*{\fill}
+\par\vspace{12bp}
+We also dedicate this work to the watermelon farmers of Balubal and Cugman. You taught us how much a practiced ear can hear in a single tap. We hope this work honors the years you spent learning when a fruit is ready for harvest.\par}
 \clearpage
+\setstretch{1}
 \phantomsection
 \addcontentsline{toc}{chapter}{ACKNOWLEDGMENTS}
-\begin{center}\large\bfseries ACKNOWLEDGMENTS\end{center}
-\bigskip
-\setstretch{1.6}
-We thank our thesis adviser, Engr. Darwin Jone H. Jupiter, for guiding us through the design and testing of our handheld watermelon ripeness detector. We are also grateful to our panel of examiners, Engr. Sprinztsie Maye T. Garrucha, Engr. Dennis Ivan Chavez Baliguat, and Ms. Marcela D. Aggarao, RAgr, for their questions and suggestions, which helped us clarify the scope and limitations of our study.
+{\centering\bfseries ACKNOWLEDGMENTS\par}
+\vspace{24bp}
+\doublespacing
+We thank our thesis adviser, \textbf{\textit{Engr. Darwin Jone H. Jupiter}}, for guiding us through the design and testing of our handheld watermelon ripeness detector. We are also grateful to our panel of examiners, \textbf{\textit{Engr. Sprinztsie Maye T. Garrucha}}, \textbf{\textit{Engr. Dennis Ivan Chavez Baliguat}}, and \textbf{\textit{Ms. Marcela D. Aggarao, RAgr}}, for their questions and suggestions, which helped us clarify the scope and limitations of our study.
 
 We are especially grateful to the farmers of Barangays Balubal and Cugman in Cagayan de Oro City for sharing how they decide when to harvest a watermelon. Their accounts of what they listen for when tapping the fruit and what they look for on the rind helped shape the design of our device.
 
-We thank the farm owner, Sir Mauro Jorza, in Balubal for allowing us to collect data and test the device on Sweet 16 F1 watermelons still on the vine. We also thank the vendors at Cogon Public Market for helping us identify ripe watermelons for data collection.
+We thank the farm owner, \textbf{\textit{Sir Mauro Jorza}}, in Balubal for allowing us to collect data and test the device on Sweet 16 F1 watermelons still on the vine. We also thank the vendors at Cogon Public Market for helping us identify ripe watermelons for data collection.
 
 Finally, we thank our families and friends for their patience and encouragement throughout the long days of building, testing, and revising the prototype.
-\begin{flushright}Researchers\end{flushright}
+\par\vspace{13bp}
+{\setstretch{1}\raggedleft\noindent\textbf{\textit{Researchers}}\par}
 \clearpage
+\setstretch{1}
 \endgroup
+\restoregeometry

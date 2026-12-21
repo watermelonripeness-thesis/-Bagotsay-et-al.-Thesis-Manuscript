@@ -1383,7 +1383,7 @@ The weights of the two classifiers are then added to a prior log-odds term L\tex
   \label{eq:formula-571}
 \end{equation}
 
-The watermelon is classified as ripe when L is greater than 0.40 and as unripe when L is less than \ensuremath{-}0.40. When L falls between \ensuremath{-}0.40 and 0.40, corresponding to a probability of ripeness between about 0.40 and 0.60, the system reports an inconclusive result and the user is prompted to repeat the assessment. When the classifiers disagree, the prediction with the larger absolute weight determines the verdict only if the combined log-odds fall outside the inconclusive range.
+The watermelon is classified as ripe when L is greater than 0.40 and as unripe when L is less than \ensuremath{-}0.40. When $-0.40 \leq L \leq 0.40$, corresponding to a probability of ripeness between about 0.40 and 0.60, the system reports an inconclusive result and the user is prompted to repeat the assessment. When the classifiers disagree, the prediction with the larger absolute weight determines the verdict only if the combined log-odds fall outside the inconclusive range.
 
 \subsubsection{System Architecture}
 
@@ -1400,7 +1400,7 @@ The operational flow begins with image classification through a convolutional ne
 
 \section{System Testing}\label{sec:field}
 
-Field testing was conducted at a watermelon farm in Barangay Balubal, Cagayan de Oro City, in a single session under open-field conditions, with natural lighting and ambient background noise.
+Field testing was conducted at a watermelon farm in Barangay Balubal, Cagayan de Oro City, in a single session under open-field conditions, with natural lighting and ambient background noise. Before field testing, the researchers tested each hardware module separately to distinguish component faults from problems that arose when the modules operated together. Section~\ref{sec:individual-component-tests} describes these checks.
 
 Watermelons selected for testing were assessed by the system and by an experienced farm harvester, then cut open for destructive inspection, which served as the ground truth. The system was operated in its intended handheld configuration, with each watermelon tested individually by holding the device at a 10 cm distance from the watermelon to capture an image of the rind, and then placing the device against the fruit to tap using the thumper and record the generated audio. For each assessment, the individual predictions of the acoustic and image classifiers were recorded alongside the fused result, so that each could be evaluated separately.
 
@@ -1454,7 +1454,7 @@ F1-Score & Classification & Objective 3 (explicit) \\
 Confusion Matrix & Classification & Best practice \\
 Per-class P /\allowbreak{} R /\allowbreak{} F1 & Classification & 2-class problem \\
 ROC-AUC & Classification & Multi-modal comparison \\
-Cohen's Kappa (\ensuremath{\kappa}) & Agreement & vs. manual methods and ground truth \\
+Cohen's Kappa (\ensuremath{\kappa}) & Agreement & System and harvester before cutting \\
 SUS & Usability & Objective 3 (explicit) \\
 Inference Time & System & Objective 2 (real-time) \\
 SNR & Signal & Acoustic pipeline \\
@@ -1468,15 +1468,15 @@ Accuracy, precision, recall, and F1-score form the core of the classification ev
 
 While the metrics above summarize performance numerically, the confusion matrix presents the full picture of classification outcomes by showing every combination of predicted versus actual ripeness class in a single table. This makes it possible to see not just how often errors occur, but what kind of errors they are, specifically, whether the system more frequently misclassifies unripe watermelons as ripe or ripe watermelons as unripe, which have different practical consequences for harvest decisions. Beyond evaluating the fused system, the confusion matrix is also used to cross-validate the classifications produced by the acoustic and visual subsystems against each other, revealing whether both pipelines tend to agree on their predictions or whether one modality consistently produces different outputs than the other. Per-class precision, recall, and F1-score extend this by reporting those figures separately for each of the two ripeness categories rather than relying solely on overall averages, ensuring that strong performance on the dominant class does not obscure weaker performance on the other.
 
-The Receiver Operating Characteristic Area Under the Curve (ROC-AUC) is computed independently for the acoustic subsystem and the visual subsystem rather than for the fused system alone. Unlike accuracy or F1-score, which are tied to a specific decision threshold, ROC-AUC evaluates each modality's ability to separate the two classes across the full range of possible thresholds. This makes it a more robust indicator of discriminative ability and is particularly useful for determining which of the two pipelines (the thumping sound analysis or the image-based inspection) contributes more strongly to the final ripeness prediction before they are combined.
+For models that produced prediction scores, the area under the receiver operating characteristic curve (ROC-AUC) summarized how well the scores distinguished ripe from unripe samples across decision thresholds. The contribution of each modality to field performance was assessed separately by comparing the acoustic, image, and fused verdicts on the same watermelons.
 
-Cohen's Kappa coefficient compares the system's classifications against the ground truth labels provided by experienced farm harvesters, but unlike raw accuracy it accounts for the probability that some of that agreement occurs by chance rather than through genuine system performance. This gives a more honest measure of how much the system truly agrees with expert judgment, rather than simply how often their outputs happen to match, making it a more meaningful indicator of real-world reliability against a human reference standard.
+Cohen's kappa measured agreement between the system's final verdict and the harvester's assessment before cutting, accounting for agreement expected by chance. Cut-fruit inspection provided the reference for measuring the accuracy of each assessment method.
 
 The System Usability Scale (SUS) is a reliable and widely validated tool for measuring perceived usability across non-technical user groups (\hyperlink{cite.brooke1996}{Brooke, 1996}), making it appropriate for assessing a handheld agricultural device intended for users with limited technical background. It was administered as a standardized ten-question Likert-scale survey after users interacted with the system during testing. SUS scores range from 0 to 100 and were interpreted using the benchmarks in Table~\ref{tab:interpretation-of-sus-scores-bangor-et-al-2009-653}, based on \hyperlink{cite.bangor2009}{Bangor et al. (2009)} and \hyperlink{cite.sauro2016}{Sauro and Lewis (2016)}. Inference time complemented this by measuring how long the system takes to process sensor inputs and return a ripeness classification, indicating whether each fruit can be assessed on the spot during harvest.
 
 The Signal-to-Noise Ratio is measured specifically for the acoustic pipeline to evaluate whether the thumping audio captured by the INMP441 microphone is clean enough to support reliable feature extraction in an outdoor farm setting. Because the device is intended for use in real field conditions, the audio signal is exposed to background noise from wind, farm machinery, and general ambient activity, all of which can interfere with the acoustic features the system relies on. A sufficient SNR confirms that the microphone and signal processing setup can isolate the meaningful thumping response from that environmental noise before classification even begins.
 
-Across all of these metrics, results are also reported separately for the acoustic subsystem and the visual subsystem before being reported for the fused system, which allows the contribution of each pipeline to be assessed on its own terms and confirms that combining both modalities produces a meaningful improvement over relying on either one alone.
+The field comparison used one final verdict per fruit for each of the acoustic, image, and fused classifiers. The SUS evaluated the complete device, while SNR characterized the acoustic recordings. Processing times were reported separately for the optical and acoustic pipelines and for decision fusion.
 
 \subsection{Accuracy}
 
@@ -1595,11 +1595,11 @@ Because the tap window also contains background sound, the notebook value is a w
 \subsection{Cohen’s Kappa}
 
 \begin{equation}
-  \kappa_{dB} = \frac{{p\ }_{o} - {\ p\ }_{e}}{1\  - \ {p\ }_{e}}
+  \kappa = \frac{p_o - p_e}{1 - p_e}
   \label{eq:formula-640}
 \end{equation}
 
-Cohen’s Kappa measures the level of agreement between two raters, correcting for the probability that agreement occurred purely by chance. Unlike a simple percentage accuracy, which can be artificially inflated if one class is highly dominant (e.g., if most watermelons are ripe), Kappa provides a more robust statistical measure of true reliability. The metric ranges from \ensuremath{-}1 (complete disagreement) to +1 (perfect agreement), with a value of 0 indicating agreement no better than random chance.
+In Equation~\eqref{eq:formula-640}, $p_o$ is the proportion of fruits for which the system and harvester agreed. The expected agreement $p_e$ is the sum, across the two classes, of the proportion assigned to each class by the system multiplied by the proportion assigned to that class by the harvester. A value of $\kappa = 1$ indicates perfect agreement, $\kappa = 0$ indicates agreement at the level expected by chance, and negative values indicate less agreement than expected by chance.
 
 \FloatBarrier
 \begingroup
@@ -1625,9 +1625,9 @@ Cohen’s Kappa measures the level of agreement between two raters, correcting f
 \end{wholethesistable}
 \endgroup
 
-In this study, Cohen’s Kappa was used to quantify the practical inter-rater reliability between the automated system’s definitive ripeness classifications (Ripe or Unripe) and the manual assessment of an experienced farm harvester. Because the system utilizes a safety mechanism that outputs an "Inconclusive" result when the combined evidence from the acoustic and optical modalities is too weak to support either class, these abstentions were excluded from the Kappa computation to maintain a strictly binary 2\ensuremath{\times}2 matrix, and were instead accounted for separately through the Error Rate.
+Each watermelon contributed one pair of binary verdicts to the $2 \times 2$ agreement matrix. When the first attempt was Inconclusive, the definitive retrial verdict was paired with the original assessment by the harvester. The initial abstention was retained in the operational error rate.
 
-A high kappa value indicates that the automated system's decisions align strongly with the expert human judgment of the farmer, building confidence in the system's field utility and facilitating adoption. Conversely, a low kappa value would reveal systematic disagreements between the machine and the human, which would require recalibration of the acoustic thresholds or visual classification logic. Ultimately, the Kappa statistic validates whether the system functions as a reliable decision-support tool for pre-harvest operations.
+Agreement alone cannot establish accuracy. The system and the harvester can agree on a verdict that differs from the result of cut-fruit inspection.
 
 \subsection{System Usability Scale (SUS)}
 
@@ -1679,7 +1679,7 @@ A high SUS score suggests that users found the system easy to learn and operate,
 
 The Error Rate is an operational metric used to evaluate the system's field performance, particularly in how it handles ambiguous cases. Unlike accuracy, which is computed only from definitive predictions, the Error Rate is a stricter measure because it also counts the system's failure to reach a decision. In Equation~\eqref{eq:error-rate}, $FP$ (false positives) is the number of assessments in which the system classified the fruit as Ripe but the reference assessment judged it Unripe, and $FN$ (false negatives) is the number of assessments in which the system classified the fruit as Unripe but the reference judged it Ripe. $E$ is the number of inconclusive outputs, which occur when the acoustic and optical classifications conflict and the system abstains from giving a Ripe or Unripe answer. $N$ is the total number of assessments, including those that ended in an inconclusive output.
 
-In this study, the Error Rate was used to account for the three assessments that produced an "Inconclusive" result. The system abstains when the combined log-odds fall within the inconclusive range of $-0.40$ to $0.40$, inclusive. An abstention is not an incorrect classification, but it is also not a usable result, so it was counted as an error to avoid overstating performance. Reporting the Error Rate together with accuracy and kappa therefore gives a more transparent view of the system's operational reliability: accuracy and kappa describe how well the system performs when it commits to a decision, while the Error Rate shows how often the system fails to give a correct answer.
+The system reported Inconclusive when the combined log-odds satisfied $-0.40 \leq L \leq 0.40$. Each such attempt counted once in $E$, even if a retrial produced a correct verdict. The operational error rate was calculated separately against the pre-cut assessment and cut-fruit inspection, using all attempts in both calculations. Classification accuracy and kappa used one definitive verdict per fruit.
 
 \subsection{Component Testing}\label{sec:individual-component-tests}
 Before integration, the researchers tested the OV5640 camera, INMP441 MEMS microphone, ST7789 TFT display, solenoid, two 18650 lithium-ion cells, battery management system (BMS), and 2S charging module individually using the ESP32-S3-N16R8. The tests checked electrical stability, communication, and mechanical operation. A component passed if it operated across repeated test cycles without communication errors, freezes, or unexpected resets. The researchers addressed faults observed in these individual tests before assembly. Integrated operation revealed a separate voltage drop during solenoid actuation, so the prototype used an external power bank for field testing.
