@@ -536,7 +536,7 @@ Figure~\ref{fig:test-accuracy-on-prepared-and-raw-versions-of-th-1156} compares 
 
 \subsubsection{Selected Image Model and Deployment}
 
-Table~\ref{tab:held-out-test-results-and-file-sizes-after-int8-1168} reports the Keras accuracy on the 49 prepared test images and the file size of each INT8 export. EfficientNet-B0 led the INT8 exports in accuracy and macro F1-score, classifying 48 images correctly, one more than the Keras version.
+Table~\ref{tab:held-out-test-results-and-file-sizes-after-int8-1168} reports the Keras accuracy on the 49 prepared test images and the file size of each INT8 export. EfficientNet-B0 correctly classified 47 of 49 images in Keras (95.92\%) and 48 of 49 after INT8 conversion (97.96\%). The INT8 version achieved the highest accuracy and macro F1-score among the exported models.
 
 \FloatBarrier
 \begingroup
