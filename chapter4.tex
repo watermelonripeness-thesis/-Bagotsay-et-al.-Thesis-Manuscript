@@ -4,68 +4,9 @@
 
 This chapter presents the results of the performance testing and validation of the portable, non-destructive watermelon ripeness detection system, organized according to the study's research objectives. It covers the hardware specifications of the completed prototype and the environment in which it was deployed, the design and validation of the acoustic-optical system used for feature extraction and classification (Objective 1), the development and performance evaluation of the portable, field-deployable unit (Objective 2), and the validation of the system's end-to-end accuracy, reliability, and usability using established classification and agreement metrics (Objective 3). The chapter further compares the system against related studies on acoustic-based ripeness detection, lightweight deep learning classification, and multimodal sensing pipelines, placing the contributions of this work within the wider body of literature on non-destructive agricultural quality assessment.
 
-\section{Research Hardware Specifications}
+\section{Design and Development of the Acoustic-Optical System}
 
-The research hardware setup comprises several key modules working together to enable non-destructive watermelon ripeness evaluation. At its core, an ESP32-S3 microcontroller coordinates data acquisition, sensor control, and local model inference. Visual features are captured via an OV5640 camera, while acoustic responses from a 6V solenoid pulse thumper are recorded using an INMP441 MEMS microphone. System outputs and real-time previews are displayed on an ST7789 TFT IPS LCD, with the entire setup powered by a dual 18650 lithium-ion battery system.
-
-\subsection{Actual Prototype}
-
-The physical enclosure of the actual prototype for the portable watermelon ripeness evaluation system was fabricated using 3D printing technology with Polyethylene Terephthalate Glycol (PETG) filament. PETG was selected due to its superior mechanical and physical properties, including high impact resistance, excellent durability, chemical resistance, and strong layer adhesion, making it highly suitable for robust 3D printing. Its formability and structural strength ensure that the 3D-printed enclosure can endure the mechanical stress from the 20N solenoid and environmental exposure from agricultural fields without degrading. The prototype is designed in an ergonomic gun-like form factor that allows for convenient handheld operation during pre-harvest assessment. The design houses the power subsystem within the pistol grip, secures the pulse thumper mechanism and other small components on the body, acoustic recorder on the tip of the barrel shaped like a dome, an TFT IPS display on the rear, and finally the camera module with microcontroller inside the barrel due to the physical restraints of the camera length. There are slight changes in the design of the physical prototype to ensure that each component fits in the printed housing. For instance, the position and length of the friction hinge is shortened to provide allowance for the flat-flexible cable of the camera to ensure it is not bent during angle adjustment as seen in the right and left side views. It is also carved in the middle to fit the camera. Figures~\ref{fig:top-view-979} to~\ref{fig:right-side-view-991} presents different views of the actual prototype.
-
-\begin{figure}[htbp]
-  \caption{Top View}
-  \label{fig:top-view-979}
-  \centering
-  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/top-view-100.png}}
-\end{figure}
-
-In Figure~\ref{fig:top-view-979}, we can see the OV5640 camera on the friction hinge, responsible for taking watermelon images, facing upwards as the system is not in use. During field operation, the camera can be adjusted at any desired angle between 0 and 140 degrees.
-
-\begin{figure}[htbp]
-  \caption{Rear View}
-  \label{fig:rear-view-982}
-  \centering
-  \includegraphics[width=0.668\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/rear-view-101.png}}
-\end{figure}
-
-Figure~\ref{fig:rear-view-982} which is the rear view of the prototype shows the ST7789 TFT IPS LCD display fixed inside the yellow square and the handle that also serves as the battery compartment. The bottom of the handle also lies the USB-C charging port for the system.
-
-\begin{figure}[htbp]
-  \caption{Front View}
-  \label{fig:front-view-985}
-  \centering
-  \includegraphics[width=0.910\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/front-view-102.png}}
-\end{figure}
-
-The front view of the prototype shows the INMP441 MEMS microphone and below it is the plastic ball-shaped tip of the thumper that is responsible for making contact with the watermelon’s surface. Around the dome-shaped end of the barrel, a headset cushion was installed. This serves as a buffer, to minimize background noise such as wind or chatter captured by the INMP441 microphone during field operation when the system is in use.
-
-\begin{figure}[htbp]
-  \caption{Left Side View}
-  \label{fig:left-side-view-988}
-  \centering
-  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/left-side-view-103.png}}
-\end{figure}
-
-\begin{figure}[htbp]
-  \caption{Right Side View}
-  \label{fig:right-side-view-991}
-  \centering
-  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/right-side-view-104.png}}
-\end{figure}
-
-The reclined position of the OV5640 camera can be clearly seen in Figures~\ref{fig:left-side-view-988} and~\ref{fig:right-side-view-991}, settled on the shortened friction hinge. As mentioned, the camera can rise and be adjusted at angles between 0 and 140 degrees. In the left view of the prototype, a USB Type-C female input is placed near the end of the barrel. It is an extension that connects to the ESP32-S3 WROOM N16R8 which is housed within the barrel, making code uploads easier.
-
-\subsection{Final Hardware Specifications}
-
-The final hardware architecture of the portable watermelon ripeness detection system integrates multimodal data acquisition, automated mechanical actuation, on-device processing, and real-time user feedback into a cohesive, field-deployable unit. At the core of the processing subsystem is the ESP32-S3 WROOM (N16R8) microcontroller, which features a dual-core 240 MHz Xtensa architecture, integrated wireless connectivity, 16MB of Flash memory, and 8MB of external PSRAM. This configuration provides the necessary computational capacity and memory overhead to execute on-device Fast Fourier Transform (FFT) acoustic signal processing and quantized convolutional neural network (CNN) image inference locally, eliminating the need for external cloud connectivity during field operations.
-
-The data acquisition subsystem comprises specialized optical and acoustic sensors designed to capture external and internal maturity indicators. Visual features of the watermelon rind are captured using an OV5640 5-megapixel camera module equipped with onboard JPEG compression and hardware image signal processing (ISP) functions such as auto-exposure and white balance, ensuring consistent image quality under variable outdoor daylight conditions. Simultaneously, acoustic responses generated during fruit tapping are recorded via an INMP441 digital MEMS microphone. Utilizing a digital I2S interface, the microphone delivers high-frequency stability and 24-bit PCM output, avoiding the amplitude distortion and noise susceptibility associated with traditional analog sensors.
-
-Mechanical excitation is standardized through an integrated actuation subsystem driven by a 6V push-pull solenoid. Acting as an automated pulse thumper, the solenoid delivers a consistent, repeatable impact force to the watermelon surface across trials, ensuring that acoustic variations are strictly attributable to the physiological properties of the fruit rather than manual striking inconsistencies. System status, camera previews, and final classification outputs are presented to the operator via an ST7789 TFT IPS display featuring a 240\ensuremath{\times}240 resolution and high contrast for outdoor sunlight readability. Power is supplied by a dual 18650 lithium-ion battery configuration (3.6V, 2200mAh per cell), although a separate power source such as a power bank is required due to the severe voltage sag across the circuit when the solenoid fires.
-
-\section{Designing of an Acoustic-Optical System}
-
-This section presents the design of the portable acoustic-optical system developed to evaluate the ripeness of Sweet 16 F1 watermelons on the vine. The device combines two sensing modes: an acoustic branch that records the response of the fruit to a solenoid-driven tap through an INMP441 microphone, and an optical branch that captures an image of the rind through an OV5640 camera. Both branches are handled by an ESP32-S3 microcontroller, which performs signal processing, classification, and fusion entirely on the device without an internet connection. The design was guided by the need for a handheld, low-cost tool that farmers could use directly in the field. The following subsections discuss the hardware components, the assessment flow, and the integration of the acoustic and optical modules into a single working prototype.
+This section tackles the results obtained based on the outlined first objective: the design of the portable acoustic-optical system developed to evaluate the ripeness of Sweet 16 F1 watermelons on the vine. The software pipeline integrates digital signal processing (DSP) for acoustic feature extraction, computer vision preprocessing for rind image analysis, lightweight machine learning classifiers, quantized deep learning architectures, and a multi-threaded firmware framework on the ESP32-S3 microcontroller. The system performs feature extraction, multi-modal inference, and late decision fusion entirely on-device without requiring external cloud connectivity. The following subsections detail the software components, signal processing pipelines, model training and quantization workflows, and firmware integration into a unified field-deployable application.
 
 \subsection{Acoustic Subsystem}
 
@@ -81,6 +22,7 @@ This section presents the results of the hyperparameter search for the seven aco
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
+\Needspace{165pt}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.23611\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26389\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18056\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.31944\linewidth-2\tabcolsep\relax}}
 \caption{Default and Tuned Hyperparameters of the Acoustic Classifiers}\label{tab:default-and-tuned-hyperparameters-of-the-acousti-1007}\\
 \hline
@@ -92,44 +34,44 @@ This section presents the results of the hyperparameter search for the seven aco
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
 \endhead
 Naive Bayes & var\_\allowbreak{}smoothing & 1 \ensuremath{\times} 10\textsuperscript{-}\textsuperscript{9} & 7.32 \ensuremath{\times} 10\textsuperscript{-}\textsuperscript{1}\textsuperscript{0} \\
-Support Vector Machine & C & 1.0 & 413.93 \\
- & kernel & rbf & rbf \\
- & gamma & scale & 2.25 \ensuremath{\times} 10\textsuperscript{-}\textsuperscript{4} \\
- & degree & 3 & 5\textsuperscript{a} \\
- & coef0 & 0.0 & 0.5\textsuperscript{a} \\
+Support Vector Machine & C & 1.0 & 413.93 \\*
+ & kernel & rbf & rbf \\*
+ & gamma & scale & 2.25 \ensuremath{\times} 10\textsuperscript{-}\textsuperscript{4} \\*
+ & degree & 3 & 5\textsuperscript{a} \\*
+ & coef0 & 0.0 & 0.5\textsuperscript{a} \\*
  & class\_\allowbreak{}weight & None & balanced \\
-Decision Tree & max\_\allowbreak{}depth & None & 3 \\
- & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 10 \\
- & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 15 \\
- & criterion & gini & gini \\
- & max\_\allowbreak{}features & None & 0.9 \\
+Decision Tree & max\_\allowbreak{}depth & None & 3 \\*
+ & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 10 \\*
+ & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 15 \\*
+ & criterion & gini & gini \\*
+ & max\_\allowbreak{}features & None & 0.9 \\*
  & class\_\allowbreak{}weight & None & None \\
-Random Forest & n\_\allowbreak{}estimators & 100 & 150 \\
- & max\_\allowbreak{}depth & None & 10 \\
- & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 2 \\
- & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 10 \\
- & max\_\allowbreak{}features & sqrt & 0.5 \\
- & bootstrap & True & False \\
+Random Forest & n\_\allowbreak{}estimators & 100 & 150 \\*
+ & max\_\allowbreak{}depth & None & 10 \\*
+ & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 2 \\*
+ & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 10 \\*
+ & max\_\allowbreak{}features & sqrt & 0.5 \\*
+ & bootstrap & True & False \\*
  & class\_\allowbreak{}weight & None & None \\
-XGBoost & n\_\allowbreak{}estimators & 100 & 700 \\
- & max\_\allowbreak{}depth & 6 & 3 \\
- & learning\_\allowbreak{}rate & 0.3 & 0.219 \\
- & subsample & 1.0 & 0.9 \\
- & colsample\_\allowbreak{}bytree & 1.0 & 1.0 \\
- & colsample\_\allowbreak{}bylevel & 1.0 & 1.0 \\
- & min\_\allowbreak{}child\_\allowbreak{}weight & 1 & 3 \\
- & gamma & 0 & 0.05 \\
- & reg\_\allowbreak{}alpha & 0 & 0.001 \\
+XGBoost & n\_\allowbreak{}estimators & 100 & 700 \\*
+ & max\_\allowbreak{}depth & 6 & 3 \\*
+ & learning\_\allowbreak{}rate & 0.3 & 0.219 \\*
+ & subsample & 1.0 & 0.9 \\*
+ & colsample\_\allowbreak{}bytree & 1.0 & 1.0 \\*
+ & colsample\_\allowbreak{}bylevel & 1.0 & 1.0 \\*
+ & min\_\allowbreak{}child\_\allowbreak{}weight & 1 & 3 \\*
+ & gamma & 0 & 0.05 \\*
+ & reg\_\allowbreak{}alpha & 0 & 0.001 \\*
  & reg\_\allowbreak{}lambda & 1 & 1 \\
-Logistic Regression & C & 1.0 & 0.303 \\
- & penalty & l2 & l1 \\
- & solver & lbfgs & saga \\
- & l1\_\allowbreak{}ratio & None & 0.7\textsuperscript{b} \\
+Logistic Regression & C & 1.0 & 0.303 \\*
+ & penalty & l2 & l1 \\*
+ & solver & lbfgs & saga \\*
+ & l1\_\allowbreak{}ratio & None & 0.7\textsuperscript{b} \\*
  & class\_\allowbreak{}weight & None & None \\
-K-Nearest Neighbors & n\_\allowbreak{}neighbors & 5 & 1 \\
- & weights & uniform & distance \\
- & metric & minkowski & manhattan \\
- & p & 2 & 3\textsuperscript{c} \\
+K-Nearest Neighbors & n\_\allowbreak{}neighbors & 5 & 1 \\*
+ & weights & uniform & distance \\*
+ & metric & minkowski & manhattan \\*
+ & p & 2 & 3\textsuperscript{c} \\*
  & leaf\_\allowbreak{}size & 30 & 40 \\
 \hline
 \end{longtable}
@@ -146,7 +88,7 @@ The default and tuned hyperparameters of each classifier are shown in Table~\ref
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/cross-validation-a-and-test-b-f1-scores-of-the-acoustic-clas-105.png}}
 \end{figure}
 
-As shown in Figure~\ref{fig:cross-validation-a-and-test-b-f1-scores-of-the-a-1012}(a), tuning raised the mean cross-validation F1-score of six of the seven classifiers, with the largest gains in the Decision Tree, from 0.911 to 0.954, and the Support Vector Machine, from 0.917 to 0.958, while Naive Bayes remained unchanged at 0.916. On the test set, shown in Figure~\ref{fig:cross-validation-a-and-test-b-f1-scores-of-the-a-1012}(b), tuning improved the F1-score of the Support Vector Machine, Decision Tree, Random Forest, and Logistic Regression, with the Decision Tree again showing the largest gain, from 0.933 to 0.984, as the depth and leaf-size constraints prevented it from memorizing the training data. XGBoost and K-Nearest Neighbors scored slightly lower on the test set after tuning, since tuning selects the configuration with the highest cross-validation score rather than the highest test score. For XGBoost, the cross-validation F1-score rose from 0.942 to 0.956 while the test F1-score fell from 0.984 to 0.967, a difference of a single test recording that falls within the confidence intervals reported in Section 4.2.1.3. The cross-validation scores of all sampled Decision Tree configurations by maximum depth are provided in Figure~\ref{app:figure-C1} in \hyperref[app:section-C]{Appendix~C}.
+As shown in Figure~\ref{fig:cross-validation-a-and-test-b-f1-scores-of-the-a-1012}(a), tuning raised the mean cross-validation F1-score of six of the seven classifiers, with the largest gains in the Decision Tree, from 0.911 to 0.954, and the Support Vector Machine, from 0.917 to 0.958, while Naive Bayes remained unchanged at 0.916. On the test set, shown in Figure~\ref{fig:cross-validation-a-and-test-b-f1-scores-of-the-a-1012}(b), tuning improved the F1-score of the Support Vector Machine, Decision Tree, Random Forest, and Logistic Regression, with the Decision Tree again showing the largest gain, from 0.933 to 0.984, as the depth and leaf-size constraints prevented it from memorizing the training data. XGBoost and K-Nearest Neighbors scored slightly lower on the test set after tuning, since tuning selects the configuration with the highest cross-validation score rather than the highest test score. For XGBoost, the cross-validation F1-score rose from 0.942 to 0.956 while the test F1-score fell from 0.984 to 0.967, a difference of a single test recording that falls within the confidence intervals reported in Section~\ref{sec:acoustic-comparison}. The cross-validation scores of all sampled Decision Tree configurations by maximum depth are provided in Figure~\ref{app:figure-C1} in \hyperref[app:section-C]{Appendix~C}.
 
 \subsubsection{Acoustic Model Training and Validation}
 
@@ -158,16 +100,13 @@ This section examines how well each tuned classifier generalized beyond its trai
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19304\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17565\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27826\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15304\linewidth-2\tabcolsep\relax}}
-\caption{Training, Cross-Validation, and Test F1-Scores of the Acoustic Classifiers}\label{tab:training-cross-validation-and-test-f1-scores-of-1022}\\
+\begin{wholethesistable}
+\caption{Training, Cross-Validation, and Test F1-Scores of the Acoustic Classifiers}\label{tab:training-cross-validation-and-test-f1-scores-of-1022}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19304\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17565\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27826\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15304\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Classifier}} & {\bfseries \textbf{Configuration}} & {\bfseries \textbf{Training F1}} & {\bfseries \textbf{CV F1 (Mean \ensuremath{\pm} SD)}} & {\bfseries \textbf{Test F1}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Classifier}} & {\bfseries \textbf{Configuration}} & {\bfseries \textbf{Training F1}} & {\bfseries \textbf{CV F1 (Mean \ensuremath{\pm} SD)}} & {\bfseries \textbf{Test F1}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Naive Bayes & Default & 0.917 & 0.916 \ensuremath{\pm} 0.017 & 0.935 \\
  & Tuned & 0.917 & 0.916 \ensuremath{\pm} 0.017 & 0.935 \\
 Support Vector Machine & Default & 0.979 & 0.917 \ensuremath{\pm} 0.041 & 0.949 \\
@@ -183,7 +122,8 @@ Logistic Regression & Default & 0.953 & 0.936 \ensuremath{\pm} 0.015 & 0.951 \\
 K-Nearest Neighbors & Default & 0.988 & 0.933 \ensuremath{\pm} 0.032 & 0.967 \\
  & Tuned & 1.000 & 0.945 \ensuremath{\pm} 0.038 & 0.951 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \textit{Note.} CV = grouped 5-fold stratified cross-validation on the augmented training set. Training F1 is computed on the full augmented training set.
@@ -199,7 +139,7 @@ Table~\ref{tab:training-cross-validation-and-test-f1-scores-of-1022} compares th
 
 Figure~\ref{fig:training-and-validation-f1-scores-by-training-se-1025} shows the training and validation F1-scores of each tuned classifier as the number of training samples increased, where each line is the mean across the five cross-validation folds and the shaded band shows one standard deviation. For the Support Vector Machine, Decision Tree, and Logistic Regression, the validation score rose toward the training score as more data was added, ending within about one to two percentage points of it, which indicates that these classifiers generalized well and would likely benefit from additional data. Random Forest kept a steady gap of about two to three percentage points, indicating mild overfitting. XGBoost and K-Nearest Neighbors remained at or near a training F1-score of 1.000 at every training size while their validation scores stayed around 0.93 to 0.95, a persistent gap that shows they memorized the training data; for K-Nearest Neighbors, this is inherent to using a single neighbor, since each training sample is its own nearest neighbor.
 
-Naive Bayes showed a different pattern, with its training and validation scores overlapping at about 0.92 and remaining flat as data increased, indicating underfitting rather than overfitting. This is consistent with its assumption that features are independent of one another given the class, which does not hold for the acoustic features, since spectral centroid, bandwidth, and rolloff were strongly correlated with each other, as shown in Section 3.6.1. As a result, the model could not learn more from additional data, which also explains why tuning did not change its performance.
+Naive Bayes showed a different pattern, with its training and validation scores overlapping at about 0.92 and remaining flat as data increased, indicating underfitting rather than overfitting. This is consistent with its assumption that features are independent of one another given the class, which does not hold for the acoustic features, since spectral centroid, bandwidth, and rolloff were strongly correlated with each other, as shown in Section~\ref{sec:audio-preparation}. As a result, the model could not learn more from additional data, which also explains why tuning did not change its performance.
 
 \begin{figure}[htbp]
   \caption{Training, Cross-Validation, and Test F1-Scores of the Tuned Acoustic Classifiers}
@@ -219,7 +159,7 @@ As shown in Figure~\ref{fig:training-cross-validation-and-test-f1-scores-of-1029
 
 Figure~\ref{fig:f1-scores-of-the-tuned-acoustic-classifiers-acro-1033} shows the spread of the F1-scores across the five cross-validation folds. The Support Vector Machine had the most consistent scores (0.958 \ensuremath{\pm} 0.009), while K-Nearest Neighbors varied the most, from about 0.88 to 0.98 across folds (0.945 \ensuremath{\pm} 0.038), reflecting its sensitivity to which recordings were available as neighbors. The Decision Tree, Random Forest, and XGBoost showed similar spreads, with fold scores between about 0.93 and 0.98. Naive Bayes had the lowest scores overall, between about 0.90 and 0.95.
 
-\subsubsection{Acoustic Model Performance Comparison and Best Model}
+\subsubsection{Acoustic Model Performance Comparison and Best Model}\label{sec:acoustic-comparison}
 
 This section compares the performance of the classifiers on the held-out test set and under background noise, and presents the selection of the final acoustic model.
 
@@ -229,16 +169,13 @@ This section compares the performance of the classifiers on the held-out test se
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.14948\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20447\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13746\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14089\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10653\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08763\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17354\linewidth-2\tabcolsep\relax}}
-\caption{Test Set Performance of the Acoustic Classifiers}\label{tab:test-set-performance-of-the-acoustic-classifiers-1040}\\
+\begin{wholethesistable}
+\caption{Test Set Performance of the Acoustic Classifiers}\label{tab:test-set-performance-of-the-acoustic-classifiers-1040}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.14948\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20447\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13746\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14089\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10653\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08763\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17354\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Classifier}} & {\bfseries \textbf{Configuration}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{F1}} & {\bfseries \textbf{F1 95\% CI}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Classifier}} & {\bfseries \textbf{Configuration}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{F1}} & {\bfseries \textbf{F1 95\% CI}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Naive Bayes & Default & 0.960 & 0.935 & 0.935 & 0.935 & 0.857–0.986 \\
  & Tuned & 0.960 & 0.935 & 0.935 & 0.935 & 0.857–0.986 \\
 Support Vector Machine & Default & 0.970 & 1.000 & 0.903 & 0.949 & 0.877–1.000 \\
@@ -254,7 +191,8 @@ Logistic Regression & Default & 0.970 & 0.967 & 0.935 & 0.951 & 0.881–1.000 \\
 K-Nearest Neighbors & Default & 0.980 & 1.000 & 0.935 & 0.967 & 0.909–1.000 \\
  & Tuned & 0.970 & 0.967 & 0.935 & 0.951 & 0.880–1.000 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \textit{Note}. Test set of 99 original recordings (31 ripe, 68 unripe), with ripe as the positive class. Confidence intervals were computed from 2,000 bootstrap resamples. The selected model is in bold.
@@ -303,16 +241,13 @@ The Precision-Recall curves in Figure~\ref{fig:precision-recall-curves-of-the-tu
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.21544\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.22083\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17774\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20826\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17774\linewidth-2\tabcolsep\relax}}
-\caption{F1-Scores of the Acoustic Classifiers Trained With and Without Augmentation}\label{tab:f1-scores-of-the-acoustic-classifiers-trained-wi-1060}\\
+\begin{wholethesistable}
+\caption{F1-Scores of the Acoustic Classifiers Trained With and Without Augmentation}\label{tab:f1-scores-of-the-acoustic-classifiers-trained-wi-1060}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.21544\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.22083\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17774\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20826\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17774\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Classifier}} & {\bfseries \textbf{Clean, Without Aug.}} & {\bfseries \textbf{Clean, With Aug.}} & {\bfseries \textbf{Mean Noisy, Without Aug.}} & {\bfseries \textbf{Mean Noisy, With Aug.}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Classifier}} & {\bfseries \textbf{Clean, Without Aug.}} & {\bfseries \textbf{Clean, With Aug.}} & {\bfseries \textbf{Mean Noisy, Without Aug.}} & {\bfseries \textbf{Mean Noisy, With Aug.}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Naive Bayes & 0.935 & 0.935 & 0.911 & 0.910 \\
 Support Vector Machine & 0.967 & 0.967 & 0.923 & 0.941 \\
 \textbf{Decision Tree} & \textbf{0.968} & \textbf{0.984} & \textbf{0.950} & \textbf{0.964} \\
@@ -321,7 +256,8 @@ XGBoost & 0.951 & 0.967 & 0.951 & 0.970 \\
 Logistic Regression & 0.951 & 0.967 & 0.914 & 0.959 \\
 K-Nearest Neighbors & 0.967 & 0.951 & 0.951 & 0.957 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \textit{Note.} Tuned classifiers only. Mean noisy F1 is the average across the six noisy test sets (real and brown noise at 30, 25, and 20 dB).
@@ -337,7 +273,7 @@ Table~\ref{tab:f1-scores-of-the-acoustic-classifiers-trained-wi-1060} compares t
 
 Figure~\ref{fig:f1-scores-of-the-tuned-acoustic-classifiers-unde-1065} shows the F1-score of each tuned classifier on the clean test set and under real and brown noise at 30, 25, and 20 dB, with solid lines for the classifiers trained with augmentation and dashed lines for those trained without it. For most classifiers, the scores remained close to their clean values at 30 and 25 dB and dropped most at 20 dB, where brown noise caused the largest decreases, down to about 0.83 for the non-augmented Naive Bayes, Support Vector Machine, and Logistic Regression. Augmentation reduced these decreases in most cases, with the augmented classifiers generally staying above their non-augmented versions at the noisiest levels. For the Decision Tree, the augmented model kept an F1-score of 0.968 or higher under real noise at all three levels and under brown noise at 30 and 25 dB, while its score under brown noise at 20 dB, 0.900, was slightly below the 0.909 of the non-augmented tree, a difference of a single recording.
 
-The top classifiers achieved similar performance: the tuned Decision Tree had the highest F1-score among the tuned classifiers and matched the best default classifier, but its confidence interval overlapped with those of the Support Vector Machine, Random Forest, XGBoost, and Logistic Regression. Since these differences were not statistically meaningful, the selection depended on the classifiers’ suitability for deployment on the ESP32-S3. The tuned Decision Tree was selected as the final acoustic model because it combined the highest test F1-score with the smallest memory footprint among the deployable classifiers, as discussed in Section 4.2.1.4, while its learning curve showed the smallest gap between training and validation among the tree-based classifiers. Augmentation also improved its performance on both clean and noisy recordings.
+The top classifiers achieved similar performance: the tuned Decision Tree had the highest F1-score among the tuned classifiers and matched the best default classifier, but its confidence interval overlapped with those of the Support Vector Machine, Random Forest, XGBoost, and Logistic Regression. Since these differences were not statistically meaningful, the selection depended on the classifiers’ suitability for deployment on the ESP32-S3. The tuned Decision Tree was selected as the final acoustic model because it combined the highest test F1-score with the smallest memory footprint among the deployable classifiers, as discussed in Section~\ref{sec:selected-model-deployment}, while its learning curve showed the smallest gap between training and validation among the tree-based classifiers. Augmentation also improved its performance on both clean and noisy recordings.
 
 \subsubsection{Selected Model and Deployment}
 \label{sec:selected-model-deployment}
@@ -350,16 +286,13 @@ This section presents the results of deploying the selected Decision Tree on the
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.14948\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14261\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18557\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18729\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12199\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21306\linewidth-2\tabcolsep\relax}}
-\caption{Deployment Results of the Exported Acoustic Classifiers on the ESP32-S3}\label{tab:deployment-results-of-the-exported-acoustic-clas-1073}\\
+\begin{wholethesistable}
+\caption{Deployment Results of the Exported Acoustic Classifiers on the ESP32-S3}\label{tab:deployment-results-of-the-exported-acoustic-clas-1073}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.14948\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14261\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18557\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18729\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12199\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21306\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Classifier}} & {\bfseries \textbf{Test F1}} & {\bfseries \textbf{Header Size (KB)}} & {\bfseries \textbf{Flash Added (KB)}} & {\bfseries \textbf{RAM Added (B)}} & {\bfseries \textbf{C vs. Python Agreement}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Classifier}} & {\bfseries \textbf{Test F1}} & {\bfseries \textbf{Header Size (KB)}} & {\bfseries \textbf{Flash Added (KB)}} & {\bfseries \textbf{RAM Added (B)}} & {\bfseries \textbf{C vs. Python Agreement}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 \textbf{Decision Tree} & \textbf{0.984} & \textbf{1.66} & \textbf{0.05} & \textbf{0} & \textbf{99/\allowbreak{}99} \\
 Random Forest & 0.968 & 444.17 & 27.59 & 0 & 99/\allowbreak{}99 \\
 Support Vector Machine & 0.967 & 74.80 & 71.72 & \textbf{8} & 99/\allowbreak{}99 \\
@@ -368,7 +301,8 @@ Naive Bayes & 0.935 & 5.06 & 2.00 & 0 & 97/\allowbreak{}99 \\
 XGBoost & 0.967 & Not exported\textsuperscript{a} &  &  &  \\
 K-Nearest Neighbors & 0.951 & Not exported\textsuperscript{b} &  &  &  \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \textit{Note.} Flash added is measured against a baseline sketch with the same input handling but no model. \textsuperscript{a} The conversion failed in micromlgen. \textsuperscript{b} Not supported by micromlgen.
@@ -381,21 +315,19 @@ Table~\ref{tab:deployment-results-of-the-exported-acoustic-clas-1073} shows the 
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.75395\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.24605\linewidth-2\tabcolsep\relax}}
-\caption{Decision Rules of the Deployed Decision Tree}\label{tab:decision-rules-of-the-deployed-decision-tree-1079}\\
+\begin{wholethesistable}
+\caption{Decision Rules of the Deployed Decision Tree}\label{tab:decision-rules-of-the-deployed-decision-tree-1079}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.75395\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.24605\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Condition}} & {\bfseries \textbf{Prediction}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Condition}} & {\bfseries \textbf{Prediction}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Spectral centroid > 1,051 Hz & Ripe \\
 Spectral centroid \ensuremath{\leq} 1,051 Hz, RMS energy \ensuremath{\leq} 0.186, and MFCC7 mean \ensuremath{\leq} \ensuremath{-}2.65 & Ripe \\
 Spectral centroid \ensuremath{\leq} 1,051 Hz, otherwise & Unripe \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 The decision rules of the selected Decision Tree are summarized in Table~\ref{tab:decision-rules-of-the-deployed-decision-tree-1079}, with the thresholds converted from standardized values back to their original units. These thresholds were learned during training as the splits that best separated ripe from unripe samples, measured by Gini impurity. The tree first checks the spectral centroid: recordings with a spectral centroid above 1,051 Hz are classified as ripe. Recordings below this threshold are classified as unripe, unless both their RMS energy is at most 0.186 and their mean MFCC7 is at most \ensuremath{-}2.65, in which case they are classified as ripe. In effect, the deployed model relies mainly on a single spectral centroid threshold, with one additional rule that uses the loudness of the thump and its spectral shape.
@@ -407,9 +339,9 @@ The decision rules of the selected Decision Tree are summarized in Table~\ref{ta
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/feature-importance-of-the-selected-decision-tree-114.png}}
 \end{figure}
 
-The feature importances of the Decision Tree, shown in Figure~\ref{fig:feature-importance-of-the-selected-decision-tree-1083}, with spectral centroid accounting for about 0.90 of the total importance, followed by RMS energy at about 0.06 and the mean of MFCC7 at about 0.03. This is consistent with the exploratory data analysis in Section 3.6.3, where spectral centroid had the strongest correlation with the ripeness label. However, the reliance on RMS energy warrants caution, since the loudness of a thump can also depend on the strength of the strike and the recording conditions.
+The feature importances of the Decision Tree are shown in Figure~\ref{fig:feature-importance-of-the-selected-decision-tree-1083}, with spectral centroid accounting for about 0.90 of the total importance, followed by RMS energy at about 0.06 and the mean of MFCC7 at about 0.03. This is consistent with the exploratory data analysis in Section~\ref{sec:audio-preparation}, where spectral centroid had the strongest correlation with the ripeness label. However, the reliance on RMS energy warrants caution, since the loudness of a thump can also depend on the strength of the strike and the recording conditions.
 
-The spectral centroid threshold can be traced to the average spectra of the two classes in Section 3.6.3 (Figure~\ref{fig:average-normalized-spectrum-of-ripe-and-unripe-r-742}). Within 50 to 400 Hz, ripe recordings had a lower dominant frequency than unripe recordings, consistent with \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)}, and unripe recordings carried more energy from about 152 to 551 Hz. Above the crossover at 551 Hz, ripe recordings carried more energy up to about 1,417 Hz, with the largest difference of 9.7 dB at 808 Hz, after which the two spectra stayed within 1 dB of each other and offered little separation. Because the spectral centroid is the energy-weighted average frequency, this additional energy between 551 and 1,417 Hz raised the spectral centroid of ripe recordings, which the tree captured with its 1,051 Hz threshold. The tree's main rule therefore reflects this higher-frequency energy rather than the lower resonant frequency reported in the literature.
+The spectral centroid threshold can be traced to the average spectra of the two classes in Section~\ref{sec:audio-preparation} (Figure~\ref{fig:average-normalized-spectrum-of-ripe-and-unripe-r-742}). Within 50 to 400 Hz, ripe recordings had a lower dominant frequency than unripe recordings, consistent with \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)}, and unripe recordings carried more energy from about 152 to 551 Hz. Above the crossover at 551 Hz, ripe recordings carried more energy up to about 1,417 Hz, with the largest difference of 9.7 dB at 808 Hz, after which the two spectra stayed within 1 dB of each other and offered little separation. Because the spectral centroid is the energy-weighted average frequency, this additional energy between 551 and 1,417 Hz raised the spectral centroid of ripe recordings, which the tree captured with its 1,051 Hz threshold. The tree's main rule therefore reflects this higher-frequency energy rather than the lower resonant frequency reported in the literature.
 
 \subsection{Image Subsystem}
 
@@ -425,16 +357,13 @@ All 136 architecture and optimizer runs completed. The optimizer was varied with
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19500\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19500\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19500\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19500\linewidth-2\tabcolsep\relax}}
-\caption{Retained Optimizer and Validation Result for Each Image Model}\label{tab:retained-optimizer-and-validation-result-for-eac-1094}\\
+\begin{wholethesistable}
+\caption{Retained Optimizer and Validation Result for Each Image Model}\label{tab:retained-optimizer-and-validation-result-for-eac-1094}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19500\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19500\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19500\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19500\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Model}} & {\bfseries \textbf{Optimizer}} & {\bfseries \textbf{Retained epoch}} & {\bfseries \textbf{Validation loss}} & {\bfseries \textbf{Validation accuracy (\%)}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Optimizer}} & {\bfseries \textbf{Retained epoch}} & {\bfseries \textbf{Validation loss}} & {\bfseries \textbf{Validation accuracy (\%)}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 \textbf{EfficientNet-B0} & \textbf{Lion} & \textbf{8} & \textbf{0.1386} & \textbf{95.83} \\
 EfficientNet-Lite0 & Ftrl & 79 & 0.3524 & 85.42 \\
 ShuffleNetV1 & SGD (momentum) & 28 & 0.0433 & 97.92 \\
@@ -444,7 +373,8 @@ MobileNetV1 & MultiOptimizer & 26 & 0.3923 & 87.50 \\
 SqueezeNet v1.1 & Nadam & 26 & 0.4920 & 79.17 \\
 ShuffleNetV2 & Adadelta & 1 & 0.6923 & 52.08 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 Lion was retained for EfficientNet-B0, MobileNetV2, and MobileNetV3 Small. The other models each retained a different optimizer. Figures~\ref{app:figure-D1} and~\ref{app:figure-D2} in \hyperref[app:section-D]{Appendix~D} compare validation loss and accuracy across the full sweep.
@@ -463,16 +393,13 @@ Table~\ref{tab:training-measurements-at-the-retained-epoch-1102} reports the tra
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12603\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16349\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16349\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16349\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16349\linewidth-2\tabcolsep\relax}}
-\caption{Training Measurements at the Retained Epoch}\label{tab:training-measurements-at-the-retained-epoch-1102}\\
+\begin{wholethesistable}
+\caption{Training Measurements at the Retained Epoch}\label{tab:training-measurements-at-the-retained-epoch-1102}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12603\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16349\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16349\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16349\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16349\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Model}} & {\bfseries \textbf{Retained epoch}} & {\bfseries \textbf{Epochs run}} & {\bfseries \textbf{Training loss}} & {\bfseries \textbf{Training accuracy (\%)}} & {\bfseries \textbf{Fitting time (s)}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Retained epoch}} & {\bfseries \textbf{Epochs run}} & {\bfseries \textbf{Training loss}} & {\bfseries \textbf{Training accuracy (\%)}} & {\bfseries \textbf{Fitting time (s)}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 EfficientNet-B0 & 8 & 16 & 0.1756 & 93.56 & 23.73 \\
 EfficientNet-Lite0 & 79 & 87 & 0.2285 & 92.53 & 46.24 \\
 ShuffleNetV1 & 28 & 36 & 0.0717 & 97.94 & 98.05 \\
@@ -482,7 +409,8 @@ MobileNetV1 & 26 & 34 & 0.4358 & 82.22 & 14.34 \\
 SqueezeNet v1.1 & 26 & 34 & 0.4795 & 77.06 & 12.75 \\
 ShuffleNetV2 & 1 & 9 & 0.8394 & 49.74 & 44.43 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 EfficientNet-B0 retained epoch 8 of 16 and reached 93.56\% training accuracy at that point. EfficientNet-Lite0 retained epoch 79 of 87, with 92.53\% training accuracy. ShuffleNetV1 reached the highest training accuracy at 97.94\% and took 98.05 seconds for the full fit, the longest of the retained runs. ShuffleNetV2 retained its first epoch, with training accuracy of 49.74\%. Figures~\ref{app:figure-D3} and~\ref{app:figure-D4} in \hyperref[app:section-D]{Appendix~D} show how the loss and accuracy changed before and after those checkpoints.
@@ -511,34 +439,61 @@ Figure~\ref{app:figure-D5} in \hyperref[app:section-D]{Appendix~D} compares held
 Figure~\ref{app:figure-D6} gives equal weight to the ripe and unripe F1-scores for each run. Both configurations that classified all test images correctly had a macro F1-score of 1.000. A larger difference between the two metrics appeared for MobileNetV3 Small with Adadelta. Its accuracy was 53.06\%, while its macro F1-score was about 0.412. ShuffleNetV2 stayed near 0.33 across the optimizer sweep. The confusion matrices for the retained runs show how the errors were distributed between the two classes.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}}
-\caption{Held-out Test Performance of the Selected Image Configurations}\label{tab:held-out-test-performance-of-the-selected-image-1135}\\
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{Macro F1}} & {\bfseries \textbf{ROC AUC}} & {\bfseries \textbf{Average precision}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{Macro F1}} & {\bfseries \textbf{ROC AUC}} & {\bfseries \textbf{Average precision}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Held-out Test Performance of the Selected Image Configurations}\label{tab:held-out-test-performance-of-the-selected-image-1135}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.24\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{Macro F1} & \textbf{ROC AUC} & \textbf{Average precision} \\
+\midrule
 \textbf{EfficientNet-B0} & \textbf{0.9592} & \textbf{0.9615} & \textbf{0.9600} & \textbf{0.9592} & \textbf{0.9967} & \textbf{0.9966} \\
+\addlinespace[3pt]
 EfficientNet-Lite0 & 0.9592 & 0.9592 & 0.9592 & 0.9592 & 0.9883 & 0.9899 \\
+\addlinespace[3pt]
 ShuffleNetV1 & 0.9388 & 0.9444 & 0.9400 & 0.9387 & 0.9933 & 0.9936 \\
+\addlinespace[3pt]
 MobileNetV2 & 0.8980 & 0.9032 & 0.8992 & 0.8978 & 0.9733 & 0.9722 \\
+\addlinespace[3pt]
 MobileNetV3 Small & 0.8571 & 0.8871 & 0.8600 & 0.8550 & 0.9933 & 0.9936 \\
+\addlinespace[3pt]
 MobileNetV1 & 0.8163 & 0.8293 & 0.8183 & 0.8151 & 0.9367 & 0.9380 \\
+\addlinespace[3pt]
 SqueezeNet v1.1 & 0.8163 & 0.8167 & 0.8167 & 0.8163 & 0.9150 & 0.9290 \\
+\addlinespace[3pt]
 ShuffleNetV2 & 0.5102 & 0.2551 & 0.5000 & 0.3378 & 0.4017 & 0.4461 \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 
 \begin{figure}[htbp]
@@ -581,7 +536,7 @@ Figure~\ref{fig:test-accuracy-on-prepared-and-raw-versions-of-th-1156} compares 
 
 \subsubsection{Selected Image Model and Deployment}
 
-Table~\ref{tab:held-out-test-results-and-file-sizes-after-int8-1168} compares the original and INT8 models on the same 49 prepared test images. EfficientNet-B0 led the INT8 exports in accuracy and macro F1-score, classifying 48 images correctly, one more than the Keras version.
+Table~\ref{tab:held-out-test-results-and-file-sizes-after-int8-1168} reports the Keras accuracy on the 49 prepared test images and the file size of each INT8 export. EfficientNet-B0 correctly classified 47 of 49 images in Keras (95.92\%) and 48 of 49 after INT8 conversion (97.96\%). The INT8 version achieved the highest accuracy and macro F1-score among the exported models.
 
 \FloatBarrier
 \begingroup
@@ -589,16 +544,13 @@ Table~\ref{tab:held-out-test-results-and-file-sizes-after-int8-1168} compares th
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}
-\caption{Held-out Test Results and File Sizes After INT8 Conversion}\label{tab:held-out-test-results-and-file-sizes-after-int8-1168}\\
+\begin{wholethesistable}
+\caption{Held-out Keras Accuracy and INT8 File Size by Image Model}\label{tab:held-out-test-results-and-file-sizes-after-int8-1168}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Model}} & {\bfseries \textbf{Keras accuracy (\%)}} & {\bfseries \textbf{INT8 file size (KiB)}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Keras accuracy (\%)}} & {\bfseries \textbf{INT8 file size (KiB)}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 \textbf{EfficientNet-B0} & \textbf{95.92} & \textbf{4,778.37} \\
 EfficientNet-Lite0 & 95.92 & 3,870.74 \\
 ShuffleNetV1 & 93.88 & 1,236.50 \\
@@ -608,7 +560,8 @@ MobileNetV1 & 81.63 & 298.80 \\
 SqueezeNet v1.1 & 81.63 & 802.62 \\
 ShuffleNetV2 & 51.02 & 1,480.06 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 EfficientNet-Lite0 fell from 47 correct labels to 40 after conversion, while ShuffleNetV1 retained 46 correct labels. MobileNetV3 Small improved from 42 to 44. EfficientNet-B0 was selected for its 97.96\% accuracy and 0.9796 macro F1-score. Its 4,778.37 KiB export required more storage than ShuffleNetV1’s 1,236.50 KiB export, which reached 93.88\% accuracy.
@@ -619,7 +572,7 @@ The deployed EfficientNet-B0 model is stored as a 4,931,912-byte array in the fi
 
 This section describes the physical assembly of all the hardware components and the integration of the software components of the device.
 
-The ESP32-S3 coordinated the camera, thumper, microphone, and display described in Section 4.1. It processed the rind image first and retained the image prediction while the operator positioned the thumper against the same watermelon. A separate button press started the acoustic measurement. The firmware then combined the two predictions and displayed the result for that assessment.
+The ESP32-S3 coordinated the camera, thumper, microphone, and display described in Section~\ref{sec:hardware-development}. It processed the rind image first and retained the image prediction while the operator positioned the thumper against the same watermelon. A separate button press started the acoustic measurement. The firmware then combined the two predictions and displayed the result for that assessment.
 
 \subsubsection*{Acoustic Hardware Placement/Models Used and Best Model Chosen}
 
@@ -647,37 +600,116 @@ The selected EfficientNet-B0 configuration used the Lion optimizer, binary cross
 
 The held-out acoustic set contained 31 ripe and 68 unripe recordings. Classifying every recording as unripe would have yielded 68.69\% accuracy while missing all 31 ripe recordings. The ripe-class F1 score accounted for both how often a ripe prediction was correct and how many ripe recordings the model detected. The tuned Decision Tree correctly identified 30 of the 31 ripe recordings and all 68 unripe recordings, giving it a ripe-class F1 score of 0.984.
 
-The optical evaluation used macro F1, which averages the F1 scores for ripe and unripe images and gives each class equal weight. The quantized EfficientNet-B0 achieved a macro F1 score of 0.9796 on the held-out image set. These scores describe the two classifiers on their respective test sets. The combined device was evaluated separately during field testing in Section 4.4.
+The optical evaluation used macro F1, which averages the F1 scores for ripe and unripe images and gives each class equal weight. The quantized EfficientNet-B0 achieved a macro F1 score of 0.9796 on the held-out image set. These scores describe the two classifiers on their respective test sets. The combined device was evaluated separately during field testing in Section~\ref{sec:validation}.
 
 \subsubsection*{Cross Validation}
 
-At the device level, cross-validation involved checking the image and acoustic predictions for the same watermelon before issuing the final verdict. The ESP32-S3 stored the image prediction and its confidence while the acoustic measurement was taken. Once the tap recording had been processed, the firmware paired the two predictions and combined them using the log-likelihood ratio weighting procedure described in Section 3.4.3. The image confidence guided the weight assigned to the image prediction. The acoustic weighting accounted for whether the tap response was detected automatically or a fallback segment was used.
+At the device level, cross-validation involved checking the image and acoustic predictions for the same watermelon before issuing the final verdict. The ESP32-S3 stored the image prediction and its confidence while the acoustic measurement was taken. Once the tap recording had been processed, the firmware paired the two predictions and combined them using the log-likelihood ratio weighting procedure described in Section~\ref{sec:integration}. The image confidence guided the weight assigned to the image prediction. The acoustic weighting accounted for whether the tap response was detected automatically or a fallback segment was used.
 
 When the two predictions agreed and the combined score reached the decision threshold, the device reported their shared classification. When the predictions disagreed, the device could still report Ripe or Unripe if the combined score supported one class strongly enough. A score within the inconclusive range prompted a retrial on the same watermelon. The display showed the final verdict alongside the individual image and sound predictions and an Agree or Disagree indicator.
 
-The prototype met the first objective in Section 1.3 by using digital signal processing to extract acoustic features from the thump response of the watermelon and a camera to capture images of the rind. The ESP32-S3 linked the two measurements to the same fruit and combined their predictions through the log-likelihood ratio fusion described in Section 3.4.3.
+The prototype met the first objective in Section 1.3 by using digital signal processing to extract acoustic features from the thump response of the watermelon and a camera to capture images of the rind. The ESP32-S3 linked the two measurements to the same fruit and combined their predictions through the log-likelihood ratio fusion described in Section~\ref{sec:integration}.
 
-The display presented the combined classification alongside the individual image and sound predictions and indicated whether they agreed. When the combined score fell within the inconclusive range, the screen displayed \textit{Inconclusive}, and the operator repeated the assessment on the same fruit. The field performance of the assembled system is presented in Section 4.4.
+The display presented the combined classification alongside the individual image and sound predictions and indicated whether they agreed. When the combined score fell within the inconclusive range, the screen displayed \textit{Inconclusive}, and the operator repeated the assessment on the same fruit. The field performance of the assembled system is presented in Section~\ref{sec:validation}.
 
-\section{Development of Portable, Field-deployable System}
+\section{Development of Portable, Field-deployable System}\label{sec:portable}
 
-The handheld device brings together all key parts in a simple, portable design. The main controller inside the device is the ESP32-S3 microcontroller, which connects and runs all components. The OV5640 camera takes photos of the watermelon rind and shows a live preview on the TFT LCD screen display. The INMP441 digital microphone captures the thump sound when the watermelon is tapped by the system. A solenoid thumper acts as an automatic pulse tapper, striking the fruit. A bright screen displays clear instructions and results to the user, while two rechargeable batteries power the entire unit.
+This section tackles the results for the objective 2 of the study: development of a portable, field-deployable system. For the purpose of this study, "portable and field-deployable" is operationalized through specific mechanical, electrical, and environmental criteria. Structurally, the system features a handheld, gun-like form factor with overall physical dimensions of approximately 205.23 mm \ensuremath{\times} 81.5 mm \ensuremath{\times} 165.5 mm (extending to roughly 29 cm long including the headset cushion buffer) and a total weight of 0.388 kg, enabling comfortable single-handed operation during pre-harvest field sweeps. Electrical power autonomy is provided by a dual 18650 lithium-ion battery system (3.6V, 2200mAh per cell) paired with external auxiliary power bank compatibility to buffer voltage sags during solenoid actuation, delivering sufficient operational lifetime for continuous field sampling without requiring fixed electrical infrastructure. Environmental tolerance encompasses resilience against ambient field noise—mitigated by a dedicated headset-cushion acoustic baffle—and reliable operation under variable tropical ambient lighting and temperatures (ranging from morning field sweeps to direct midday sun exposure) without thermal throttling or sensor degradation.
 
 Using the device follows a simple step-by-step process in the field. First, the user points the camera at the center of the watermelon using the guide on the screen, the yellow box at the center of the display. After centering the camera to the watermelon, the user can click the pushbutton, making the system take a photo of the watermelon. It is then processed internally, cleaning up lighting and glare, and runs a neural network model to check the rind pattern. Next, after the system has finished classifying the image, the user holds the tip of the barrel firmly against the watermelon so the thumper tip can touch the rind when the solenoid fires. Pressing the pushbutton makes the thumper tap the fruit while the microphone records the sound. The system analyzes the frequency and timing of the thump sound using a Decision Tree model. Finally, the system combines both the camera and sound results using a decision rule to give a final verdict of Ripe, Unripe, or Inconclusive on the screen.
 
-Building and testing the device successfully met Objective 2 of the study. It proved that a fully portable, standalone tool can check watermelon ripeness directly in the field without needing an internet connection or extra computers. The device is durable, battery-powered, fast, and easy for farmers to use during harvest.
+The operational reliability and stability of the system were rigorously evaluated during actual field testing at the Balubal farm under real agricultural conditions across 46 consecutive assessment trials. System performance metrics confirmed 100\% operational uptime (0 system freezes, 0 unprompted micro-controller restarts, and 0 unexpected hardware or firmware shutdowns). Across all 46 trials, the multi-threaded FreeRTOS firmware running on the ESP32-S3 maintained robust task execution, I2S audio buffer stability, camera frame acquisition, PSRAM tensor arena memory allocation, and ST7789 TFT display updates. Building and testing the device successfully met Objective 2 of the study, proving that a fully portable, standalone tool can assess watermelon ripeness directly in the field without needing cloud connectivity, external computing hardware, or experiencing system instability.
 
-\section{Validation of System Accuracy and Usability}
+The research hardware setup comprises several key modules working together to enable non-destructive watermelon ripeness evaluation. At its core, an ESP32-S3 WROOM (N16R8) microcontroller coordinates data acquisition, sensor control, and local model inference, featuring a dual-core 240 MHz Xtensa architecture, integrated wireless connectivity, 16MB of Flash memory, and 8MB of external PSRAM. This configuration provides the necessary computational capacity and memory overhead to execute on-device Fast Fourier Transform (FFT) acoustic signal processing and quantized convolutional neural network (CNN) image inference locally, eliminating the need for external cloud connectivity during field operations. Visual features are captured via an OV5640 5-megapixel camera module equipped with onboard JPEG compression and hardware image signal processing (ISP) functions such as auto-exposure and white balance, while acoustic responses from a 6V push-pull solenoid pulse thumper acting as an automated thumper are recorded using an INMP441 MEMS microphone delivering high-frequency stability and 24-bit PCM output over a digital I2S interface. System outputs and real-time previews are displayed on an ST7789 TFT IPS LCD (240\ensuremath{\times}240 resolution), with the entire setup powered by a dual 18650 lithium-ion battery system (3.6V, 2200mAh per cell), although a separate power source such as a power bank is required due to voltage sag when the solenoid fires. The detailed schematic diagram is presented in Chapter 3 (Figure~\ref{fig:schematic-diagram-400}).
 
-This section presents the validation and evaluation of the developed portable multimodal acoustic–optical system for watermelon ripeness evaluation in accordance with Objective 3: to validate the system's classification accuracy and evaluate its usability and operational performance. The validation was conducted through actual field testing, wherein the system's ripe and unripe classifications were compared against the farmer's manual inspection of the same watermelon samples, which served as the reference classification. The classification results were analyzed using system accuracy, while Cohen's Kappa was employed to further quantify the degree of agreement between the system and the farmer's assessment. Furthermore, the system was evaluated based on selected non-functional requirements, particularly usability and performance, through the System Usability Scale (SUS) questionnaire and processing time measurements. These evaluations provide an assessment of the system's classification effectiveness, ease of use, and operational efficiency under actual testing conditions.
+\subsection{Prototype 3D Model and Dimensions}
 
-\subsection{Actual Testing System Accuracy}
+The handheld prototype enclosure combines a pistol-style grip with a forward-extending acoustic barrel and flared nozzle to position the sensing components cleanly against the watermelon rind during testing. As shown in Figure~\ref{fig:prototype-isometric}, the assembly is divided into distinct structural sections, including a contoured grip battery housing, a central main housing with a top cover plate, a barrel section, a friction hinge, and a stepped flared front nozzle. All dimensions in the orthographic views are represented on a 1:1 scale.
 
-This section presents the actual field testing results of the watermelon ripeness detection system from 46 assessments of 43 Sweet 16 watermelons collected from the Brgy. Balubal farm in Cagayan de Oro City. Each sample was assessed by three independent raters: (1) the automated system, which produced a definitive output of either Ripe or Unripe or an abstention labeled Inconclusive; (2) an experienced farm harvester acting as the farmer reference, who provided a binary Ripe/Unripe manual assessment; and (3) destructive ground truth, established by cutting the fruit and verifying internal flesh condition against the established ripeness threshold.
+\begin{figure}[htbp]
+  \caption{Isometric perspective view of the assembled prototype enclosure.}
+  \label{fig:prototype-isometric}
+  \centering
+  \includegraphics[width=.90\linewidth,height=.60\textheight,keepaspectratio]{figures/prototype-isometric.png}
+\end{figure}
 
-Agreement between the system and the farmer was quantified using Cohen's kappa on the 2\ensuremath{\times}2 confusion matrix of definitive classifications. Assessments for which the system returned an inconclusive result were excluded from the kappa computation and are accounted for separately through the Error Rate. Accuracy, precision, recall, and F1-score were computed against destructive ground truth, and the farmer's manual accuracy was also evaluated against the same reference standard to allow a three-way comparison.
+Side orthographic dimensions in Figure~\ref{fig:prototype-side} define the vertical profile and grip geometry of the assembly. The main housing body measures a distinct length with a top plate cover thickness and vertical body dimensions, transitioning into the grip with a radius fillet and a vertical reference span. The angled grip incorporates a recessed panel along its span, bounded by curvature along the profile and a corner radius at the lower edge, while the overall vertical envelope from the lower reference line to the top of the front nozzle defines the vertical clearance.
 
-Of the 46 assessments, 43 ended in a definitive classification, one for each watermelon, since each of the three Inconclusive results was followed by a retrial that gave a definitive verdict. Table~\ref{tab:confusion-matrix-of-system-classification-agains-1206} presents the confusion matrix comparing the system's definitive outputs against the farmer's manual assessment.
+\begin{figure}[htbp]
+  \caption{Dimensioned side orthographic view of the complete 3D assembly.}
+  \label{fig:prototype-side}
+  \centering
+  \includegraphics[width=.90\linewidth,height=.60\textheight,keepaspectratio]{figures/prototype-side.png}
+\end{figure}
+
+Top orthographic dimensions in Figure~\ref{fig:prototype-top} establish the overall footprint, nozzle profile, and top cover layout. The complete assembly spans from the front edge of the flared nozzle to the rear of the grip. At the front end, the flared nozzle features an outer profile and an inner step, leading into a barrel section with a friction hinge. The top cover spans across the main housing, and includes a rectangular opening for future battery LED indicator.
+
+\begin{figure}[htbp]
+  \caption{Top orthographic view of the complete 3D assembly.}
+  \label{fig:prototype-top}
+  \centering
+  \includegraphics[width=.90\linewidth,height=.60\textheight,keepaspectratio]{figures/prototype-top.png}
+\end{figure}
+
+\subsection{Final Prototype Specifications}
+
+The physical enclosure of the actual prototype was fabricated using 3D printing technology with Polyethylene Terephthalate Glycol (PETG) filament, selected for its high impact resistance, durability, chemical resistance, and strong layer adhesion. The prototype is designed in an ergonomic gun-like form factor that allows for convenient handheld operation during pre-harvest assessment, housing the power subsystem within the pistol grip, securing the pulse thumper mechanism on the body, the acoustic recorder on the tip of the barrel shaped like a dome with a headset cushion buffer, a TFT IPS display on the rear, and the camera module with microcontroller inside the barrel. The camera is mounted on a friction hinge that can be adjusted at angles between 0 and 140 degrees. The device has an estimated total weight of 0.388 kg and physical dimensions of approximately 205.23 mm \ensuremath{\times} 81.5 mm \ensuremath{\times} 165.5 mm (or about 29 cm long including the cushion). Figures~\ref{fig:top-view-979} to~\ref{fig:right-side-view-991} present different views of the actual prototype.
+
+\begin{figure}[htbp]
+  \caption{Prototype Top View}
+  \label{fig:top-view-979}
+  \centering
+  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/top-view-100.png}}
+\end{figure}
+
+Figure~\ref{fig:top-view-979} shows the top view of the device. We can see the OV5640 camera on the friction hinge, which is placed on the barrel of the device, responsible for taking watermelon images. It is facing upwards as the system is not in use. During field operation, the camera can be adjusted at any desired angle between 0 and 140 degrees.
+
+\begin{figure}[htbp]
+  \caption{Rear View}
+  \label{fig:rear-view-982}
+  \centering
+  \includegraphics[width=0.668\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/rear-view-101.png}}
+\end{figure}
+
+The vertical rear view in Figure~\ref{fig:rear-view-982} shows the ST7789 TFT IPS LCD display fixed inside the yellow square and the handle that also serves as the battery compartment. The bottom of the handle also houses the USB-C charging port for the system.
+
+\begin{figure}[htbp]
+  \caption{Front View}
+  \label{fig:front-view-985}
+  \centering
+  \includegraphics[width=0.910\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/front-view-102.png}}
+\end{figure}
+
+The front view in Figure~\ref{fig:front-view-985} shows the INMP441 MEMS microphone and below it is the plastic ball-shaped tip of the thumper that is responsible for making contact with the watermelon’s surface. Around the dome-shaped end of the barrel, a headset cushion was installed to minimize background noise during field operation.
+
+\Needspace{540pt}
+\begin{figure}[htbp]
+  \caption{Left Side View}
+  \label{fig:left-side-view-988}
+  \centering
+  \includegraphics[width=1.000\linewidth,height=.33\textheight,keepaspectratio]{\detokenize{figures/left-side-view-103.png}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Right Side View}
+  \label{fig:right-side-view-991}
+  \centering
+  \includegraphics[width=1.000\linewidth,height=.33\textheight,keepaspectratio]{\detokenize{figures/right-side-view-104.png}}
+\end{figure}
+
+The reclined position of the OV5640 camera can be clearly seen in Figures~\ref{fig:left-side-view-988} and~\ref{fig:right-side-view-991}, settled on the shortened friction hinge. In the left view of the prototype, a USB Type-C female input is placed near the end of the barrel as an extension connecting to the internal ESP32-S3 WROOM N16R8 to simplify code uploads.
+
+\section{Validation of System Accuracy and Usability}\label{sec:validation}
+
+This section presents the validation and evaluation of the developed portable multimodal acoustic–optical system for watermelon ripeness evaluation in accordance with Objective 3: to validate the system's classification accuracy and evaluate its usability and operational performance. Cut-fruit inspection provided the reference for classification accuracy. Cohen's kappa measured agreement between the system's final verdicts and the harvester's pre-cut assessments. The evaluation also covered perceived usability, acoustic signal quality, on-device processing time, and component operation.
+
+\subsection{Actual Testing System Accuracy}\label{sec:actual}
+
+Field testing at the farm in Barangay Balubal, Cagayan de Oro City, involved 43 Sweet 16 F1 watermelons. An experienced harvester assessed each fruit as Ripe or Unripe. Each fruit was then cut open, and the harvester assessed the flesh visually and by touch, as described in Section~\ref{sec:field}. This inspection established the ground truth of 35 ripe and 8 unripe watermelons.
+
+The system returned a definitive verdict on the first attempt for 40 of the 43 watermelons. The other three (F07, F10, and F12) received an Inconclusive result and were each assessed once more before cutting. All three retrials produced definitive verdicts (Table~\ref{tab:inconclusive-fruits}). The 43 initial attempts and three retrials yielded 46 assessments in total (Appendix~\ref{app:section-E}, Table~\ref{app:table-E1}).
+
+Each watermelon contributed one definitive verdict to the confusion matrices. For F07, F10, and F12, the retrial verdict was used. Table~\ref{tab:confusion-matrix-of-system-classification-agains-1206} compares these 43 verdicts with the farmer’s assessments to measure agreement. Both the system and the farmer were evaluated separately against cut-fruit inspection to measure accuracy.
 
 \FloatBarrier
 \begingroup
@@ -685,24 +717,22 @@ Of the 46 assessments, 43 ended in a definitive classification, one for each wat
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}
-\caption{Confusion Matrix of System Classification Against Farmer Manual Assessment (N = 43)}\label{tab:confusion-matrix-of-system-classification-agains-1206}\\
+\begin{wholethesistable}
+\caption{Confusion Matrix of System Classification Against Farmer Manual Assessment (N = 43)}\label{tab:confusion-matrix-of-system-classification-agains-1206}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{System/\allowbreak{}Farmer}} & {\bfseries \textbf{Farmer: Ripe}} & {\bfseries \textbf{Farmer: Unripe}} & {\bfseries \textbf{Row Total}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{System/\allowbreak{}Farmer}} & {\bfseries \textbf{Farmer: Ripe}} & {\bfseries \textbf{Farmer: Unripe}} & {\bfseries \textbf{Row Total}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 \textbf{System: Ripe} & 33 & 0 & 33 \\
 \textbf{System: Unripe} & 1 & 9 & 10 \\
 \textbf{Column Total} & 34 & 9 & 43 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
-As shown in Table~\ref{tab:confusion-matrix-of-system-classification-agains-1206}, the system and the farmer agreed on 42 of the 43 definitive classifications (97.67\%). To account for the possibility of chance agreement, the degree of reliability was further quantified using the Cohen's Kappa statistic, which yielded a value of \ensuremath{\kappa} = 0.932.
+As shown in Table~\ref{tab:confusion-matrix-of-system-classification-agains-1206}, the system and the farmer gave the same verdict on 42 of the 43 definitive classifications, an observed agreement of 97.67\%. Because observed agreement does not account for matches that occur by chance, the reliability of this agreement was further quantified using Cohen's kappa, which yielded \ensuremath{\kappa} = 0.932.
 
 $p_o = (33 + 9) / 43$
 
@@ -714,51 +744,26 @@ $p_e = (1122 + 90) / 1849$
 
 $p_e \approx 0.6555$
 
-$\kappa = (0.9767 - 0.6555) / (1 - 0.6555)$
+$\kappa = \dfrac{42/43 - 1212/1849}{1 - 1212/1849} = \dfrac{594}{637}$
 
 $\kappa \approx 0.932$
 
-Applying the interpretation criteria of \hyperlink{cite.landis1977}{Landis and Koch (1977)}, kappa values of 0.81 to 1.00 denote almost perfect agreement. The obtained value of \ensuremath{\kappa} = 0.932 therefore falls within this top band, which signifies that the system's ripeness classifications are closely aligned with expert human judgment. Raw agreement alone can be misleading, however, because 79\% of the samples (34 of 43) were judged Ripe by the farmer, and a rater that leaned heavily toward ``Ripe'' would agree with the farmer often by luck. This is why the chance-expected agreement was already high ($p_e$ = 0.6555). Kappa removes this inflation, and the system still captured about 93\% of the agreement attainable beyond chance, which shows that its performance reflects genuine classification ability and not the imbalance in the sample.
+Under the criteria of \hyperlink{cite.landis1977}{Landis and Koch (1977)}, \ensuremath{\kappa} = 0.932 indicates almost perfect agreement. The farmer classified 34 of the 43 watermelons as ripe, while the system classified 33 as ripe. Given these class totals, the expected agreement by chance was 65.55\%, compared with the observed agreement of 97.67\%.
 
-A closer inspection of the confusion matrix shows strong performance in both classes. For the ``Ripe'' class, the system achieved a precision of 100\% (all 33 samples it labeled Ripe were also judged Ripe by the farmer) and a recall of 97.06\% (33 of the 34 samples the farmer judged Ripe were identified). For the ``Unripe'' class, it achieved a precision of 90.00\% (9 of the 10 samples it labeled Unripe were confirmed by the farmer) and a recall of 100\% (all 9 samples the farmer judged Unripe were identified). The only disagreement was a single sample that the farmer judged Ripe but the system labeled Unripe, with no disagreement in the opposite direction. This slightly conservative tendency is the safer direction for harvesting, because it lowers the risk of picking immature fruit at the cost of occasionally holding back a fruit that is ready.
+A closer inspection of the confusion matrix shows strong performance in both classes. For the "Ripe" class, the system achieved a precision of 100\% (all 33 fruits it labeled Ripe were also judged Ripe by the farmer) and a recall of 97.06\% (33 of the 34 fruits the farmer judged Ripe were correctly identified). From a practical harvesting perspective, the perfect precision means that no fruit the system approved for harvest was considered unripe by the farmer, while the high recall means that nearly all market-ready fruit was recognized and not left in the field. For the "Unripe" class, the system achieved a precision of 90.00\% (9 of the 10 fruits labeled Unripe were confirmed by the farmer) and a recall of 100\% (all 9 fruits the farmer judged Unripe were identified). The only classification disagreement was a single false negative, one fruit that the farmer judged Ripe but the system labeled Unripe, and there were no false positives. This indicates a slightly conservative tendency, since the system labeled 10 fruits as Unripe against the farmer's 9, which is the safer direction for harvesting because it lowers the risk of picking immature fruit, at the cost of occasionally holding back a fruit that is ready.
 
-In practical terms, an almost perfect kappa means that the system's ripeness decisions are consistent with those of an experienced harvester, whose judgment is the current standard in the field. The system can thus reproduce expert assessment without relying on subjective cues such as sound, rind color, and tendril condition, which vary from one harvester to another. This supports its use as a standardized, objective decision-support tool, especially for less experienced farmers. It should be noted, however, that this result describes agreement with the farmer and not correctness, which is established separately against the destructive ground truth.
+The system used the recorded tap response and rind image to produce a verdict. Its agreement with the harvester indicates how closely these verdicts matched manual judgments in this trial. Agreement does not establish whether either judgment matched the internal condition of the fruit.
 
-The agreement was not perfect because one sample was classified differently. Kappa cannot reach 1.00 when the raters' marginal totals differ, and because the system labeled 33 samples Ripe while the farmer labeled 34, at least one disagreement was unavoidable, so the obtained kappa equals the maximum possible kappa for these totals. Kappa is also sensitive to sample size, and with only 43 classifications, one additional disagreement would have lowered it to approximately 0.87, which would still fall in the almost perfect band. The single disagreement occurred on F26, which the farmer judged Ripe and the system labeled Unripe after a high-confidence image prediction outweighed the correct acoustic result. Destructive inspection confirmed that this fruit was ripe, which is why both raters were also compared against the destructive ground truth.
+The only disagreement occurred on F26. The farmer classified it as ripe, while the system classified it as unripe. Cut-fruit inspection confirmed that F26 was ripe. On F24, both the farmer and the system classified a ripe watermelon as unripe. This shared error explains why the system disagreed with the farmer once but differed from cut-fruit inspection twice.
 
-While the Kappa calculation evaluates the 43 definitive classifications, the 3 initial assessments that returned an Inconclusive result must also be accounted for in the overall system evaluation. Because the system is designed to abstain from making a classification when the acoustic and optical predictions disagree and neither is reliable enough to outweigh the other, these 3 inconclusive outputs were counted as errors. To evaluate the system's overall field performance, the Error Rate was calculated using Equation~\eqref{eq:error-rate}.
+Equation~\eqref{eq:error-rate} measures the operational error rate across all 46 assessments. Each of the three initial Inconclusive results counted as an error because it required another assessment. The retrials were counted as separate attempts on the same fruits.
 
-Factoring in the 0 false positives and 1 false negative relative to the farmer's assessment, and the 3 inconclusive outputs, out of the 46 total assessments, the system yielded an initial Error Rate of 8.70\%. This figure is stricter than the observed agreement because it penalizes the system for abstaining as well as for disagreeing. Each of the 3 inconclusive results was followed by a re-test on the same fruit, so the system deferred the ambiguous cases instead of forcing a potentially incorrect output, which supports the reliability of the final classification.
+With the farmer’s assessment as the reference, the system recorded one false negative (F26), no false positives, and three Inconclusive results, giving an error rate of 4/46 (8.70\%). With cut-fruit inspection as the reference, the system recorded two false negatives (F24 and F26), no false positives, and the same three Inconclusive results, giving an error rate of 5/46 (10.87\%). Both rates describe individual attempts, whereas classification accuracy uses one final verdict per watermelon.
 
-
-Table~\ref{tab:inconclusive-fruits} lists the three fruits that returned an Inconclusive verdict on the first attempt. In all three, the image model classified the rind as Unripe at moderate confidence (68\% to 73\%) while the acoustic model classified the fruit as Ripe, so the two sources of evidence conflicted and neither was strong enough to outweigh the other. Each retrial gave a definitive verdict that matched both the farmer's assessment and the destructive ground truth. The abstentions occurred on both ripe (F07 and F12) and unripe (F10) fruit, so there was no evident tendency toward one class, although three fruits are too few to establish this. Because a retrial is a new measurement, a favorable second result may also partly reflect improved positioning by the operator and not only the system's evidence.
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20\linewidth-2\tabcolsep\relax}}
-\caption{Retrial Outcomes, Farmer Assessment, and Ground Truth of the Inconclusive Fruits}\label{tab:inconclusive-fruits}\\
-\hline
-{\bfseries Fruit} & {\bfseries Trial 1 Image} & {\bfseries Trial 1 Audio} & {\bfseries Retrial Verdict} & {\bfseries Farmer} & {\bfseries Ground Truth} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries Fruit} & {\bfseries Trial 1 Image} & {\bfseries Trial 1 Audio} & {\bfseries Retrial Verdict} & {\bfseries Farmer} & {\bfseries Ground Truth} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
-F07 & Unripe (70\%) & Ripe & Ripe & Ripe & Ripe \\
-F10 & Unripe (73\%) & Ripe & Unripe & Unripe & Unripe \\
-F12 & Unripe (68\%) & Ripe & Ripe & Ripe & Ripe \\
-\hline
-\end{longtable}
-\endgroup
 
 Several limitations should be noted when interpreting these results. The Landis and Koch benchmarks are conventional guidelines and not statistical tests. With only 43 definitive classifications, the approximate 95\% confidence interval for kappa is about 0.80 to 1.00 (the calculated upper limit exceeds 1 and is capped), so the true value could lie at the lower edge of the almost perfect band or at the upper edge of the substantial band. The result should therefore be taken as strong evidence of agreement between the system and the farmer and not as a precise measure of it, and a larger sample in future testing would narrow this interval.
 
-Establishing almost perfect agreement with the farmer demonstrates the system's practical field utility. However, to determine the true biological accuracy of these predictions, the definitive outputs were then cross-referenced against the destructive ground truth (internal flesh inspection). The comparison between the system's outputs and the actual condition of the fruit is presented in Figure~\ref{fig:confusion-matrix-of-system-classification-agains-1225}.
+Figure~\ref{fig:confusion-matrix-of-system-classification-agains-1225} compares the final system verdicts with the results of cut-fruit inspection.
 
 \begin{figure}[htbp]
   \caption{Confusion Matrix of System Classification Against Destructive Ground Truth (N = 43)}
@@ -767,7 +772,7 @@ Establishing almost perfect agreement with the farmer demonstrates the system's 
   \includegraphics[width=0.903\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/confusion-matrix-of-system-classification-against-destructiv-120.png}}
 \end{figure}
 
-As shown in Figure~\ref{fig:confusion-matrix-of-system-classification-agains-1225}, when evaluated against the physical state of the fruit, the system correctly classified 41 out of the 43 samples, yielding an overall true accuracy of 95.35\%. This high accuracy confirms that the multimodal acoustic-optical approach is highly effective at non-destructively estimating internal fruit quality. A closer examination of the confusion matrix reveals near-perfect performance for the ripe class. Out of the 35 watermelons that were biologically ripe, the system correctly identified 33, resulting in a recall of 94.29\%. Furthermore, the system achieved a precision of 100\% for the ripe class, meaning that every single time the system predicted a watermelon to be ripe, it was biologically correct. From a commercial standpoint, this perfect precision is critical, as it ensures that unripe fruit is never mistakenly passed into the harvest batch, maintaining strict supply chain quality. The system also demonstrated strong performance for the unripe class, correctly identifying all 8 biologically unripe watermelons (100\% recall). The precision for this class was recorded at 80.00\%, as the system conservatively classified two biologically ripe watermelons as unripe.
+As shown in Figure~\ref{fig:confusion-matrix-of-system-classification-agains-1225}, the system correctly classified 41 of the 43 watermelons, yielding an accuracy of 95.35\% against the ground truth. This indicates that the combined acoustic-optical approach can estimate internal ripeness non-destructively with high accuracy. For the ripe class, the system correctly identified 33 of the 35 biologically ripe watermelons (recall = 94.29\%) and achieved a precision of 100\%, meaning that every fruit it labeled Ripe was confirmed ripe. From a commercial standpoint, this is important because no unripe fruit in this sample was passed into the harvest batch. For the unripe class, the system identified all 8 biologically unripe watermelons (recall = 100\%). Its precision was 80.00\% because it conservatively labeled two biologically ripe watermelons as unripe.
 
 To contextualize the automated system's performance against the human expert, the farmer's manual assessments were similarly evaluated against the destructive ground truth. Figure~\ref{fig:confusion-matrix-of-farmer-classification-agains-1229} presents the confusion matrix for this comparison.
 
@@ -780,42 +785,88 @@ To contextualize the automated system's performance against the human expert, th
 
 As shown in Figure~\ref{fig:confusion-matrix-of-farmer-classification-agains-1229}, the farmer demonstrated a high level of reliability in the field, correctly classifying 42 out of the 43 watermelons for a true accuracy of 97.67\%. A detailed breakdown of the matrix reveals that the farmer was exceptionally conservative in confirming ripeness. Out of the 35 biologically ripe watermelons, the farmer correctly identified 34, resulting in a recall of 97.14\%. Notably, the farmer achieved a precision of 100\% for the ripe class, meaning that every single watermelon the farmer deemed ready for harvest was biologically confirmed as ripe. Consequently, the farmer entirely avoided false positives, ensuring no unripe fruit was mistakenly harvested. For the unripe class, the farmer achieved a perfect 100\% recall by identifying all 8 biologically unripe watermelons; however, a precision of 88.89\% was recorded due to a single false negative, where one ripe watermelon was conservatively left unharvested.
 
-While the individual evaluations against the ground truth highlight the capabilities of both the system and the farmer, a direct, side-by-side comparison is necessary to fully evaluate the system's viability as a replacement or supplementary tool. Table~\ref{tab:three-way-comparison-of-system-ground-truth-and-1239} consolidates the performance metrics of the automated system and the farmer across all evaluation points into a comprehensive three-way comparison.
+While the individual evaluations against the ground truth highlight the capabilities of both the system and the farmer, a direct, side-by-side comparison is necessary to fully evaluate the system's viability as a supplementary tool. Table~\ref{tab:three-way-comparison-of-system-ground-truth-and-1239} consolidates the performance metrics of the automated system and the farmer across all evaluation points into a comprehensive three-way comparison.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\footnotesize
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Three-Way Comparison of System, Ground Truth, and Farmer Performance (Transposed)}\label{tab:three-way-comparison-of-system-ground-truth-and-1239}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Comparison Type} & \textbf{Agreement or accuracy} & \textbf{Macro F1-Score} & \textbf{Precision (Ripe)} & \textbf{Recall (Ripe)} & \textbf{Precision (Unripe)} & \textbf{Recall (Unripe)} & \textbf{False Positives} & \textbf{False Negatives} \\
+\midrule
+System vs. Farmer & 97.67\% & 96.62\% & 100.00\% & 97.06\% & 90.00\% & 100.00\% & 0 & 1 \\
+\addlinespace[4pt]
+System vs. Ground Truth & 95.35\% & 92.97\% & 100.00\% & 94.29\% & 80.00\% & 100.00\% & 0 & 2 \\
+\addlinespace[4pt]
+Farmer vs. Ground Truth & 97.67\% & 96.33\% & 100.00\% & 97.14\% & 88.89\% & 100.00\% & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\vspace*{\fill}
+\end{landscape}
+\restoregeometry
+\endgroup
+
+As shown in Table~\ref{tab:three-way-comparison-of-system-ground-truth-and-1239}, the system's performance closely follows that of the human expert across all metrics. The system agreed with the farmer on 97.67\% of the 43 definitive classifications, and its accuracy against the ground truth was 95.35\%, compared with the farmer's 97.67\%. The 2.33-percentage-point gap corresponds to a single fruit. Examining the errors shows why. The farmer made one error against the ground truth, a ripe watermelon judged unripe. The system made two errors of the same kind, and one of them was that same fruit. The other was a ripe fruit that the farmer classified correctly, which is the single disagreement between the system and the farmer. The system's accuracy is therefore slightly below the farmer's, and the difference is one additional conservative error.
+
+The most commercially significant finding is the error profile for false positives. In harvesting, a false positive occurs when an unripe fruit is passed into the harvest batch, which can damage supply chain quality. Both the system and the farmer achieved 100\% precision for the ripe class and zero false positives against the ground truth. In this sample of 43 watermelons, the system never allowed a biologically unripe fruit to be classified as market-ready.
+
+The difference between the two lies in false negatives, in which a ripe fruit is classified as unripe. The farmer made one such error, whereas the system made two. This conservative tendency is favorable for a harvesting aid, because the cost of leaving a ripe fruit unharvested is generally lower than the cost of harvesting an unripe one. It remains a cost, however, and reducing it is a direction for future refinement.
+
+Ultimately, the three-way comparison indicates that the combined acoustic and visual approach is a viable method for pre-harvest ripeness assessment. The system matched the farmer in the most critical metric, producing no false positives, and reached an accuracy against the ground truth of 95.35\%, close to the farmer's 97.67\%. These results support its use as a consistent, objective decision-support tool for field operations. They are based on 43 definitive classifications, so they should be treated as indicative and not as a precise estimate. The three inconclusive fruits, which were also cut open for ground truth, are accounted for separately in the Error Rate.
+
+To examine the three fruits for which the system returned an inconclusive output on the first trial, each was re-assessed on the same fruit and later cut open to establish its ground truth. Table~\ref{tab:inconclusive-fruits} presents the outcome of each trial, the farmer's assessment, and the destructive ground truth.
+
+\FloatBarrier
+\begingroup
+\small
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.12576\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.09646\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11111\linewidth-2\tabcolsep\relax}}
-\caption{Three-Way Comparison of System, Ground Truth, and Farmer Performance (Transposed)}\label{tab:three-way-comparison-of-system-ground-truth-and-1239}\\
-\hline
-{\bfseries \textbf{Comparison Type}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Macro F1-Score}} & {\bfseries \textbf{Precision (Ripe)}} & {\bfseries \textbf{Recall (Ripe)}} & {\bfseries \textbf{Precision (Unripe)}} & {\bfseries \textbf{Recall (Unripe)}} & {\bfseries \textbf{False Positives}} & {\bfseries \textbf{False Negatives}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Comparison Type}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Macro F1-Score}} & {\bfseries \textbf{Precision (Ripe)}} & {\bfseries \textbf{Recall (Ripe)}} & {\bfseries \textbf{Precision (Unripe)}} & {\bfseries \textbf{Recall (Unripe)}} & {\bfseries \textbf{False Positives}} & {\bfseries \textbf{False Negatives}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
-System vs. Farmer & 97.67\% & 96.62\% & 100.00\% & 97.06\% & 90.00\% & 100.00\% & 0 & 1 \\
-System vs. Ground Truth & 95.35\% & 92.98\% & 100.00\% & 94.29\% & 80.00\% & 100.00\% & 0 & 2 \\
-Farmer vs. Ground Truth & 97.67\% & 96.34\% & 100.00\% & 97.14\% & 88.89\% & 100.00\% & 0 & 1 \\
-\hline
-\end{longtable}
+\begin{wholethesistable}
+\caption{Farmer Assessment and Ground Truth of the Inconclusive Fruits}\label{tab:inconclusive-fruits}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{.09\linewidth}>{\centering\arraybackslash}p{.21\linewidth}>{\centering\arraybackslash}p{.13\linewidth}>{\centering\arraybackslash}p{.23\linewidth}>{\centering\arraybackslash}p{.19\linewidth}}
+\toprule
+\textbf{Fruit} & \textbf{Trial 1} & \textbf{Trial 2} & \textbf{Farmer Assessment} & \textbf{Ground Truth} \\
+\midrule
+F07 & Inconclusive & Ripe & Ripe & Ripe \\
+F12 & Inconclusive & Ripe & Ripe & Ripe \\
+F10 & Inconclusive & Unripe & Unripe & Unripe \\
+\bottomrule
+\end{tabular}
+\end{wholethesistable}
 \endgroup
-\end{landscape}
 
-As shown in Table~\ref{tab:three-way-comparison-of-system-ground-truth-and-1239}, the consolidated three-way comparison provides a comprehensive view of the automated system's performance relative to both the human expert and the destructive ground truth across all evaluated metrics.
-
-A primary insight emerges when comparing the overall accuracy across the three evaluations. The system agreed with the farmer on 97.67\% of the definitive classifications, while its accuracy against the destructive ground truth was 95.35\%, compared with 97.67\% for the farmer. The 2.32 percentage-point gap between the system and the farmer amounts to a single fruit, F26, which was the only watermelon that the farmer classified correctly but the system did not. The system's other error, F24, was also misjudged by the farmer, which suggests that it was a genuinely borderline fruit. These results indicate that the system closely reproduces the judgment of an experienced harvester, although it did not correctly identify any fruit that the farmer had missed.
-
-The most commercially significant finding from this comparison lies in the error profile, specifically regarding false positives. In agricultural harvesting, a false positive occurs when an unripe fruit is prematurely passed into the harvest batch, which can severely damage supply chain quality. Table~\ref{tab:three-way-comparison-of-system-ground-truth-and-1239} reveals that both the automated system and the human expert achieved a 100\% precision rate for the Ripe class against the ground truth, resulting in zero false positives. This indicates that the system did not allow any biologically unripe watermelon to be classified as market-ready, although with only 8 unripe fruits in the field test, this result should be confirmed on a larger sample.
-
-Conversely, the slight difference in their performance can be observed in the false negatives, which occur when a biologically ripe fruit is incorrectly classified as unripe. The farmer made one such error, whereas the system made two. However, this conservative bias is favorable for an automated agricultural tool. When the system encountered a borderline case, it leaned toward the safer classification, preferring to leave a ripe watermelon on the vine for an extra day rather than risk the premature harvest of an unripe one.
-
-Ultimately, the three-way comparison demonstrates that the multimodal fusion of acoustic resonance and visual rind analysis is a practically viable method for pre-harvest assessment. By matching the human expert in the most critical metric, ensuring that no unripe fruit was classified as ripe, while achieving a 95.35\% accuracy against the destructive ground truth, the automated system shows strong potential as an objective and safe decision-support tool for field operations.
+On retrial, all three fruits received a definitive verdict, and each verdict agreed with the ground truth. F07 and F12 were classified as Ripe and were biologically ripe, and F10 was classified as Unripe and was biologically unripe. The farmer's assessment was also correct for all three fruits. The retrial therefore resolved all three abstentions (3 of 3), and these retrial verdicts are the ones included among the 43 definitive classifications reported in this section. The first-trial Inconclusive outputs are still counted as errors in the Error Rate, since the system returned no usable verdict on those assessments. The abstentions occurred on both ripe and unripe fruit, so there was no evident tendency toward one class, although three fruits are too few to establish this. Because a retrial is a new measurement, a favorable second result may partly reflect improved positioning by the operator and not only the system's evidence. The Inconclusive output nevertheless worked as intended by flagging uncertain cases for reassessment instead of forcing a verdict.
 
 \subsubsection{Comparison of Acoustic, Image, and Fused Classification Performance}
 
@@ -827,16 +878,13 @@ This section compares the acoustic Decision Tree, the EfficientNet-B0 image mode
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.24014\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14516\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20251\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.23297\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17921\linewidth-2\tabcolsep\relax}}
-\caption{Confusion Matrices of the Acoustic, Image, and Fused Outputs Against Destructive Ground Truth (N = 43)}\label{tab:confusion-matrices-of-the-acoustic-image-and-fus-1251}\\
+\begin{wholethesistable}
+\caption{Confusion Matrices of the Acoustic, Image, and Fused Outputs Against Destructive Ground Truth (N = 43)}\label{tab:confusion-matrices-of-the-acoustic-image-and-fus-1251}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.24014\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14516\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20251\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.23297\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17921\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Model}} & {\bfseries \textbf{Actual}} & {\bfseries \textbf{Predicted Ripe}} & {\bfseries \textbf{Predicted Unripe}} & {\bfseries \textbf{Row Total}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Actual}} & {\bfseries \textbf{Predicted Ripe}} & {\bfseries \textbf{Predicted Unripe}} & {\bfseries \textbf{Row Total}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Acoustic (Decision Tree) & Ripe & 32 & 3 & 35 \\
  & Unripe & 5 & 3 & 8 \\
 Image (EfficientNet-B0) & Ripe & 32 & 3 & 35 \\
@@ -844,7 +892,8 @@ Image (EfficientNet-B0) & Ripe & 32 & 3 & 35 \\
 Fused System & Ripe & 33 & 2 & 35 \\
  & Unripe & 0 & 8 & 8 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 Table~\ref{tab:confusion-matrices-of-the-acoustic-image-and-fus-1251} shows that the acoustic Decision Tree made the most errors of the three outputs, misclassifying 8 of the 43 watermelons. Five unripe watermelons (F05, F09, F10, F11, and F25) were classified as ripe, and three ripe watermelons (F24, F29, and F38) were classified as unripe. The acoustic model correctly identified only 3 of the 8 unripe fruits and predicted Ripe for 37 of the 43 fruits, which shows a clear lean toward the ripe class.
@@ -861,24 +910,22 @@ The two remaining errors of the fused system occurred in different ways. For F24
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.15799\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.22743\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.24653\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15972\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20833\linewidth-2\tabcolsep\relax}}
-\caption{Classification Performance of the Acoustic, Image, and Fused Outputs (N = 43)}\label{tab:classification-performance-of-the-acoustic-image-1258}\\
+\begin{wholethesistable}
+\caption{Classification Performance of the Acoustic, Image, and Fused Outputs (N = 43)}\label{tab:classification-performance-of-the-acoustic-image-1258}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.15799\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.22743\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.24653\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15972\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20833\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Model}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{F1-Score}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Model}} & {\bfseries \textbf{Accuracy}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{F1-Score}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Acoustic & 81.40\% & 86.49\% & 91.43\% & 88.89\% \\
 Image & 90.70\% & 96.97\% & 91.43\% & 94.12\% \\
 \textbf{Fused} & \textbf{95.35\%} & \textbf{100\%} & \textbf{94.29\%} & \textbf{97.06\%} \\
 \hline
-\end{longtable}
+\end{tabular}
+\par\smallskip
+\raggedright\textit{Note.} Ripe was treated as the positive class.
+\end{wholethesistable}
 \endgroup
-
-\textit{Note.} Ripe was treated as the positive class.
 
 As shown in Table~\ref{tab:classification-performance-of-the-acoustic-image-1258}, the acoustic model had the lowest performance, with an accuracy of 81.40\%. Its recall of 91.43\% shows that it detected most ripe fruits, but its tendency to classify unripe fruits as ripe lowered its precision to 86.49\%, resulting in an F1-score of 88.89\%. The image model performed considerably better, with an accuracy of 90.70\%, a precision of 96.97\%, a recall of 91.43\%, and an F1-score of 94.12\%. Its recall matched that of the acoustic model, but it produced far fewer false positives, which accounts for its higher precision.
 
@@ -888,11 +935,11 @@ All three Inconclusive verdicts (F07, F10, and F12) were resolved correctly on r
 
 \subsection{System Evaluation}
 
-This section evaluates the prototype from three complementary perspectives. First, its usability was assessed through the System Usability Scale (SUS) administered to 20 respondents, to determine how easily intended users can operate the device. Second, a signal-to-noise ratio (SNR) analysis was conducted to examine how clearly the acoustic tap could be distinguished from background sound, and how added noise affected the acoustic classifier. Third, the on-device inference time was measured on the deployed ESP32-S3 microcontroller to determine whether the system processes each assessment quickly enough for practical use.
+This section reports four evaluations of the prototype. First, 20 respondents rated its usability using the System Usability Scale (SUS). Second, the signal-to-noise ratio (SNR) analysis examined how clearly the tap stood out from background sound, and the noise tests assessed how added noise affected acoustic classification. Third, timing measurements on the ESP32-S3 quantified the time required for preprocessing, inference, and decision fusion. Fourth, the component tests documented how the seven hardware modules performed individually and which power limitations emerged after assembly.
 
 \subsubsection{System Usability Scale}
 
-The perceived usability of the prototype was measured with the System Usability Scale (SUS) developed by \citet{brooke1996}. The instrument has ten statements that alternate between positive and negative wording, each rated from 1 (Strongly Disagree) to 5 (Strongly Agree). It was administered to 20 respondents after they had used the system, with each English statement accompanied by a Cebuano translation. The tallied responses are provided in \hyperref[app:section-F]{Appendix~F}.
+The perceived usability of the prototype was measured with the System Usability Scale (SUS) developed by \citet{brooke1996}. The instrument has ten statements that alternate between positive and negative wording, each rated from 1 (Strongly Disagree) to 5 (Strongly Agree). It was administered to 20 respondents after they had used the system, with each English statement accompanied by a Cebuano translation. The tallied responses are provided in Table~\ref{app:table-F1} of \hyperref[app:section-F]{Appendix~F}.
 
 Scoring followed \citet{brooke1996}. For the positively worded items (1, 3, 5, 7, and 9), the contribution of each item is its mean rating minus 1, and for the negatively worded items (2, 4, 6, 8, and 10) it is 5 minus the mean rating. The ten contributions, each between 0 and 4, were summed and multiplied by 2.5 to give a single composite score from 0 to 100. To describe the results at the item level, each item was also expressed on a 1 to 5 scale in which a higher value always means a more favorable response. Negatively worded items, marked (R), were reversed by subtracting the mean from 6, and the means were interpreted with the same ranges used in the other evaluation sections (1.00--1.80 = Poor, 1.81--2.60 = Fair, 2.61--3.40 = Good, 3.41--4.20 = Very Good, 4.21--5.00 = Excellent). Brooke intended SUS to yield one composite score, so the ten items were additionally grouped under the three components of usability in ISO 9241-11: effectiveness (items 3, 5, and 6), efficiency (items 2, 4, 7, 8, and 10), and satisfaction (items 1 and 9). This grouping is an interpretive aid and is not part of the original instrument. Table~\ref{tab:sus-summary} summarizes the results.
 
@@ -902,7 +949,7 @@ Scoring followed \citet{brooke1996}. For the positively worded items (1, 3, 5, 7
 \label{tab:sus-summary}
 \begin{tabular}{lcc}
 \toprule
-\textbf{Model} & \textbf{Mean Score} & \textbf{Interpretation} \\
+\textbf{Measure} & \textbf{Mean Score} & \textbf{Interpretation} \\
 \midrule
 Effectiveness & 4.03 & Very Good \\
 Efficiency & 4.08 & Very Good \\
@@ -915,7 +962,7 @@ Satisfaction & 3.88 & Very Good \\
 \end{tabular}
 \end{table}
 
-The summed item contributions were 30.25, which, multiplied by 2.5, gave an overall SUS score of 75.63 out of 100. Following the benchmarks in Table~\ref{tab:interpretation-of-sus-scores-bangor-et-al-2009-653}, scores from 68 to 80.3 correspond to Good (Grade B), so the system falls within this band and above the average score of 68. The response pattern behind the score is consistent. Of the 200 responses collected (20 respondents $\times$ 10 items), 185 (92.5\%) were favorable, 15 (7.5\%) were neutral, and none were unfavorable. No item received an unfavorable answer from any respondent, and every item reached the Very Good range on the 1 to 5 scale.
+The summed item contributions were 30.25, which, multiplied by 2.5, gave an overall SUS score of 75.63 out of 100. Following the benchmarks in Table~\ref{tab:interpretation-of-sus-scores-bangor-et-al-2009-653}, scores above 68 and up to 80.3 correspond to Good (Grade B), so the system falls within this band and above the average score of 68. The response pattern behind the score is consistent. Of the 200 responses collected (20 respondents $\times$ 10 items), 185 (92.5\%) were favorable, 15 (7.5\%) were neutral, and none were unfavorable. No item received an unfavorable answer from any respondent, and every item reached the Very Good range on the 1 to 5 scale.
 
 Under ISO 9241-11, effectiveness is the accuracy and completeness with which users achieve their intended goals when using a system. In this evaluation, it was represented by three SUS items covering ease of use, integration of functions, and consistency of system behavior, whose results are shown in Table~\ref{tab:sus-effectiveness}.
 
@@ -975,13 +1022,13 @@ I felt very confident using the system. & 4.00 \\
 
 Satisfaction was the lowest of the three components (3.88), though still within the Very Good range. All 20 respondents agreed that they felt confident using the system (4.00). Willingness to use it frequently was somewhat lower (3.75), with 15 respondents agreeing and 5 neutral. A neutral answer here may reflect the evaluation setting, since respondents could not yet judge how often they would have a need to grade watermelons in their own work, and not necessarily dissatisfaction. Neither item received a Strongly Agree, so satisfaction can be described as positive but reserved.
 
-Several observations explain why the score is in the Good range and not higher. The first is the pattern of responses. For a positively worded item, ``Agree'' contributes 3 of 4 points and only ``Strongly Agree'' contributes the full 4. Of the 200 responses, 87 were ``Agree'' and 78 were ``Disagree,'' whereas only 7 were ``Strongly Agree'' and 13 were ``Strongly Disagree.'' A respondent who answered ``Agree'' to every positive item and ``Disagree'' to every negative item would produce a score of exactly 75, so the obtained score of 75.63 reflects a uniformly agreeing group with few strong endorsements. Reaching the ``Excellent'' range (85 and above) would require stronger agreement, which is common only for systems that users find clearly outstanding. The second observation is where the remaining 24.37 points were lost. Items 1 and 6 had the largest shortfalls (3.13 and 3.00 points), followed by item 4 (2.63 points), reflecting the neutral responses on willingness to use the system frequently and on inconsistency, and the one neutral and no strong disagreement on technical support. The rest came from the remaining items, which each lost about 2 to 2.5 points because responses were agreement and not strong agreement. No single weakness drives the score. This is consistent with the supplementary split of \citet{sauro2016}, in which the learnability items (4 and 10) scored 76.25 and the remaining eight items scored 75.47, showing no marked difference between ease of first use and general usability.
+The mean SUS score of 75.63 fell within the Good range. Under the rubric in Table~\ref{tab:interpretation-of-sus-scores-bangor-et-al-2009-653}, the Excellent range begins above 80.3. Of the 200 responses, 87 were Agree and 78 were Disagree. Only 7 were Strongly Agree and 13 were Strongly Disagree. The remaining 15 were neutral. A respondent who agreed with every positive statement and disagreed with every negative statement would score 75. The observed mean was close to this value. Items 1 and 6 had the lowest adjusted means (3.75 and 3.80 out of 5), indicating the most room for improvement in willingness to use the device frequently and perceived consistency. As a supplementary comparison, the two learnability items (4 and 10) averaged 76.25 on the 100-point scale, compared with 75.47 for the other eight items.
 
-Taken together, the results show that the prototype is perceived as easy to use, well integrated, not burdensome, and not dependent on technical assistance, and that users feel confident operating it. The areas with the most room for improvement are the consistency of the system's behavior and users' willingness to adopt it for frequent use. Improving classification reliability, for example by reducing the inconclusive and misclassified results described in Section~4.4.1, and giving clearer on-screen feedback are the most direct ways to address them in future versions.
+Taken together, the results show that the prototype is perceived as easy to use, well integrated, not burdensome, and not dependent on technical assistance, and that users feel confident operating it. The areas with the most room for improvement are the consistency of the system's behavior and users' willingness to adopt it for frequent use. Improving classification reliability, for example by reducing the inconclusive and misclassified results described in Section~\ref{sec:actual}, and giving clearer on-screen feedback are the most direct ways to address them in future versions.
 
 These results should be read with certain limitations in mind. First, with 20 respondents, SUS scores can vary considerably, so 75.63 is best treated as an indication of usability and not a precise value. Second, several items received identical answers from all 20 respondents (items 7 and 9 were unanimous ``Agree''), which may reflect genuine agreement but could also reflect a tendency to respond favorably when evaluating a system presented by its developers. Third, the Cebuano translation of the items was not formally validated. Finally, the ISO 9241-11 grouping is not a validated factor structure, so the component scores are descriptive, and the overall SUS score remains the primary result.
 
-\subsubsection{Signal-to-Noise Ratio (SNR) Analysis}
+\subsubsection{Signal-to-Noise Ratio (SNR) Analysis}\label{sec:snr-analysis}
 
 This section examines how clearly the solenoid tap stood out from the background sound captured by the INMP441 microphone. The SNR measurements were taken from the recordings saved during data collection. During final field testing, the researchers photographed the verdict shown on the device. The device did not retain the audio or display an SNR reading, so an SNR could not be determined for individual field assessments.
 
@@ -993,29 +1040,27 @@ To estimate SNR, the first 0.3 seconds of each recording were excluded when loca
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{0.875pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}
-\caption{Median Signal-to-Noise Ratio of the Watermelon Tap Recordings}\label{tab:median-signal-to-noise-ratio-of-the-watermelon-t-1297}\\
+\begin{wholethesistable}
+\caption{Median Signal-to-Noise Ratio of the Watermelon Tap Recordings}\label{tab:median-signal-to-noise-ratio-of-the-watermelon-t-1297}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Collection site}} & {\bfseries \textbf{Ripeness}} & {\bfseries \textbf{Median SNR (dB)}} \\
 \noalign{{\color[HTML]{000000}\hrule height 0.5pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Collection site}} & {\bfseries \textbf{Ripeness}} & {\bfseries \textbf{Median SNR (dB)}} \\
-\noalign{{\color[HTML]{000000}\hrule height 0.5pt}}
-\endhead
 Market & Ripe & 29.5 \\
 Farm & Unripe & 54.0 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
-As shown in Table~\ref{tab:median-signal-to-noise-ratio-of-the-watermelon-t-1297}, the farm recordings had a median SNR of 54.0 dB, compared with 29.5 dB for the market recordings. The 24.5 dB difference indicates that the tap stood out more clearly above the background in the farm recordings, primarily because the field is quieter than the market, which is filled with surrounding noise. Because the tap window also contained ambient sound, these values estimate the contrast between the tap and its surroundings. As described in Section 3.6.4, the ripe watermelons were recorded at the market and the unripe watermelons at the farm. The contributions of ripeness and collection site to this difference could therefore not be determined separately.
+As shown in Table~\ref{tab:median-signal-to-noise-ratio-of-the-watermelon-t-1297}, the farm recordings had a median SNR of 54.0 dB, compared with 29.5 dB for the market recordings. The 24.5 dB difference indicates that the tap stood out more clearly above the background in the farm recordings. Because the tap window also contained ambient sound, these values estimate the contrast between the tap and its surroundings. As described in Section~\ref{sec:data-collection}, the ripe watermelons were recorded at the market and the unripe watermelons at the farm. The contributions of ripeness and collection site to this difference could therefore not be determined separately.
 
-To examine how noise affected the identification of ripe fruit, copies of the same 99 test recordings were evaluated with two types of added noise at 30, 25, and 20 dB, as described in Section 4.2.1.3. One type came from recorded background sound. The other was brown noise, which concentrates more of its energy at low frequencies. Across the six conditions, the Decision Tree trained with added noise achieved a mean ripe-class F1-score of 0.964, compared with 0.950 for the tree trained without it.
+To examine how noise affected the identification of ripe fruit, copies of the same 99 test recordings were evaluated with two types of added noise at 30, 25, and 20 dB, as described in Section~\ref{sec:acoustic-comparison}. One type came from recorded background sound. The other was brown noise, which concentrates more of its energy at low frequencies. Across the six conditions, the Decision Tree trained with added noise achieved a mean ripe-class F1-score of 0.964, compared with 0.950 for the tree trained without it.
 
 The deployed Decision Tree obtained an F1-score of at least 0.968 at all three levels of recorded background noise. Its largest decrease occurred under brown noise at 20 dB, where the score fell from 0.984 on the original recordings to 0.900. Of the conditions tested, strong low-frequency noise posed the greatest difficulty for the acoustic classifier.
 
-Because real-time on-device SNR telemetry was integrated into the firmware after the primary field validation trials, a supplementary hardware-level SNR evaluation was conducted in a quiet indoor environment using a single confirmed unripe watermelon. Unlike ripeness classification accuracy, which requires multiple specimens to account for biological variance, acoustic SNR ($\mathrm{SNR}_{\mathrm{dB}} = 10\log_{10}(P_w/P_b)$, where $P_w$ is the power of the thump window and $P_b$ is the power of the pre-trigger background) is an electro-acoustic instrumentation metric that characterizes mechanical energy transfer from the solenoid plunger into the fruit cavity relative to the background noise floor. Evaluating an unripe specimen also provides a conservative coupled load, as denser unripe flesh is expected to present a stiffer load than ripe fruit. To separate genuine fruit resonance from internal actuator noise, 25 consecutive trials were recorded with the device OFF the watermelon (actuated in open air as an unloaded negative control, Appendix E3) and 25 trials were recorded with the device ON the watermelon (lifting and re-seating the headset-cushion baffle across different equatorial positions between strikes, Appendix E4).
+Because real-time on-device SNR telemetry was integrated into the firmware after the primary field validation trials, a supplementary hardware-level SNR evaluation was conducted in a quiet indoor environment using a single confirmed unripe watermelon. Unlike ripeness classification accuracy, which requires multiple specimens to account for biological variance, acoustic SNR ($\mathrm{SNR}_{\mathrm{dB}} = 10\log_{10}(P_w/P_b)$, where $P_w$ is the power of the thump window and $P_b$ is the power of the pre-trigger background) is an electro-acoustic instrumentation metric that characterizes mechanical energy transfer from the solenoid plunger into the fruit cavity relative to the background noise floor. Using the same fruit for all coupled trials held ripeness constant, so the test could not establish how ripeness affects acoustic coupling. To separate genuine fruit resonance from internal actuator noise, 25 consecutive trials were recorded with the device OFF the watermelon (actuated in open air as an unloaded negative control, Table~\ref{app:table-E3} of Appendix~\ref{app:section-E}) and 25 trials were recorded with the device ON the watermelon (lifting and re-seating the headset-cushion baffle across different equatorial positions between strikes, Table~\ref{app:table-E4} of Appendix~\ref{app:section-E}).
 
 \FloatBarrier
 \begingroup
@@ -1023,16 +1068,13 @@ Because real-time on-device SNR telemetry was integrated into the firmware after
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}}
-\caption{Summary Comparison of On-Device SNR Measurements (OFF vs. ON Watermelon, n = 25 per condition)}\label{tab:on-device-snr-off-vs-on}\\
+\begin{wholethesistable}
+\caption{Summary Comparison of On-Device SNR Measurements (OFF vs. ON Watermelon, n = 25 per condition)}\label{tab:on-device-snr-off-vs-on}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries Metric} & {\bfseries OFF Watermelon} & {\bfseries ON Watermelon} & {\bfseries Shift (ON vs. OFF)} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries Metric} & {\bfseries OFF Watermelon} & {\bfseries ON Watermelon} & {\bfseries Shift (ON vs. OFF)} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Median SNR (IQR) & 41.16 dB (8.14 dB) & 48.14 dB (2.66 dB) & $+$6.98 dB ($-$67.3\% IQR) \\
 Mean SNR & 40.48 dB & 47.95 dB & $+$7.47 dB \\
 SNR Range (Min--Max) & 23.16--50.25 dB & 43.61--51.09 dB & $+$20.45 dB floor lift \\
@@ -1040,49 +1082,107 @@ Median Background RMS (Mean) & 0.001025 (0.001190) & 0.000684 (0.000731) & $-$33
 Median Tap RMS (Mean) & 0.116399 (0.119598) & 0.177062 (0.182350) & $+$52.1\% ($+$52.5\% mean) \\
 Median Window Length (Mean) & 339 samples / 21.2 ms (342.4) & 471 samples / 29.4 ms (462.8) & $+$38.9\% ($+$120.4 samples) \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 As summarized in Table~\ref{tab:on-device-snr-off-vs-on}, coupling the prototype against the watermelon rind increased the median SNR by $+$6.98 dB (from 41.16 dB to 48.14 dB) while reducing the interquartile range by 67.3\% (from 8.14 dB to 2.66 dB). This improvement reflects three physical effects. First, median Tap RMS rose by $+$52.1\% (from 0.116399 to 0.177062, reaching 0.301335 in Trial 2), confirming that plunger kinetic energy is efficiently transferred into the watermelon's resonant cavity rather than dissipated against the solenoid's internal mechanical stop. Second, median pre-trigger Background RMS decreased by 33.3\% (from 0.001025 to 0.000684) and transient ambient spikes observed in the uncoupled runs (such as 0.002941 in OFF Trial 14 and 0.002816 in OFF Trial 15) were eliminated, demonstrating that pressing the headset-cushion baffle flush against the curved rind forms an effective passive acoustic seal around the INMP441 microphone. Third, the adaptive onset detector (\texttt{find\_thump\_window()}) captured a 38.9\% longer median decay window on the fruit (471 samples or 29.4 ms, up to 951 samples or 59.4 ms in Trial 1) than in open air (339 samples or 21.2 ms), verifying sustained structural ringing rather than a brief mechanical click.
 
 All 25 coupled trials comfortably exceeded the 20 dB operational floor identified in the noise-sensitivity analysis, with a minimum ON-watermelon SNR of 43.61 dB. Notably, the unloaded open-air runs still registered a median SNR of 41.16 dB because the solenoid plunger radiates chassis-borne sound into the adjacent microphone housing when hitting its internal stop. Because the tests were performed in a quiet indoor room, the 48.14 dB coupled median SNR characterizes the prototype's intrinsic electro-acoustic coupling baseline, comparable to the 54.0 dB farm baseline in Table~\ref{tab:median-signal-to-noise-ratio-of-the-watermelon-t-1297}, rather than high-noise commercial market environments (29.5 dB). Additionally, while lifting and re-seating the baffle across equatorial positions captures strike-to-strike coupling variance, testing a single unripe fruit does not capture inter-fruit variations in rind thickness, size, or ripeness-dependent acoustic damping, which remain priorities for multi-fruit on-device SNR logging in future field deployments.
 
-\subsubsection{Inference Time}
+\subsubsection{Inference Time and Operational Efficiency}\label{sec:runtime}
 
-To evaluate the system's performance efficiency, on-device execution latency was benchmarked directly on the deployed ESP32-S3 microcontroller using the identical firmware, quantized model weights, and PSRAM memory allocation used during field validation. Because the prototype operates in a sequential two-step workflow—capturing and classifying the rind image first, followed by operator repositioning of the barrel against the rind for solenoid actuation and acoustic classification—manual handling time between button presses and fixed 1.24s I2S audio capture windows (400 ms pre-trigger, 40 ms solenoid pulse, and 800 ms post-trigger recording) were excluded. High-resolution hardware timers (esp\_\allowbreak{}timer\_\allowbreak{}get\_\allowbreak{}time()) measured pure computational execution across 46 consecutive assessment cycles, which is the number of times the watermelon was evaluated during testing including the three inconclusive results.
+
+To evaluate the system's performance efficiency, on-device execution latency was benchmarked directly on the deployed ESP32-S3 microcontroller using the identical firmware, quantized model weights, and PSRAM memory allocation used during field validation. Because the prototype operates in a sequential two-step workflow—capturing and classifying the rind image first, followed by operator repositioning of the barrel against the rind for solenoid actuation and acoustic classification—manual handling time between button presses and fixed 1.24~s I2S audio capture windows (400 ms pre-trigger, 40 ms solenoid pulse, and 800 ms post-trigger recording) were excluded. High-resolution hardware timers (esp\_\allowbreak{}timer\_\allowbreak{}get\_\allowbreak{}time()) measured computation time for all 46 assessments of the 43 watermelons, including the three initial Inconclusive results and their corresponding retrials. Table~\ref{app:table-E2} in Appendix~\ref{app:section-E} lists the inference times for each assessment.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}
-\caption{Summary of On-Device Inference and Processing Times on the ESP32-S3 (N = 46)}\label{tab:summary-of-on-device-inference-and-processing-ti-1307}\\
-\hline
-{\bfseries \textbf{Modality /\allowbreak{} Stage}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Mean Inference Time (ms)}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{SD (ms)}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Min–Max (ms)}}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Modality /\allowbreak{} Stage}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Mean Inference Time (ms)}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{SD (ms)}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Min–Max (ms)}}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
-Optical Preprocessing (\(240 \times 240\) Crop, \(224 \times 224\) CLAHE/\allowbreak{}Sharpen/\allowbreak{}LAB, \(96 \times 96\) Resize) & 1,723.102 ms & 10.354 ms & 1,682.084 – 1,747.173 ms \\
-Optical Model Inference (INT8 EfficientNet-B0) & 15,197.800 ms & 38.749 ms & 15,135.180 – 15,276.626 ms \\
-\textbf{Optical Modality Subtotal} & 16,920.902 ms & 44.020 ms & 16,830.137 – 17,007.572 ms \\
-Acoustic Modality (Windowing, 31 - Feature DSP Extraction \& Decision Tree) & 23.861 ms & 20.853 ms & 5.330 – 59.772 ms \\
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Summary of On-Device Inference and Processing Times on the ESP32-S3 (N = 46)}\label{tab:summary-of-on-device-inference-and-processing-ti-1307}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.37\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedleft\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedleft\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedleft\arraybackslash}p{\dimexpr 0.30\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Modality / Stage} & \textbf{Mean Inference Time (ms)} & \textbf{SD (ms)} & \textbf{Min–Max (ms)} \\
+\midrule
+Optical Preprocessing (\(240 \times 240\) Crop, \(224 \times 224\) CLAHE/\allowbreak{}Sharpen/\allowbreak{}LAB, \(96 \times 96\) Resize) & 1,722.244 ms & 10.005 ms & 1,682.084 – 1,747.173 ms \\
+\addlinespace[4pt]
+Optical Model Inference (INT8 EfficientNet-B0) & 15,194.857 ms & 39.352 ms & 15,135.180 – 15,276.626 ms \\
+\addlinespace[4pt]
+\textbf{Optical Modality Subtotal} & 16,917.101 ms & 45.101 ms & 16,830.137 – 17,007.572 ms \\
+\addlinespace[4pt]
+Acoustic Modality (Windowing, 31 - Feature DSP Extraction \& Decision Tree) & 22.187 ms & 20.870 ms & 5.330 – 59.772 ms \\
+\addlinespace[4pt]
 Decision Fusion (LLR Calculation + Confidence Weighting) & 0.059 ms & 0.003 ms & 0.056 – 0.070 ms \\
-\textbf{Total Computational Pipeline} & 16,944.821 ms & 43.468 ms & 16,865.080 – 17,014.104 ms \\
-\hline
-\end{longtable}
-\endgroup
+\addlinespace[4pt]
+\textbf{Total Computational Pipeline} & 16,939.347 ms & 44.743 ms & 16,865.080 – 17,014.104 ms \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 
-As summarized in Table~\ref{tab:summary-of-on-device-inference-and-processing-ti-1307}, the optical modality accounted for 99.86\% of total on-device computation time, averaging 16,920.902 ms (SD = 44.020 ms; range: 16,830.137 – 17,007.572 ms). Within this branch, optical preprocessing—comprising center-cropping of the RGB565 frame, glare reduction (tile CLAHE), sharpening, CIE brightness normalization, and downscaling—required a mean of 1,723.102 ms (SD = 10.354 ms; range: 1,682.084 – 1,747.173 ms, or 10.17\% of total compute time). INT8 EfficientNet-B0 inference executed via TensorFlow Lite Micro within the PSRAM tensor arena accounted for the remaining 15,197.800 ms (SD = 38.749 ms; range: 15,135.180 – 15,276.626 ms, or 89.69\% of total compute time), reflecting the computational cost of depthwise-separable convolutions and external Octal SPI PSRAM memory transfers on the microcontroller.
+As summarized in Table~\ref{tab:summary-of-on-device-inference-and-processing-ti-1307}, the optical modality accounted for 99.87\% of total on-device computation time, averaging 16,917.101 ms (SD = 45.101 ms; range: 16,830.137 – 17,007.572 ms). Within this branch, optical preprocessing—comprising center-cropping of the RGB565 frame, glare reduction (tile CLAHE), sharpening, CIE brightness normalization, and downscaling—required a mean of 1,722.244 ms (SD = 10.005 ms; range: 1,682.084 – 1,747.173 ms, or 10.17\% of total compute time). INT8 EfficientNet-B0 inference executed via TensorFlow Lite Micro within the PSRAM tensor arena accounted for the remaining 15,194.857 ms (SD = 39.352 ms; range: 15,135.180 – 15,276.626 ms, or 89.70\% of total compute time), reflecting the computational cost of depthwise-separable convolutions and external Octal SPI PSRAM memory transfers on the microcontroller.
 
-In contrast, the acoustic pipeline—spanning relay-click blanking, adaptive thump window isolation, 31-feature extraction (radix-2 FFT, 128-band sparse mel filterbank, and DCT), z-score standardization, and C Decision Tree evaluation—completed in a mean of 23.861 ms (SD = 20.853 ms; range: 5.330 – 59.772 ms, or 0.14\% of total compute time), with higher variance attributable to adaptive strike-window lengths. Log-likelihood ratio (LLR) decision fusion added only 0.059 ms (SD = 0.003 ms; range: 0.056 – 0.070 ms), yielding a combined computational pipeline latency of 16,944.821 ms (SD = 43.468 ms; range: 16,865.080 – 17,014.104 ms). These results confirm that standalone bimodal classification is achievable entirely on-device without external computing hardware, with acoustic processing and decision fusion contributing negligible overhead to the visual inference stage.
+In contrast, the acoustic pipeline—spanning relay-click blanking, adaptive thump window isolation, 31-feature extraction (radix-2 FFT, 128-band sparse mel filterbank, and DCT), z-score standardization, and C Decision Tree evaluation—completed in a mean of 22.187 ms (SD = 20.870 ms; range: 5.330 – 59.772 ms, or 0.13\% of total compute time), with higher variance attributable to adaptive strike-window lengths. Log-likelihood ratio (LLR) decision fusion added only 0.059 ms (SD = 0.003 ms; range: 0.056 – 0.070 ms), yielding a combined computational pipeline latency of 16,939.347 ms (SD = 44.743 ms; range: 16,865.080 – 17,014.104 ms). These results confirm that standalone bimodal classification is achievable entirely on-device without external computing hardware, with acoustic processing and decision fusion contributing negligible overhead to the visual inference stage.
+
+Combining the mean on-device computational pipeline (16.939 s) with the fixed I2S audio capture window (1.240 s: 400 ms pre-trigger, 40 ms solenoid pulse, and 800 ms post-trigger) gives a measured automated processing-and-capture time of 18.179 s per assessment attempt. Across the 46 field assessment attempts (779.2 s of measured computation and 57.0 s of fixed audio capture, or 836.2 s combined), this still excludes camera frame capture, manual camera aiming, repositioning the barrel onto the rind, reading the display, and the 3-second result hold prior to returning to live view. During actual deployment at Barangay Balubal, 43 Sweet 16 F1 watermelons were evaluated in 46 total attempts, with 3 initial Inconclusive outputs requiring a single retrial (a 6.98\% retrial rate). Because each fruit assessment paused for manual farmer evaluation and destructive cut-fruit verification and because the prototype ran on an external power bank rather than the dual-18650 battery pack, sustained hourly throughput (melons per hour) and total assessments per battery charge were not measured in the field. Consequently, this study does not extrapolate theoretical capacity estimates (such as hourly or per-charge counts) as achieved field performance.
+
+Although the system was developed to facilitate more efficient ripeness assessment, the approximate assessment duration of 30 seconds per watermelon may exceed the time required by an experienced farmer to manually evaluate a fruit. However, the practical value of the system also lies in its ability to provide a standardized assessment through acoustic and optical measurements, reducing reliance on individual experience and subjective judgment. As demonstrated in Section~\ref{sec:actual}, the system achieved 97.67\% agreement with the experienced farmer, supporting its potential as a supplementary decision-making tool, particularly for less experienced harvesters. Since a direct comparison of manual and automated assessment durations was not conducted, the extent to which the system reduces harvesting time remains unverified.
+
+\Needspace{155pt}
+\subsubsection{Component Testing Evaluation}\label{sec:component-evaluation}
+
+The researchers tested the seven hardware components individually before assembly, following the procedure in Section~\ref{sec:individual-component-tests}. Table~\ref{tab:component-evaluation} summarizes the results. Four components passed without qualification. The solenoid, battery pack, and battery management system (BMS) passed their individual tests, but the assembled device experienced a voltage drop when the solenoid fired.
+
+\FloatBarrier
+\begin{wholethesistable}
+\caption{Component Test Results}\label{tab:component-evaluation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.13\linewidth}@{}}
+\hline
+\textbf{Component} & \textbf{Test procedure} & \textbf{Observed result} & \textbf{Status} \\
+\hline
+OV5640 camera & Check focus, exposure, and frame transfer to PSRAM during streaming. & The central region remained clear and frames transferred without corruption. & Passed \\
+INMP441 MEMS microphone & Record at 16~kHz in open air and against the rind. & No dropouts or clipping occurred. The supplementary test yielded a median SNR of 48.14~dB against the rind. & Passed \\
+ST7789 TFT display & Display the live preview, alignment box, prompts, and verdicts over SPI. & The display rendered all items without freezing or visual glitches. & Passed \\
+6~V push-pull solenoid & Apply a 40~ms relay pulse against the rind. & The solenoid struck consistently. Battery voltage dropped by about 2~V during actuation. & Passed with note \\
+Two 18650 cells (3.6~V, 2{,}200~mAh each) & Monitor voltage at idle, during inference, and during actuation. & Voltage remained stable at idle and during inference but dropped under peak solenoid load. & Passed with note \\
+2S battery management system & Check overcharge, overdischarge, and short-circuit protection. & No unexpected cutouts occurred in bench tests. The BMS detected the solenoid current draw. & Passed with note \\
+2S charging module & Charge the two-cell pack through the USB Type-C input. & The pack charged without overheating or communication faults. & Passed \\
+\hline
+\end{tabularx}
+\par\smallskip
+\raggedright\textit{Note.} A status of \textit{Passed with note} indicates that the component operated individually but was part of the power circuit affected by the voltage drop.
+\end{wholethesistable}
+
+Adding bulk capacitors did not eliminate the voltage drop. The researchers therefore used an external power bank during field testing. The tests did not establish whether the BMS disconnected the pack during solenoid actuation.
 
 \section{Comparison with Related Literature}
 
@@ -1092,39 +1192,57 @@ This section compares the developed watermelon ripeness assessment device with t
 
 Table~\ref{tab:acoustic-measurements-used-to-assess-fruit-matur-1321} compares the acoustic studies by how the sound was produced and captured and which features or decision rules were used. \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)} transmitted tones at 129 and 172 Hz through the fruit and measured the amplitude received at those frequencies using the FFT. \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)} struck each watermelon with a spring-loaded device and identified the strongest frequency in the impulse response. They observed a decrease from 161.89 to 148.77 Hz with maturity and proposed 150 Hz or lower as a harvest indicator. \hyperlink{cite.okafor2020}{Okafor (2020)} recorded a mechanical thump and analyzed its FFT magnitude between 100 and 4,000 Hz in MATLAB on a computer. \hyperlink{cite.chen2022}{Chen et al. (2022)} instead used Morlet wavelet decomposition to characterize vibrations in pineapple, noting that tap sounds are too short and irregular to be described well by a single FFT of the whole recording.
 
-The present study also strikes the fruit, but uses a solenoid so that each tap is delivered the same way. The sound is captured by an INMP441 microphone at 16 kHz, and rather than analyzing the whole recording at once, the device isolates a short window around the thump and blanks the 25 ms relay click. This window is divided into Hann-windowed frames before the FFT is applied, and the resulting spectra are passed through a 128-band mel filterbank and a DCT to produce MFCCs. Together with spectral centroid, bandwidth, rolloff, zero-crossing rate, and RMS energy, these form a 31-feature vector. This short-time analysis addresses the limitation raised by \hyperlink{cite.chen2022}{Chen et al. (2022)} while remaining light enough to run on the ESP32-S3,  where the full acoustic pipeline completed in a mean of 23.86 ms.
+The present study also strikes the fruit, but uses a solenoid so that each tap is delivered the same way. The sound is captured by an INMP441 microphone at 16 kHz, and rather than analyzing the whole recording at once, the device isolates a short window around the thump and blanks the 25 ms relay click. This window is divided into Hann-windowed frames before the FFT is applied, and the resulting spectra are passed through a 128-band mel filterbank and a DCT to produce MFCCs. Together with spectral centroid, bandwidth, rolloff, zero-crossing rate, and RMS energy, these form a 31-feature vector. This short-time analysis addresses the limitation raised by \hyperlink{cite.chen2022}{Chen et al. (2022)} while remaining light enough to run on the ESP32-S3,  where the full acoustic pipeline completed in a mean of 22.19 ms.
 
 A fixed peak-frequency threshold was not used because the relationship between dominant frequency and ripeness depended on the range examined. Within 50 to 400 Hz, the median dominant frequency was lower for ripe watermelons, consistent with \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)}. However, ripe recordings also carried more energy between about 551 and 1,417 Hz, so when the range extended to 2,000 Hz the median for ripe recordings was more than twice that of unripe recordings. Spectral centroid, which summarizes where this energy is concentrated, accounted for about 0.90 of the deployed model's feature importance, while the MFCCs contributed relatively little. Part of this higher-frequency energy may reflect collection conditions rather than ripeness itself, since ripe watermelons were recorded on market display surfaces while unripe watermelons were recorded on the vine, whereas \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)} tested all their fruit detached and on the same holder.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.24566\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.31886\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.43548\linewidth-2\tabcolsep\relax}}
-\caption{Acoustic measurements used to assess fruit maturity}\label{tab:acoustic-measurements-used-to-assess-fruit-matur-1321}\\
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Excitation and capture}} & {\bfseries \textbf{Feature or decision rule}} \\
-\noalign{{\color[HTML]{000000}\hrule height 0.75pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Excitation and capture}} & {\bfseries \textbf{Feature or decision rule}} \\
-\noalign{{\color[HTML]{000000}\hrule height 0.75pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Acoustic measurements used to assess fruit maturity}\label{tab:acoustic-measurements-used-to-assess-fruit-matur-1321}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.24\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.33\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.43\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Author(s)} & \textbf{Excitation and capture} & \textbf{Feature or decision rule} \\
+\midrule
 \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)} & Transmitted tones, vibration sensor & Received amplitude at 129 and 172 Hz \\
+\addlinespace[4pt]
 \hyperlink{cite.pamungkas2021}{Pamungkas \& Bintoro (2021)} & Spring-loaded knock, clip-on microphone & Dominant frequency and magnitude \\
+\addlinespace[4pt]
 \hyperlink{cite.chen2022}{Chen et al. (2022)} & Induced vibration, acoustic coupler & Wavelet features from pineapple vibrations \\
+\addlinespace[4pt]
 \hyperlink{cite.okafor2020}{Okafor (2020)} & Mechanical thump, microphone & FFT magnitude threshold of 0.00025 \\
-\noalign{{\color[HTML]{000000}\hrule height 0.75pt}}
+\addlinespace[4pt]
 \textbf{This Study (2026)} & Solenoid-driven tap, INMP441 microphone at 16 kHz & 31 features (13 MFCC means and SDs, spectral centroid, bandwidth, rolloff, ZCR, RMS energy) \\
-\noalign{{\color[HTML]{999999}\hrule height 1.5pt}}
-\end{longtable}
-\endgroup
-
-\textit{Note.} MFCC = mel-frequency cepstral coefficient; ZCR = zero-crossing rate; SD = standard deviation.
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\raggedright \textit{Note.} MFCC = mel-frequency cepstral coefficient; ZCR = zero-crossing rate; SD = standard deviation.
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 
 \subsection{Machine Learning for Ripeness Classification}
@@ -1135,108 +1253,171 @@ Table~\ref{tab:classifier-performance-in-the-reviewed-studies-a-1330} compares t
 
 The present study compared seven classifiers on the 31 acoustic features, tuning each through cross-validated search before evaluating it on 99 held-out recordings, similar to the pipeline described by \hyperlink{cite.ibba2021}{Ibba et al. (2021)}. Ripe fruit accounted for 31 of these recordings, so a rule that labeled every recording unripe would have reached 68.69\% accuracy while missing every ripe fruit. Ripe-class F1 was therefore used to evaluate the harvest decision, for the same reason Ibba et al. chose the F-score over accuracy for their skewed classes. The tuned Decision Tree recognized 30 of the 31 ripe recordings and all 68 unripe recordings, giving a ripe-class F1 of 0.984. Its only error was a ripe fruit labeled unripe, the opposite of the errors made by the classifier of \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)}, where unripe fruit were labeled ripe.
 
-The Decision Tree result also differs from that of \hyperlink{cite.ibba2021}{Ibba et al. (2021)}, whose decision tree had the largest drop in F1 from training to testing, falling from 0.715 to 0.470. In the present study, tuning limited the tree to a depth of three with at least 15 samples per leaf, which raised its test F1 from 0.933 to 0.984. However, the bootstrap confidence intervals of the top five classifiers overlapped (Section 4.2.1.3), so their differences in F1 were not statistically meaningful, and the final choice was made on deployability. Among the reviewed studies, only \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} ran their classifier on the device, using a Raspberry Pi Zero W, while \hyperlink{cite.ibba2021}{Ibba et al. (2021)} left on-device classification to future work and \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} evaluated their models in Python. The selected Decision Tree was converted to C for the ESP32-S3, where it matched its Python predictions on all 99 test recordings and added about 0.05 KB of flash memory, compared with 71.72 KB for the support vector machine.
+\Needspace{465pt}
+The Decision Tree result also differs from that of \hyperlink{cite.ibba2021}{Ibba et al. (2021)}, whose decision tree had the largest drop in F1 from training to testing, falling from 0.715 to 0.470. In the present study, tuning limited the tree to a depth of three with at least 15 samples per leaf, which raised its test F1 from 0.933 to 0.984. However, the bootstrap confidence intervals of the top five classifiers overlapped (Section~\ref{sec:acoustic-comparison}), so their differences in F1 were not statistically meaningful, and the final choice was made on deployability. Among the reviewed studies, only \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} ran their classifier on the device, using a Raspberry Pi Zero W, while \hyperlink{cite.ibba2021}{Ibba et al. (2021)} left on-device classification to future work and \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} evaluated their models in Python. The selected Decision Tree was converted to C for the ESP32-S3, where it matched its Python predictions on all 99 test recordings and added about 0.05 KB of flash memory, compared with 71.72 KB for the support vector machine.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.16867\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16867\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19980\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11847\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12751\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11446\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10241\linewidth-2\tabcolsep\relax}}
-\caption{Classifier Performance in the Reviewed Studies and the Present Study}\label{tab:classifier-performance-in-the-reviewed-studies-a-1330}\\
-\hline
-{\bfseries \textbf{Study}} & {\bfseries \textbf{Classifiers compared}} & {\bfseries \textbf{Best classifier}} & {\bfseries \textbf{Accuracy (\%)}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{F1}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Study}} & {\bfseries \textbf{Classifiers compared}} & {\bfseries \textbf{Best classifier}} & {\bfseries \textbf{Accuracy (\%)}} & {\bfseries \textbf{Precision}} & {\bfseries \textbf{Recall}} & {\bfseries \textbf{F1}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{5pt}
+\vspace*{\fill}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Classifier Performance in the Reviewed Studies and the Present Study}\label{tab:classifier-performance-in-the-reviewed-studies-a-1330}
+\centering
+\fontsize{12}{15}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Study} & \textbf{Classifiers compared} & \textbf{Best classifier} & \textbf{Accuracy (\%)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
 \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} & SVM only & SVM & 92.5 & 0.87 & 1.00 & 0.93 \\
+\addlinespace[4pt]
 \hyperlink{cite.ibba2021}{Ibba et al. (2021)} & LR, DT, NB, KNN, SVM, MLP (1 and 2 layers) & MLP, 1 layer & – & – & – & 0.722 \\
+\addlinespace[4pt]
 \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} & GNB, SVM, FANN & FANN & 93.6 & 0.914 & – & – \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
+\addlinespace[4pt]
 This Study (2026) & NB, SVM, DT, RF, XGBoost, LR, KNN & Decision Tree & 99.0 & 1.000 & 0.968 & 0.984 \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\vspace*{\fill}
 \end{landscape}
+\restoregeometry
+\endgroup
 
 \subsection{Deep Learning}
 
 Table~\ref{tab:comparison-of-related-deep-learning-studies-and-1341} compares three uses of images in crop assessment. \hyperlink{cite.xu2024}{Xu et al. (2024)} addressed the task closest to the present application: identifying ripeness from a photograph of a growing melon. Their detector first had to locate muskmelons in a greenhouse scene and assign each fruit a ripeness class. YOLOv8n achieved 88.31\% mean average precision (mAP), while their modified YOLO-RFEW reached 90.82\%, a gain of 2.51 percentage points on the same task. In the present device, the operator frames one watermelon before taking a photograph. The image model therefore makes one ripe or unripe prediction for the selected fruit.
 
+\Needspace{18\baselineskip}
 \hyperlink{cite.qi2024}{Qi et al. (2024)} smoothed and normalized near-infrared spectra from watermelon seeds before comparing five classifiers on both full and selected wavelength bands. On the full-band test set, XGBoost reached 65.46\% accuracy, SVM reached 78.01\%, and ResNet reached 86.77\%. A weighted ensemble of LeNet, GoogLeNet, and ResNet reached 87.97\% across ten varieties. The useful comparison with the present study is how each system combines evidence. Qi et al. pooled outputs from networks observing the same seed spectrum. The present device combines predictions from two different measurements of the same fruit, its rind photograph and its response to a tap.
 
 \hyperlink{cite.shah2025}{Shah et al. (2025)} segmented muskmelon leaves and fruit with U\textsuperscript{2}-Net and compared eleven CNN architectures for estimating nutrients and sugars. Which model performed best depended on the substance being measured and the camera used. MobileNetV3-Large reached an R\textsuperscript{2} of 0.958 for leaf nitrogen from hyperspectral images, while RegNetY-8GF reached the same R\textsuperscript{2} for fruit sucrose from RGB images. The latter result supports examining RGB photographs for information related to fruit quality. Its endpoint was a measured sugar concentration, however, so it gives no binary accuracy for a harvest decision.
 
+\Needspace{465pt}
 The present study divided 485 rind photographs into 388 training, 48 validation, and 49 test images. It evaluated eight architectures with 17 optimizer configurations each and retained the run with the lowest validation loss for each architecture. It compared those models on 96 \ensuremath{\times} 96 RGB rind photographs and evaluated the models again after conversion for the ESP32-S3. Before conversion, EfficientNet-B0 and EfficientNet-Lite0 each classified 47 of 49 held-out photographs correctly. After conversion, their results diverged: EfficientNet-B0 classified 48 correctly, while EfficientNet-Lite0 classified 40. Quantized EfficientNet-B0 was therefore selected for the device, with 97.96\% accuracy and a macro F1 of 0.9796. The quantized model recognized all 24 unripe images and 24 of 25 ripe images. Testing the converted models mattered because the tie observed during model development would otherwise have concealed an eight-image difference at deployment.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14039\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.17365\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11453\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}}
-\caption{Comparison of Related Deep Learning Studies and the Present Study}\label{tab:comparison-of-related-deep-learning-studies-and-1341}\\
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Technology Used}} & {\bfseries \textbf{Processing Technique}} & {\bfseries \textbf{Architecture}} & {\bfseries \textbf{Portability}} & {\bfseries \textbf{Primary Limitation}} & {\bfseries \textbf{Metrics}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Technology Used}} & {\bfseries \textbf{Processing Technique}} & {\bfseries \textbf{Architecture}} & {\bfseries \textbf{Portability}} & {\bfseries \textbf{Primary Limitation}} & {\bfseries \textbf{Metrics}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Comparison of Related Deep Learning Studies and the Present Study}\label{tab:comparison-of-related-deep-learning-studies-and-1341}
+\centering
+\fontsize{9.5}{11}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Author(s)} & \textbf{Technology Used} & \textbf{Processing Technique} & \textbf{Architecture} & \textbf{Portability} & \textbf{Primary Limitation} & \textbf{Metrics} \\
+\midrule
 \hyperlink{cite.qi2024}{Qi et al. (2024)} & NIR hyperspectral camera (1053–1681 nm, 256 bands) & Successive Projections Algorithm (SPA) band selection; Savitzky-Golay smoothing; Standard Normal Variate (SNV) normalization & SVM, XGBoost; 1D CNN ensemble (LeNet, GoogLeNet, ResNet) with weighted scoring mechanism & Yes & Cannot distinguish co-occurring same-color objects; requires sufficient color contrast & Weighted ensemble accuracy: 87.97\%; SPA reduces 256 bands to discriminative subset \\
-\hyperlink{cite.xu2024}{Xu et al. (2024)} & RGB camera (greenhouse environment) & RFAConv backbone, C2f-FE module (FasterNet + EMA attention), WIoU loss function & YOLO-RFEW (enhanced YOLOv8n) & Yes & Visual cues only;\par no internal ripeness\par assessment;\par designed for greenhouse\par robotics & Precision: 93.16\%; Recall: 83.22\%; F1: 87.91\%; mAP: 90.82\%; Model size: 4.75 MB; Inference: 1.5 ms \\
-\hyperlink{cite.shah2025}{Shah et al. (2025)} & Specim IQ portable hyperspectral camera (400–1000 nm, 204 bands); SONY A7R3 RGB camera & SPA band selection, U\textsuperscript{2}Net image segmentation, RGB and HSI preprocessing pipelines & 11 CNN architectures trained from scratch: ResNet18, ResNet101, SqueezeNet, ShuffleNet, MobileNet-v2, MobileNet-v3-l, RegNet-y-800mf, RegNet-y-8gf, EfficientNet-v2-s & Limited & Greenhouse only; limited cultivar diversity; expensive HSI hardware required & N (HSI): R\textsuperscript{2}=0.958 (MobileNet-v3-l); K (HSI): R\textsuperscript{2}=0.947 (MobileNet-v2); Reducing sugar (RGB): R\textsuperscript{2}=0.936 (ResNet18); Sucrose (RGB): R\textsuperscript{2}=0.958 (RegNet-y-8gf); RGB outperforms HSI for sugar \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
+\addlinespace[4pt]
+\hyperlink{cite.xu2024}{Xu et al. (2024)} & RGB camera (greenhouse environment) & RFAConv backbone, C2f-FE module (FasterNet + EMA attention), WIoU loss function & YOLO-RFEW (enhanced YOLOv8n) & Yes & Visual cues only; no internal ripeness assessment; designed for greenhouse robotics & Precision: 93.16\%; Recall: 83.22\%; F1: 87.91\%; mAP: 90.82\%; Model size: 4.75 MB; Inference: 1.5 ms \\
+\addlinespace[4pt]
+\hyperlink{cite.shah2025}{Shah et al. (2025)} & Specim IQ portable hyperspectral camera (400–1000 nm, 204 bands); SONY A7R3 RGB camera & SPA band selection, U\textsuperscript{2}Net image segmentation, RGB and HSI preprocessing pipelines & 11 CNN architectures trained from scratch: ResNet18, ResNet101, SqueezeNet, ShuffleNet, MobileNet-v2, MobileNet-v3-l, RegNet-y-\allowbreak{}800mf, RegNet-y-\allowbreak{}8gf, EfficientNet-v2-s & Limited & Greenhouse only; limited cultivar diversity; expensive HSI hardware required & N (HSI): R\textsuperscript{2}=0.958 (MobileNet-v3-l); K (HSI): R\textsuperscript{2}=0.947 (MobileNet-v2); Reducing sugar (RGB): R\textsuperscript{2}=0.936 (ResNet18); Sucrose (RGB): R\textsuperscript{2}=0.958 (RegNet-y-\allowbreak{}8gf); RGB outperforms HSI for sugar \\
+\addlinespace[4pt]
 \textbf{This Study (2026)} & OV5640 RGB camera on a handheld ESP32-S3 device & Rind images resized to 96 \ensuremath{\times} 96 pixels for RGB classification & EfficientNet-B0 (INT8) & Yes & Image assessment uses external rind features & Accuracy 97.96\%, macro precision 98.00\%, macro recall 98.00\%, macro F1 97.96\% (49 test images) \\
-\hline
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
 \end{landscape}
+\restoregeometry
+\endgroup
 
 \subsection{Synthesis}
 
-Table~\ref{tab:comparison-of-related-studies-on-digital-signal-1348} compares the ten reviewed studies with the present study in terms of crop, sensing method, classification approach, and assessment target. \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)}, \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)}, and \hyperlink{cite.okafor2020}{Okafor (2020)} assessed watermelon maturity from its acoustic response, while \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} classified watermelon ripeness using near-infrared reflectance. \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} combined several measurements from the same mango, using skin color, weight, and capacitance to classify ripeness.
-
-The present study likewise draws on more than one measurement, pairing a solenoid-driven tap with an RGB photograph of the rind while the watermelon is still on the vine. A decision tree evaluates the tap sound, quantized EfficientNet-B0 evaluates the photograph, and the ESP32-S3 combines their predictions into a single harvest verdict. Across 43 Sweet 16 F1 watermelons assessed at the Balubal farm, cut-fruit inspection confirmed 35 acoustic predictions, 39 image predictions, and 41 fused verdicts (95.35\%). Three fruit required a second assessment. In this field trial, combining the two measurements corrected two of the image model's four errors, both of which it had made at 50\% confidence.
+Table~\ref{tab:comparison-of-related-studies-on-digital-signal-1348} compares the ten reviewed studies with the present study in terms of crop, sensing method, classification approach, and assessment target. \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)}, \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)}, and \hyperlink{cite.okafor2020}{Okafor (2020)} assessed watermelon maturity from its acoustic response, while \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} classified watermelon ripeness using near-infrared reflectance. \hyperlink{cite.ibba2021}{Ibba et al. (2021)} used bioimpedance to distinguish between two ripeness classes in strawberries. \hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} combined several measurements from the same mango, using skin color, weight, and capacitance to classify ripeness. The present study likewise draws on more than one measurement, pairing a solenoid-driven tap with an RGB photograph of the rind while the watermelon is still on the vine. A decision tree evaluates the tap sound, quantized EfficientNet-B0 evaluates the photograph, and the ESP32-S3 combines their predictions into a single harvest verdict. Across 43 Sweet 16 F1 watermelons assessed at the Balubal farm, the acoustic model correctly classified 35, the image model 39, and the fused system 41 (95.35\%), based on cut-fruit inspection. Three fruit required a second assessment. In this field trial, combining the two measurements corrected two of the image model's four errors, one ripe fruit it had called unripe and one unripe fruit it had called ripe.
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.18378\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27123\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27123\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27376\linewidth-2\tabcolsep\relax}}
-\caption{Comparison of related studies on Digital Signal Processing, Machine Learning, and Deep Learning for fruit ripeness assessment}\label{tab:comparison-of-related-studies-on-digital-signal-1348}\\
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Crop and measurement}} & {\bfseries \textbf{Architectures, classifiers, or decision rule}} & {\bfseries \textbf{Assessment target or outcome}} \\
-\hline
-\endfirsthead
-\hline
-{\bfseries \textbf{Author(s)}} & {\bfseries \textbf{Crop and measurement}} & {\bfseries \textbf{Architectures, classifiers, or decision rule}} & {\bfseries \textbf{Assessment target or outcome}} \\
-\hline
-\endhead
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Comparison of related studies on Digital Signal Processing, Machine Learning, and Deep Learning for fruit ripeness assessment}\label{tab:comparison-of-related-studies-on-digital-signal-1348}
+\centering
+\fontsize{11}{13.2}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\centering\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Author(s)} & \textbf{Crop and measurement} & \textbf{Architectures, classifiers, or decision rule} & \textbf{Assessment target or outcome} \\
+\midrule
 \hyperlink{cite.wongkalasin2021}{Wongkalasin et al. (2021)} & Watermelon, transmitted tones & Feedforward artificial neural network using FFT amplitudes at 129 and 172 Hz & Not fully ripe, ripe, or near rotten \\
+\addlinespace[4pt]
 \hyperlink{cite.pamungkas2021}{Pamungkas \& Bintoro (2021)} & Watermelon, spring-loaded knock & Dominant-frequency threshold of 150 Hz or lower & Harvest maturity \\
+\addlinespace[4pt]
 \hyperlink{cite.chen2022}{Chen et al. (2022)} & Pineapple, induced vibration & Wavelet kernel decomposition, unsupervised clustering, then AdaBoost classification & Ripeness screening on acoustic frames \\
+\addlinespace[4pt]
 \hyperlink{cite.okafor2020}{Okafor (2020)} & Watermelon, mechanical thump & FFT magnitude threshold of 0.00025 & Ripeness \\
+\addlinespace[4pt]
 \hyperlink{cite.arboleda2020}{Arboleda et al. (2020)} & Watermelon, near-infrared reflectance & Support vector machine (SVM) & Ripe or unripe, 92.5\% accuracy \\
+\addlinespace[4pt]
+\hyperlink{cite.ibba2021}{Ibba et al. (2021)} & Strawberry, bioimpedance spectroscopy & Logistic regression, decision tree, naïve Bayes, KNN, SVM, and multilayer perceptrons (MLPs) with one or two hidden layers & Binary ripeness classification, F1 of 0.722 for the MLP with one hidden layer \\
+\addlinespace[4pt]
+\hyperlink{cite.worasawate2022}{Worasawate et al. (2022)} & Mango, skin color, weight, and capacitance & Gaussian naïve Bayes, SVM, and feedforward artificial neural network (FANN) & Binary ripeness classification, 93.6\% accuracy for the FANN on balanced data \\
+\addlinespace[4pt]
 \hyperlink{cite.qi2024}{Qi et al. (2024)} & Watermelon seeds, near-infrared hyperspectral images & One-dimensional LeNet, GoogLeNet, and ResNet, each with full and selected bands, plus a weighted scoring ensemble & Ten seed varieties, 87.97\% ensemble accuracy \\
+\addlinespace[4pt]
 \hyperlink{cite.xu2024}{Xu et al. (2024)} & Muskmelon, greenhouse RGB images & YOLO-RFEW & Fruit detection by ripeness class, 90.82\% mean average precision for YOLO-RFEW \\
+\addlinespace[4pt]
 \hyperlink{cite.shah2025}{Shah et al. (2025)} & Muskmelon leaves and fruit, RGB and hyperspectral images & RegNetY-8GF & Leaf nutrients and fruit sugars, RGB sucrose regression R\textsuperscript{2} of 0.958 for RegNetY-8GF \\
-\hline
-\textbf{This Study (2026)} & Sweet 16 F1 watermelon, solenoid tap and 96 \ensuremath{\times} 96 RGB rind image & Acoustic: naïve Bayes, SVM, decision tree, random forest, XGBoost, logistic regression, KNN. Image: MobileNetV1, MobileNetV2, MobileNetV3-Small, ShuffleNetV1, ShuffleNetV2, SqueezeNet 1.1, EfficientNet-Lite0, EfficientNet-B0. Deployed: decision tree and quantized EfficientNet-B0 with log-likelihood ratio weighting. & Preharvest ripe or unripe verdict, with retest when evidence is inconclusive. Of 43 definitive first attempts, 41 agreed with flesh inspection. \\
-\hline
-\end{longtable}
-\endgroup
+\addlinespace[4pt]
+\textbf{This Study (2026)} & Sweet 16 F1 watermelon, solenoid tap and 96 \ensuremath{\times} 96 RGB rind image & Decision tree and EfficientNet-B0 with log-likelihood ratio weighting. & Preharvest ripeness classification. After three retrials, 41 of 43 final verdicts agreed with cut-fruit inspection (95.35\%). \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
 \end{landscape}
+\restoregeometry
+\endgroup
 
 \end{thesisprose}

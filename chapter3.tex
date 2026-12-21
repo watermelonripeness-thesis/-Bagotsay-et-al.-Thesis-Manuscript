@@ -17,7 +17,7 @@ This chapter describes the methodological framework used in developing the machi
 
 The study adopted the Modified Waterfall Methodology, which has a linear and sequential structure but with overlapping phases or feedback loops. This methodology is well suited for systems that combine hardware and software, making it a fit for this study.
 
-The research design chosen for this study was the System Development Life Cycle (SDLC), specifically the modified Waterfall Model shown in Figure~\ref{fig:the-modified-waterfall-model-244} sequential structure of the Waterfall Model, which consists of requirements gathering, requirements analysis, system design and development, and testing, aligned with the implementation of image and audio classification for pre-harvest watermelons. Additionally, the modified Waterfall Model allowed the researchers to return to a previous phase whenever errors occurred in the current phase.
+The research design chosen for this study was the System Development Life Cycle (SDLC), specifically the modified Waterfall Model shown in Figure~\ref{fig:the-modified-waterfall-model-244}. The sequential structure of the Waterfall Model, which consists of data gathering, requirements analysis, system design and development, and testing, aligned with the implementation of image and audio classification for pre-harvest watermelons. Additionally, the modified Waterfall Model allowed the researchers to return to a previous phase whenever errors occurred in the current phase.
 
 Because the core requirements of the system, such as the link between a watermelon’s acoustic response and its ripeness (\hyperlink{cite.wongkalasin2021}{Wongkalasin et al., 2021}; \hyperlink{cite.pamungkas2021}{Pamungkas \& Bintoro, 2021}) and the efficacy of machine learning classification and model fusion (\hyperlink{cite.arboleda2020}{Arboleda et al., 2020}; \hyperlink{cite.qi2024}{Qi et al., 2024}), were already well defined, a structured and sequential framework provided the necessary discipline for development. However, the modified aspect of this model was critical in addressing the transition from controlled laboratory conditions to the real-world field conditions targeted in this study, since the system deals with pre-harvest watermelons that are still attached to the vine.
 
@@ -55,33 +55,31 @@ Different microcontroller and microprocessor platforms present trade-offs in ter
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Detailed Comparison Table for Integrated Circuits}\label{tab:detailed-comparison-table-for-integrated-circuit-268}\\
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{ESP32-S3-N16R8}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{Raspberry Pi Zero 2 W}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{Raspberry Pi 4}}} \\
-\hline
-\endfirsthead
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{ESP32-S3-N16R8}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{Raspberry Pi Zero 2 W}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}|}{{\bfseries \textbf{Raspberry Pi 4}}} \\
-\hline
-\endhead
+\begin{wholethesistable}
+\caption{Detailed Comparison Table for Integrated Circuits}\label{tab:detailed-comparison-table-for-integrated-circuit-268}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.20348\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24870\linewidth-2\tabcolsep-1pt\relax}}{{\bfseries \textbf{ESP32-S3-N16R8}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.30667\linewidth-2\tabcolsep-1pt\relax}}{{\bfseries \textbf{Raspberry Pi Zero 2 W}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.24116\linewidth-2\tabcolsep-1pt\relax}}{{\bfseries \textbf{Raspberry Pi 4}}} \\
+\noalign{\hrule height 1pt}
 CPU & 240MHz (dual-core) Xtensa LX7 32-bit & 1.0GHz (quad-core) Cortex A53 64-bit & 1.5GHz (quad-core) Cortex A72 64-bit \\
-\hline
+\noalign{\vskip .9pt}
 RAM/\allowbreak{}ROM & 512KB SRAM + 8MB PSRAM /\allowbreak{} 16MB Flash & 512MB LPDDR2 /\allowbreak{} MicroSD Slot & 1-8GB LPDDR4 /\allowbreak{} MicroSD Slot \\
-\hline
+\noalign{\vskip .9pt}
 Ports/\allowbreak{}Pins & 45 GPIOs, SPI, I2C, I2S, UART, ADC/\allowbreak{}DAC, USB OTG & 40-pin GPIO, 1x Micro-USB OTG, Mini HDMI, CSI-2 & 40-pin GPIO, 4x USB 2.0, HDMI, Ethernet, CSI, DSI \\
-\hline
+\noalign{\vskip .9pt}
 Power Consumption & Very Low (Active: 100–240mA; Sleep: <1mA) & Moderate (Active: 150mA–500mA) & High (Active: 500mA–1.5A) \\
-\hline
+\noalign{\vskip .9pt}
 Microphone & Requires External (I2S/\allowbreak{}PDM/\allowbreak{}Analog) & Requires External (USB/\allowbreak{}I2S HAT) & Requires External (USB/\allowbreak{}I2S HAT) \\
-\hline
+\noalign{\vskip .9pt}
 Audio Processing Capability & Hardware Accelerated (AI Vector Instructions for DSP/\allowbreak{}FFT) & Software-driven (High-level Linux libraries/\allowbreak{}FFmpeg) & Software-driven (High-level Linux libraries/\allowbreak{}FFmpeg) \\
-\hline
+\noalign{\vskip .9pt}
 Camera & DVP/\allowbreak{}LCD interface (supports OV2640/\allowbreak{}OV5640) & Dedicated CSI-2 (Requires Mini Adapter) & Dedicated CSI (Pi Camera Port) \\
-\hline
+\noalign{\vskip .9pt}
 Machine Learning Capability & TinyML (ESP-DL, 8-bit quantization focus) & Moderate (TFLite, limited by 512MB RAM) & High (Full TFLite, OpenCV, Scikit-learn) \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \begin{itemize}
@@ -96,39 +94,37 @@ Machine Learning Capability & TinyML (ESP-DL, 8-bit quantization focus) & Modera
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.22164\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.22862\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.27051\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.27923\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Detailed Comparison Table for Thumper}\label{tab:detailed-comparison-table-for-thumper-273}\\
-\hline
+\begin{wholethesistable}
+\caption{Detailed Comparison Table for Thumper}\label{tab:detailed-comparison-table-for-thumper-273}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.22164\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22862\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.27051\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.27923\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Features}} & {\bfseries \textbf{Push-Pull Solenoid}} & {\bfseries \textbf{Servo-based Tapper}} & {\bfseries \textbf{Motor-driven Mechanism}} \\
-\hline
-\endfirsthead
-\hline
-{\bfseries \textbf{Features}} & {\bfseries \textbf{Push-Pull Solenoid}} & {\bfseries \textbf{Servo-based Tapper}} & {\bfseries \textbf{Motor-driven Mechanism}} \\
-\hline
-\endhead
+\noalign{\hrule height 1pt}
 Motion Type & Linear (Direct Push/\allowbreak{}Pull) & Rotational to Linear (via arm/\allowbreak{} lever) & Rotational \\
-\hline
+\noalign{\vskip .9pt}
 Form & Open Frame (Rectangular) & Compact Motor with Arm Attachment & Motor with Mechanical Linkage \\
-\hline
+\noalign{\vskip .9pt}
 Force Profile & Highest at the end of the stroke & Adjustable depending on angle and speed & Variable, depends on motor speed and mechanism \\
-\hline
+\noalign{\vskip .9pt}
 Durability & Moderate (Standard Life) & High (designed for repeated motion) & High (continuous operation capable) \\
-\hline
+\noalign{\vskip .9pt}
 Magnetic Efficiency & Standard & Not applicable & Not applicable \\
-\hline
+\noalign{\vskip .9pt}
 Acoustic Profile & Significant “Frame Clack” & Softer, controlled tapping sound & Less consistent, may produce mechanical noise \\
-\hline
+\noalign{\vskip .9pt}
 Mounting Ease & Easiest & Moderate (requires linkage design) & Most complex (requires a mechanical setup) \\
-\hline
+\noalign{\vskip .9pt}
 Control Method & Simple ON/\allowbreak{} OFF (digital trigger) & PWM (precise control) & PWM or voltage control \\
-\hline
+\noalign{\vskip .9pt}
 Power Consumption & Moderate-High & Low & Moderate \\
-\hline
+\noalign{\vskip .9pt}
 Repeatability & High (consistent stroke) & Moderate-High (programmable) & Moderate \\
-\hline
+\noalign{\vskip .9pt}
 Suitability for “Thumping” & Highly Suitable & Moderately Suitable & Less Suitable \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \begin{itemize}
@@ -147,35 +143,33 @@ Different microphone categories offer various advantages regarding signal integr
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{0.625pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}
-\caption{Detailed Comparison Table for Microphone Module}\label{tab:detailed-comparison-table-for-microphone-module-281}\\
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{MAX9814 Electret Microphone Amplifier}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{INMP441 MEMS Microphone}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{SPH0645LM4H MEMS Microphone}}} \\
-\hline
-\endfirsthead
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{MAX9814 Electret Microphone Amplifier}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{INMP441 MEMS Microphone}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}|}{{\bfseries \textbf{SPH0645LM4H MEMS Microphone}}} \\
-\hline
-\endhead
+\begin{wholethesistable}
+\caption{Detailed Comparison Table for Microphone Module}\label{tab:detailed-comparison-table-for-microphone-module-281}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.25pt\relax}}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}}{{\bfseries \textbf{MAX9814 Electret Microphone Amplifier}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}}{{\bfseries \textbf{INMP441 MEMS Microphone}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-0.625pt\relax}}{{\bfseries \textbf{SPH0645LM4H MEMS Microphone}}} \\
+\noalign{\hrule height 1pt}
 Output Type & Analog Voltage (V) & Digital (I2S) & Digital (I2S) \\
-\hline
+\noalign{\vskip .6pt}
 Automatic Gain Control (AGC) & Yes (Built-in Hardware) & No (Must be handled in Software) & No (Must be handled in Software) \\
-\hline
+\noalign{\vskip .6pt}
 Key Technology & Electret Condenser + Preamp & MEMS Sensor & MEMS Sensor (Higher Performance) \\
-\hline
+\noalign{\vskip .6pt}
 Signal-to-Noise Ratio (SNR) & \textasciitilde{}64 dB (Max gain) & \textasciitilde{}61 dBA (standard) & \textasciitilde{}65 dBA (cleaner signal) \\
-\hline
+\noalign{\vskip .6pt}
 Dynamic Range & High (due to AGC) & Moderate (\textasciitilde{}89 dB) & High (\textasciitilde{}91 dB) \\
-\hline
+\noalign{\vskip .6pt}
 Operating Current & \textasciitilde{}3 mA & \textasciitilde{}1.4 mA & \textasciitilde{}0.6 mA (Ultra-low power) \\
-\hline
+\noalign{\vskip .6pt}
 Resolution & Limited by Microcontroller ADC & 24-bit PCM & 24-bit PCM \\
-\hline
+\noalign{\vskip .6pt}
 Frequency Response & 20Hz - 20kHz (nonlinear) & 60Hz - 15kHz & 20Hz - 20kHz (very flat) \\
-\hline
+\noalign{\vskip .6pt}
 Software Integration & Easy (Single ADC pin reading) & Moderate (Requires I2S peripheral setup) & Moderate (Requires I2S peripheral setup) \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \begin{itemize}
@@ -192,41 +186,39 @@ Software Integration & Easy (Single ADC pin reading) & Moderate (Requires I2S pe
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{0.75pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}|}
-\caption{Detailed Comparison Table for Camera Modules}\label{tab:detailed-comparison-table-for-camera-modules-291}\\
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV7670 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV2640 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV5640 Camera Module}}} \\
-\hline
-\endfirsthead
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}|}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV7670 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV2640 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}|}{{\bfseries \textbf{OV5640 Camera Module}}} \\
-\hline
-\endhead
+\begin{wholethesistable}
+\caption{Detailed Comparison Table for Camera Modules}\label{tab:detailed-comparison-table-for-camera-modules-291}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.19936\linewidth-2\tabcolsep-1.5pt\relax}}{{\bfseries \textbf{Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.21691\linewidth-2\tabcolsep-0.75pt\relax}}{{\bfseries \textbf{OV7670 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.32217\linewidth-2\tabcolsep-0.75pt\relax}}{{\bfseries \textbf{OV2640 Camera Module}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.26156\linewidth-2\tabcolsep-0.75pt\relax}}{{\bfseries \textbf{OV5640 Camera Module}}} \\
+\noalign{\hrule height 1pt}
 Resolution & VGA (640\ensuremath{\times}480) & UXGA (1600\ensuremath{\times}1200) & QSXGA (2592x1944) \\
-\hline
+\noalign{\vskip .6pt}
 Image Compression & None (RAW output) & Built-in JPEG compression & Built-in JPEG compression \\
-\hline
+\noalign{\vskip .6pt}
 Interface & DVP (parallel) & DVP (parallel) & DVP (parallel) and MIPI CSI-2 \\
-\hline
+\noalign{\vskip .6pt}
 Processing Requirement & High (no compression, heavy MCU load) & Lower (onboard compression reduces load) & Moderate (Hardware ISP handles AE/\allowbreak{}AF/\allowbreak{}AWB) \\
-\hline
+\noalign{\vskip .6pt}
 Memory Requirement & 614KB per frame (High) & 384KB per frame (Moderate) & 20-50KB \\
-\hline
+\noalign{\vskip .6pt}
 Power Consumption & \textasciitilde{}60mW (Active) & \textasciitilde{}120-140mW (Active) & \textasciitilde{}140-160mW (Active) \\
-\hline
+\noalign{\vskip .6pt}
 Compatibility & Standard MCUs (Arduino/\allowbreak{}ESP32) & Most ESP32-CAM boards & High-end ESP32-S3 /\allowbreak{} Pi Kits \\
-\hline
+\noalign{\vskip .6pt}
 Ease of Integration & Difficult (Requires complex FIFO/\allowbreak{}DMA & Moderate (Standardized libraries) & Moderate (Requires specific AF drivers) \\
-\hline
+\noalign{\vskip .6pt}
 Image Quality & Low (VGA, grainy) & Good (Sharp for static objects) & Excellent (Autofocus \& Color Depth) \\
-\hline
+\noalign{\vskip .6pt}
 Advantages & Low cost, simple hardware & Better resolution, efficient processing & Autofocus support, high resolution, excellent color/\allowbreak{}ISP \\
-\hline
+\noalign{\vskip .6pt}
 Disadvantages & No compression, high processing load & Slightly higher cost & Higher Cost \\
-\hline
+\noalign{\vskip .6pt}
 Suitability to System & Less suitable & Suitable & Highly Suitable \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \begin{itemize}
@@ -241,37 +233,35 @@ Suitability to System & Less suitable & Suitable & Highly Suitable \\
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27730\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.38128\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.34142\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Detailed Comparison Table for LCD Display}\label{tab:detailed-comparison-table-for-lcd-display-296}\\
-\hline
+\begin{wholethesistable}
+\caption{Detailed Comparison Table for LCD Display}\label{tab:detailed-comparison-table-for-lcd-display-296}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.27730\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.38128\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.34142\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Features}} & {\bfseries \textbf{16X2 LCD with I2C}\par \textbf{Module}} & {\bfseries \textbf{OLED/\allowbreak{}IPS Display}} \\
-\hline
-\endfirsthead
-\hline
-{\bfseries \textbf{Features}} & {\bfseries \textbf{16X2 LCD with I2C}\par \textbf{Module}} & {\bfseries \textbf{OLED/\allowbreak{}IPS Display}} \\
-\hline
-\endhead
+\noalign{\hrule height 1pt}
 Operating Voltage & 4.7V-5.3V & 3.3V or 5V \\
-\hline
+\noalign{\vskip .9pt}
 Display Technology & Liquid Crystal Display & Organic Light Emitting Diode/\allowbreak{}In-Plane Switching \\
-\hline
+\noalign{\vskip .9pt}
 Resolution & 16 characters x 2 rows & Varies (e.g., 128x64, 128x32 pixels) \\
-\hline
+\noalign{\vskip .9pt}
 Color & Monochrome & Monochrome or full-color \\
-\hline
+\noalign{\vskip .9pt}
 Backlight & Required (LED backlight) & None \\
-\hline
+\noalign{\vskip .9pt}
 Interface & Parallel (4-bit/\allowbreak{}8-bit) or I2C (via PCF8574) & I2C or SPI \\
-\hline
+\noalign{\vskip .9pt}
 Visibility in Sunlight & Good (reflective mode possible) & Poor (washes out) \\
-\hline
+\noalign{\vskip .9pt}
 Size/\allowbreak{}Form Factor & Larger, fixed form & Compact, slim \\
-\hline
+\noalign{\vskip .9pt}
 Microcontroller Compatibility & ESP32, Arduino, STM32, etc. & ESP32, Arduino, STM32, etc. \\
-\hline
+\noalign{\vskip .9pt}
 Library Support & LiquidCrystal, Liquid Crystal\_\allowbreak{}I2C & Adafruit SSD1306, U8g2 \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \begin{itemize}
@@ -286,31 +276,29 @@ Library Support & LiquidCrystal, Liquid Crystal\_\allowbreak{}I2C & Adafruit SSD
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Detailed Comparison Table for Battery}\label{tab:detailed-comparison-table-for-battery-300}\\
-\hline
+\begin{wholethesistable}
+\caption{Detailed Comparison Table for Battery}\label{tab:detailed-comparison-table-for-battery-300}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Features}} & {\bfseries \textbf{Li-ion 18650 (3.6V, 2200mAh)}} & {\bfseries \textbf{Li-Po Battery}} \\
-\hline
-\endfirsthead
-\hline
-{\bfseries \textbf{Features}} & {\bfseries \textbf{Li-ion 18650 (3.6V, 2200mAh)}} & {\bfseries \textbf{Li-Po Battery}} \\
-\hline
-\endhead
+\noalign{\hrule height 1pt}
 Cycle Life & 500–1000 cycles & 200–400 cycles \\
-\hline
+\noalign{\vskip .9pt}
 Replaceability & Standardized size; easily sourced and replaced in the field & Replacement requires matching custom dimensions \\
-\hline
+\noalign{\vskip .9pt}
 Form Factor & Rigid cylindrical cell; fixed dimensions of 18mm \ensuremath{\times} 65mm & Flat soft-pouch; customizable shape and size to fit enclosure \\
-\hline
+\noalign{\vskip .9pt}
 Nominal Voltage & 3.6–3.7V per cell & 3.7V per cell \\
-\hline
+\noalign{\vskip .9pt}
 Energy Density & \textasciitilde{}500 Wh/\allowbreak{}L & Up to \textasciitilde{}600 Wh/\allowbreak{}L \\
-\hline
+\noalign{\vskip .9pt}
 Cost & Lower cost and widely available & Higher cost for equivalent capacity \\
-\hline
+\noalign{\vskip .9pt}
 Protection Circuit & Typically requires an external Battery Management System (BMS) or protection circuit & Requires LiPo-specific balance charger and no built-in protection by default \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \begin{itemize}
@@ -320,61 +308,95 @@ Protection Circuit & Typically requires an external Battery Management System (B
 \end{itemize}
 
 \FloatBarrier
-\begin{landscape}
 \begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}>{\raggedright\arraybackslash}p{\dimexpr 0.14137\linewidth-2\tabcolsep-2pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}>{\raggedright\arraybackslash}p{\dimexpr 0.14236\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}>{\raggedright\arraybackslash}p{\dimexpr 0.14038\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.18304\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.20238\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.19048\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Complete Comparison Table of Hardware Requirements}\label{tab:complete-comparison-table-of-hardware-requiremen-306}\\
-\noalign{{\color[HTML]{1F1F1F}\hrule height 1pt}}
-{\bfseries \textbf{Component}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.14236\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Models}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.14038\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Key Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.18304\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Advantages}}} & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.20238\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Disadvantages}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.19048\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Suitability to System}}} \\
-\noalign{{\color[HTML]{1F1F1F}\hrule height 1pt}}
-\endfirsthead
-\noalign{{\color[HTML]{1F1F1F}\hrule height 1pt}}
-{\bfseries \textbf{Component}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.14236\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Models}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.14038\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Key Features}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.18304\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Advantages}}} & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.20238\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Disadvantages}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.19048\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{1F1F1F}{\vrule width 1pt}}}{{\bfseries \textbf{Suitability to System}}} \\
-\noalign{{\color[HTML]{1F1F1F}\hrule height 1pt}}
-\endhead
-Microcontroller \& Microprocessor & Raspberry Pi Zero W 2 & 1GHz Quad, 512MB RAM & Medium performance & High power, complex setup & Moderately suitable \\
-\cline{2-2}\cline{3-6}
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\setstretch{1}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Complete Comparison Table of Hardware Requirements}\label{tab:complete-comparison-table-of-hardware-requiremen-306}
+\centering
+\fontsize{10.5}{12.2}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Component} & \textbf{Models} & \textbf{Key Features} & \textbf{Advantages} & \textbf{Disadvantages} & \textbf{Suitability to System} \\
+\midrule
+Micro\-controller \& Micro\-processor & Raspberry Pi Zero W 2 & 1GHz Quad, 512MB RAM & Medium performance & High power, complex setup & Moderately suitable \\
+\addlinespace[3pt]
  & ESP32 & Dual-core, 240 MHz, wireless, 4MB-16MB External SPI Flash Memory & Good for sensors, moderate processing & Limited for image processing & Partially suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
  & ESP32-CAM & Built-in camera, Wi-Fi, MicroSD Compatible & Compact, cost-effective & Limited RAM and performance & Limited multimodal use \\
-\cline{2-2}\cline{3-6}
- & \textbf{ESP32-\allowbreak{}S3-CAM} & AI instructions, camera support, MicroSD Compatible,\par 8MB-32MB External SPI Flash Memory & Balanced performance for ML + DSP & Still\par resource-constrained & Highly suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
+ & \textbf{ESP32-\allowbreak{}S3-CAM} & AI instructions, camera support, MicroSD Compatible, 8MB-32MB External SPI Flash Memory & Balanced performance for ML + DSP & Still resource-constrained & Highly suitable \\
+\addlinespace[3pt]
  & Raspberry Pi 4 & Quad-core, up to 8GB RAM & High performance, full ML support & High power, complex setup & Highly suitable \\
-\cline{1-2}\cline{3-6}
+\midrule
 Microphone & MAX9814 Electret Microphone Amplifier & Analog with auto gain & Stabilizes signal amplitude & May distort amplitude features & Moderately suitable \\
-\cline{2-2}\cline{3-6}
- & \textbf{INMP441 MEMS}\par \textbf{Microphone} & Digital I2S output & Low noise, compact & Requires digital interface & Highly suitable \\
-\cline{2-2}\cline{3-6}
- & SPH0645LM4H\par MEMS Microphone & Digital MEMS, I2S & Stable frequency response & Slightly higher cost & Highly suitable \\
-\cline{1-2}\cline{3-6}
+\addlinespace[3pt]
+ & \textbf{INMP441 MEMS} \textbf{Microphone} & Digital I2S output & Low noise, compact & Requires digital interface & Highly suitable \\
+\addlinespace[3pt]
+ & SPH0645LM4H MEMS Microphone & Digital MEMS, I2S & Stable frequency response & Slightly higher cost & Highly suitable \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
+\newpage
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\centering
+\fontsize{10.5}{12.2}\selectfont
+\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Component} & \textbf{Models} & \textbf{Key Features} & \textbf{Advantages} & \textbf{Disadvantages} & \textbf{Suitability to System} \\
+\midrule
 Camera & OV7670 Camera Module & Low resolution & Used for basic projects & High processing load, runs hot & Slightly suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
  & OV2640 Camera Module & High resolution, 2MP & Lower processing demand & Moderate cost & Suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
  & \textbf{OV5640} \textbf{Camera} & High resolution, 5MP & Better color acquisition & Runs Hot & Highly Suitable \\
-\cline{1-2}\cline{3-6}
-LCD Display & 16X2 LCD with I2C\par Module & Character display & Low power, simple & Limited visuals & Suitable \\
-\cline{2-2}\cline{3-6}
+\midrule
+LCD Display & 16X2 LCD with I2C Module & Character display & Low power, simple & Limited visuals & Suitable \\
+\addlinespace[3pt]
  & \textbf{OLED/\allowbreak{}IPS Display} & High contrast & Clear output, low power & Smaller size & Highly suitable \\
-\cline{1-2}\cline{3-6}
-Power Supply & \textbf{Li-ion Battery 18650}\par \textbf{3.6V 2200mah} & Rechargeable & Portable & Requires protection circuit & Suitable \\
-\cline{2-2}\cline{3-6}
+\midrule
+Power Supply & \textbf{Li-ion Battery 18650} \textbf{3.6V 2200mah} & Rechargeable & Portable & Requires protection circuit & Suitable \\
+\addlinespace[3pt]
  & Li-Po Battery & Lightweight & High energy density & Sensitive to overcharge & Suitable \\
-\cline{1-2}\cline{3-6}
-Pulse Thumper & \textbf{Push-Pull Solenoid} & Electromagnetic & Fast, controllable & High power\par consumption & Suitable \\
-\cline{2-2}\cline{3-6}
+\midrule
+Pulse Thumper & \textbf{Push-Pull Solenoid} & Electromagnetic & Fast, controllable & High power consumption & Suitable \\
+\addlinespace[3pt]
  & Servo-based Tapper & Controlled motion & Adjustable force & Slower response & Moderately suitable \\
-\cline{2-2}\cline{3-6}
+\addlinespace[3pt]
  & Motor-driven Mechanism & Rotational impact & Continuous operation & Less precise & Less suitable \\
-\cline{1-2}\cline{3-6}
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}\par
 \end{landscape}
+\restoregeometry
+\endgroup
 
 
 \subsubsection{Justification of Selected Hardware Components}
@@ -391,7 +413,7 @@ The ESP32-S3-N16R8 also satisfies the deterministic timing, multimodal interfaci
 
 The OV5640 camera module is selected for image acquisition due to its high-resolution imaging capability and onboard image signal processing (ISP). Compared to lower-resolution alternatives such as the OV7670 and OV2640, the OV5640 provides improved detail through its 5-megapixel resolution, enabling more accurate extraction of visual features such as color variation and surface texture associated with ripeness. The module’s built-in JPEG compression reduces memory and bandwidth requirements, while ISP functions such as auto-exposure and auto white balance partially offload low-level image processing from the microcontroller. However, consistent with its documented characteristics, the OV5640 still imposes moderate processing and integration requirements, including driver configuration and memory management. Despite its relatively higher power consumption, its superior image quality and processing support justify its selection for CNN-based classification tasks.
 
-The INMP441 MEMS  is chosen to support acoustic analysis due to its digital I2S output and stable signal characteristics. Unlike analog microphones that rely on analog-to-digital conversion and may introduce noise or distortion, the INMP441 directly outputs 24-bit PCM digital audio, ensuring higher signal integrity. This allows the system to capture subtle variations in resonance and damping properties produced during the thumping process. Additionally, the absence of automatic gain control (AGC) preserves the consistency of amplitude-related features, which is critical for machine learning-based classification. Although its frequency response is limited to approximately 60 Hz to 15 kHz, this range remains sufficient to capture the dominant acoustic signatures relevant to watermelon ripeness detection.
+The INMP441 MEMS microphone is chosen to support acoustic analysis due to its digital I2S output and stable signal characteristics. Unlike analog microphones that rely on analog-to-digital conversion and may introduce noise or distortion, the INMP441 directly outputs 24-bit PCM digital audio, ensuring higher signal integrity. This allows the system to capture subtle variations in resonance and damping properties produced during the thumping process. Additionally, the absence of automatic gain control (AGC) preserves the consistency of amplitude-related features, which is critical for machine learning-based classification. Although its frequency response is limited to approximately 60 Hz to 15 kHz, this range remains sufficient to capture the dominant acoustic signatures relevant to watermelon ripeness detection.
 
 A 6V push-pull solenoid will be employed to generate controlled acoustic excitation. This actuator provides direct linear motion, producing consistent and repeatable impacts on the watermelon surface. Such repeatability is essential to ensure that variations in recorded acoustic signals are attributable to differences in fruit properties rather than inconsistencies in the excitation mechanism. The solenoid’s simple ON/OFF control also facilitates precise timing synchronization with the microphone using minimal control logic. While the device exhibits moderate durability and relatively higher power consumption compared to alternatives such as servo-based or motor-driven mechanisms, it remains more suitable for this application due to its simplicity, strong impulse force, and high repeatability under intermittent operation conditions.
 
@@ -412,36 +434,38 @@ The proposed watermelon ripeness detection system integrates multiple hardware c
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.47000\linewidth-2\tabcolsep-1pt\relax}|}
+\Needspace{195pt}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.13000\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.47000\linewidth-2\tabcolsep-1pt\relax}}
 \caption{Table for Hardware Components and Their Functions}\label{tab:table-for-hardware-components-and-their-function-352}\\
-\hline
+\noalign{\hrule height 1.5pt}
 {\bfseries Component} & {\bfseries Ave. Weight} & {\bfseries Image} & {\bfseries Function} \\
-\hline
+\noalign{\hrule height 1pt}
 \endfirsthead
-\hline
+\noalign{\hrule height 1.5pt}
 {\bfseries Component} & {\bfseries Ave. Weight} & {\bfseries Image} & {\bfseries Function} \\
-\hline
+\noalign{\hrule height 1pt}
 \endhead
-ESP32-S3 WROOM CAM N16R8 & \textasciitilde{}12.30g & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}|}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-37.png}}} & Main microcontroller that handles data processing, sensor interfacing, and on-device neural network and machine learning inference for both image and acoustic analysis. \\
-\hline
+\noalign{\hrule height 1.5pt}
+\endfoot
+ESP32-S3 WROOM CAM N16R8 & \textasciitilde{}12.30g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-37.png}}} & Main microcontroller that handles data processing, sensor interfacing, and on-device neural network and machine learning inference for both image and acoustic analysis. \\
+\noalign{\vskip 2pt}
 OV5640 Camera & \textasciitilde{}5g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-38.png}} & Captures images of the watermelon for visual feature extraction and CNN-based classification. \\
-\hline
+\noalign{\vskip 2pt}
 INMP441 MEMS Microphone & \textasciitilde{}2g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-39.png}} & Records the acoustic response of the watermelon using digital I2S output for accurate signal acquisition and processing \\
-\hline
+\noalign{\vskip 2pt}
 ST7789 TFT IPS Display 240*240 & \textasciitilde{}5.5g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-40.png}} & Displays the camera output, final ripeness classification, and system status to the user in a simple, readable format. \\
-\hline
+\noalign{\vskip 2pt}
 18650 3.6v Battery & \textasciitilde{}49g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-41.png}} & Provides portable power supply for the entire system, enabling standalone field operation. \\
-\hline
+\noalign{\vskip 2pt}
 6V Push-Pull Solenoid & \textasciitilde{}60g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-42.png}} & Generates a mechanical “thump” to produce consistent acoustic signals from the watermelon. \\
-\hline
+\noalign{\vskip 2pt}
 5V Buck Converter & \textasciitilde{}2g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-43.png}} & Steps down and produces stable voltage from the battery to safe operating levels for the microcontroller and peripherals. \\
-\hline
-Single Channel Relay Module & \textasciitilde{}26g & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}|}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-44.png}}} & Acts as a switch to safely control the high-current solenoid using low-power signals from the microcontroller. \\
-\hline
-2S Battery Management System (BMS) & \textasciitilde{}3g & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}|}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-45.png}}} & Protects the rechargeable battery from overcharge, over-discharge, overcurrent, and short circuit protection, ensuring safe and stable battery operation. \\
-\hline
+\noalign{\vskip 2pt}
+Single Channel Relay Module & \textasciitilde{}26g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-44.png}}} & Acts as a switch to safely control the high-current solenoid using low-power signals from the microcontroller. \\
+\noalign{\vskip 2pt}
+2S Battery Management System (BMS) & \textasciitilde{}3g & \multicolumn{1}{>{\centering\arraybackslash}m{\dimexpr 0.20000\linewidth-2\tabcolsep-1pt\relax}}{\includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-45.png}}} & Protects the rechargeable battery from overcharge, over-discharge, overcurrent, and short circuit protection, ensuring safe and stable battery operation. \\
+\noalign{\vskip 2pt}
 2S Charger & \textasciitilde{}5g & \includegraphics[width=.94\linewidth,height=.12\textheight,keepaspectratio]{\detokenize{figures/hardware-component-46.png}} & Responsible for charging the two 18650 batteries. \\
-\hline
 \end{longtable}
 \endgroup
 
@@ -451,39 +475,37 @@ Single Channel Relay Module & \textasciitilde{}26g & \multicolumn{1}{>{\centerin
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.47090\linewidth-2\tabcolsep-2pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.13933\linewidth-2\tabcolsep-1pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.38977\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Table for Hardware Costs}\label{tab:table-for-hardware-costs-360}\\
-\hline
+\begin{wholethesistable}
+\caption{Table for Hardware Costs}\label{tab:table-for-hardware-costs-360}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.47090\linewidth-2\tabcolsep-2pt\relax}>{\centering\arraybackslash}p{\dimexpr 0.13933\linewidth-2\tabcolsep-1pt\relax}>{\centering\arraybackslash}p{\dimexpr 0.38977\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Component}} & {\bfseries \textbf{Qty.}} & {\bfseries \textbf{Cost Range}} \\
-\hline
-\endfirsthead
-\hline
-{\bfseries \textbf{Component}} & {\bfseries \textbf{Qty.}} & {\bfseries \textbf{Cost Range}} \\
-\hline
-\endhead
+\noalign{\hrule height 1pt}
 ESP32-S3 WROOM CAM N16R8 & 1 & \textasciitilde{}\pesos{}350 \\
-\hline
+\noalign{\vskip .9pt}
 OV5640 Camera & 1 & \textasciitilde{}\pesos{}300 \\
-\hline
+\noalign{\vskip .9pt}
 INMP441 MEMS Microphone & 1 & \textasciitilde{}\pesos{}80 \\
-\hline
+\noalign{\vskip .9pt}
 ST7789 IPS Display 240*240 & 1 & \textasciitilde{}\pesos{}135 \\
-\hline
+\noalign{\vskip .9pt}
 18650 3.6v Battery & 2 & \textasciitilde{}\pesos{}180 \\
-\hline
+\noalign{\vskip .9pt}
 6V Push-Pull Solenoid & 1 & \textasciitilde{}\pesos{}215 \\
-\hline
+\noalign{\vskip .9pt}
 Buck Converter & 1 & \textasciitilde{}\pesos{}90 \\
-\hline
+\noalign{\vskip .9pt}
 Relay Module & 1 & \textasciitilde{}\pesos{}45 \\
-\hline
+\noalign{\vskip .9pt}
 2S Battery Management System (BMS) & 1 & \textasciitilde{}\pesos{}45 \\
-\hline
+\noalign{\vskip .9pt}
 2S Charger & 1 & \textasciitilde{}\pesos{}50 \\
-\hline
-\multicolumn{1}{|>{\centering\arraybackslash}p{\dimexpr 0.47090\linewidth-2\tabcolsep-2pt\relax}|}{Total} & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.13933\linewidth-2\tabcolsep-1pt\relax}|}{} & \textasciitilde{}\pesos{}1,490 \\
-\hline
-\end{longtable}
+\noalign{\vskip .9pt}
+\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.47090\linewidth-2\tabcolsep-2pt\relax}}{Total} & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.13933\linewidth-2\tabcolsep-1pt\relax}}{} & \textasciitilde{}\pesos{}1,490 \\
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \subsection{Software Requirements}
@@ -494,7 +516,7 @@ Relay Module & 1 & \textasciitilde{}\pesos{}45 \\
 
 \item \textbf{Signal Processing.} The signal processing component extracted acoustic features from the recorded thump signal to identify patterns that correlate with watermelon ripeness. Each recording was first segmented to isolate the thump response, then transformed from the time domain into the frequency domain using the Fast Fourier Transform (FFT). The resulting spectrum was mapped onto the Mel scale, log-compressed, and passed through a Discrete Cosine Transform (DCT) to produce Mel-Frequency Cepstral Coefficients (MFCCs), which, together with spectral and time-domain features, formed the feature set for audio classification. Frequency-domain and cepstral analysis techniques are commonly used for feature extraction in audio-based classification tasks (\hyperlink{cite.zhang2023}{Zhang \& Li, 2023}). Feature extraction was prototyped in Python using the librosa library, which was used to process the full dataset and generate the features for model training. For on-device processing, the same pipeline was reimplemented in C++ on the ESP32-S3. The Mel filterbank, DCT basis, and feature scaling parameters were precomputed in Python and exported as header files. The exported DCT basis was checked against librosa’s implementation and agreed to within about 10\textsuperscript{-}\textsuperscript{6}, and the exported Decision Tree produced the same predictions as the Python model on all 99 test recordings when run on a computer.
 
-\item \textbf{Deep Learning.} The image processing component analyzed captured watermelon rind images, which served as inputs to a deep learning–based classification model. The implementation of such models requires careful consideration of resource constraints, including memory usage, computational complexity, and accuracy, which can significantly influence system performance and feasibility (\hyperlink{cite.biglari2023}{Biglari \& Tang, 2023}; \hyperlink{cite.zhang2023}{Zhang \& Li, 2023}). Consequently, multiple deep learning architectures were evaluated and tested to ensure that the selected model maintained acceptable classification performance while remaining computationally efficient. Without this evaluation, there would be a risk of selecting a model that operates inefficiently or fails to meet practical implementation requirements.
+\item \textbf{Deep Learning.} The image processing component analyzed captured watermelon rind images, which served as inputs to a deep learning-based classification model. The implementation of such models requires careful consideration of resource constraints, including memory usage, computational complexity, and accuracy, which can significantly influence system performance and feasibility (\hyperlink{cite.biglari2023}{Biglari \& Tang, 2023}; \hyperlink{cite.zhang2023}{Zhang \& Li, 2023}). Consequently, multiple deep learning architectures were evaluated and tested to ensure that the selected model maintained acceptable classification performance while remaining computationally efficient. Without this evaluation, there would be a risk of selecting a model that operates inefficiently or fails to meet practical implementation requirements.
 
 \item \textbf{Acoustic Classification.} The ripeness of the watermelon was determined from the acoustic pipeline using a trained machine learning classifier, which classified the 31 standardized acoustic features of each thump as ripe or unripe. The selected Decision Tree was converted into C code and deployed directly on the microcontroller, allowing it to run without requiring a separate inference framework. For result fusion, the outputs of the acoustic classifier and the deep learning–based image classifier were cross-validated through log-likelihood ratio fusion, in which each prediction is weighted according to the reliability of its classifier, producing a final classification of ripe or unripe, or an inconclusive result when the two classifiers disagree without a clear decision.
 
@@ -520,37 +542,35 @@ The functional requirements define the specific operations and capabilities that
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.12153\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.87847\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Functional Requirements}\label{tab:functional-requirements-376}\\
-\hline
+\begin{wholethesistable}
+\caption{Functional Requirements}\label{tab:functional-requirements-376}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.12153\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.87847\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{No.}} & {\bfseries \textbf{Functional Requirement}} \\
-\hline
-\endfirsthead
-\hline
-{\bfseries \textbf{No.}} & {\bfseries \textbf{Functional Requirement}} \\
-\hline
-\endhead
+\noalign{\hrule height 1pt}
 1 & The system shall capture the image of a watermelon’s rind using an onboard camera module. \\
-\hline
+\noalign{\vskip .9pt}
 2 & The system shall generate an acoustic response of a watermelon using a custom pulse thumper. \\
-\hline
+\noalign{\vskip .9pt}
 3 & The system shall record the acoustic response generated by the pulse thumper using an integrated microphone. \\
-\hline
+\noalign{\vskip .9pt}
 4 & The system shall extract the features of the watermelon rind color using image pre-processing. \\
-\hline
+\noalign{\vskip .9pt}
 5 & The system shall extract the features of the watermelon acoustic response using digital signal processing. \\
-\hline
+\noalign{\vskip .9pt}
 6 & The system shall classify the watermelon as ripe or unripe based on the extracted watermelon rind image features. \\
-\hline
+\noalign{\vskip .9pt}
 7 & The system shall classify the watermelon as ripe or unripe based on the extracted watermelon acoustic response features. \\
-\hline
+\noalign{\vskip .9pt}
 8 & The system shall cross-verify the acoustic response classification with the rind image classification to produce a final ripeness classification. \\
-\hline
+\noalign{\vskip .9pt}
 9 & The system shall display the final ripeness classification result to the user through an output interface. \\
-\hline
+\noalign{\vskip .9pt}
 10 & The system shall operate as a standalone embedded device without requiring an external internet connection or paired computing device during field use. \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \subsubsection{Non-functional Requirements}
@@ -563,40 +583,38 @@ The non-functional requirements define the quality attributes and constraints th
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.18403\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.81597\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Non-functional Requirements}\label{tab:non-functional-requirements-384}\\
-\hline
+\begin{wholethesistable}
+\caption{Non-functional Requirements}\label{tab:non-functional-requirements-384}
+\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.18403\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.81597\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
 {\bfseries \textbf{Category}} & {\bfseries \textbf{Requirement}} \\
-\hline
-\endfirsthead
-\hline
-{\bfseries \textbf{Category}} & {\bfseries \textbf{Requirement}} \\
-\hline
-\endhead
+\noalign{\hrule height 1pt}
 Performance & The system shall successfully provide a final classification.\par The system shall complete acoustic capture with minimal delay after thumper activation.\par The system shall perform all processing and ML inference on-device without external connectivity. \\
-\hline
+\noalign{\vskip .9pt}
 Accuracy & The system shall maintain reliable classification accuracy against destructive ground-truth validation. \\
-\hline
+\noalign{\vskip .9pt}
 Portability & The system shall be hand-operable, lightweight, and suitable for field use. \\
-\hline
+\noalign{\vskip .9pt}
 Usability & The system shall provide clear and readable results under typical outdoor conditions.\par The system shall deliver the minimum force required to avoid fruit damage. \\
-\hline
+\noalign{\vskip .9pt}
 Reliability & The system shall operate consistently and achieve repeatable results for consecutive tests on the same fruit. \\
-\hline
+\noalign{\vskip .9pt}
 Scalability & The system shall allow future firmware updates for new ML models without hardware modifications. \\
-\hline
+\noalign{\vskip .9pt}
 Robustness & The system shall tolerate variations in outdoor ambient noise.\par The system shall maintain consistent color classification under varying outdoor illumination. \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \section{System Design and Development}
 
 This section outlines the design and development process of the system, focusing on both hardware and software components. It presents the detailed architecture of the system, beginning with the hardware development, which includes the hardware architecture, circuit diagrams, and hardware design models. The software development section follows, describing the software architecture, including various diagrams that represent the system's functionality and user interactions. Together, these elements provide a comprehensive view of how the system is structured and functions, ensuring all components work cohesively to meet the project’s objectives.
 
-\subsection{Hardware Development}
+\subsection{Hardware Development}\label{sec:hardware-development}
 
-This subsection details the design and development of the hardware components required for the system. It covers the system architecture, circuit diagrams, and hardware design, providing an overview of how each element contributes to the overall functionality. The development process includes both schematic and pictorial representations of the circuit, as well as 3D and 2D models of the hardware, offering a clear view of the system's physical layout and design specifications.
+This section details the design and development of the hardware components required for the system. It covers the system architecture, circuit diagrams, and hardware design, providing an overview of how each element contributes to the overall functionality. The development process includes both schematic and pictorial representations of the circuit, as well as 3D and 2D models of the hardware, offering a clear view of the system's physical layout and design specifications.
 
 \subsubsection{Hardware Architecture}
 
@@ -624,7 +642,7 @@ This section presents a detailed view for the connections of the system. Schemat
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/schematic-diagram-48.png}}
 \end{figure}
 
-The schematic diagram shown in Figure~\ref{fig:schematic-diagram-400} illustrates the detailed connections of the system using the selected components chosen during hardware requirements. At the center of the system is the ESP32-S3 N16N8 WROOM1 CAM microcontroller, which serves as the brain or the hub for processing both audio and image analysis. Key components include the INMP441 microphone, OV5640 camera, solenoid, and ST7789 TFT IPS display.
+The schematic diagram shown in Figure~\ref{fig:schematic-diagram-400} illustrates the detailed connections of the system using the selected components chosen during hardware requirements analysis. At the center of the system is the ESP32-S3 N16N8 WROOM1 CAM microcontroller, which serves as the brain or the hub for processing both audio and image analysis. Key components include the INMP441 microphone, OV5640 camera, solenoid, and ST7789 TFT IPS display.
 
 Based on the datasheet of the ESP32-S3-WROOM CAM, the built-in camera port shares the same connections as the left GPIO pins of the ESP32-S3 board except GPIO 14, which the OV5640 camera will use. GPIO pins 15, 16, 17, 18, 8, 19, 20, and 3 of the MCU is the 8-bit parallel bus, which are grouped to allow the ESP32-S3's LCD-CAM peripheral to "read" the state of all 8 pins at once in a single clock cycle. Pin 46 (PCLK) of the MCU tells the ESP32 when a new pixel of data is ready, pin 6 (XCLK) provides a high-frequency (usually 20MHz or 24MHz) clock to "drive" the camera's internal brain, pins 7 \& 15 (HSYNC/VSYNC) signal the end of a line (Horizontal) and the end of a frame (Vertical). They are essential for the ESP32 to "reconstruct" the image in memory, and pin 45 (PWDN) is used to put the camera to sleep. The microcontroller is powered by two rechargeable 18650 batteries through a stable 5V step down buck converter with its output pins connected to the 5V and GND pins of the ESP32-S3. The batteries are connected to a BMS module for protection and a 2S charger with a USB Type-C port for charging. Two kinds of switches are connected to the microcontroller, one connected to the 5V rail to turn the system on and off, and a pushbutton connected to GPIO45 to trigger the camera then both the solenoid and microphone.
 
@@ -641,38 +659,35 @@ The push-pull solenoid, which is responsible for thumping the watermelon, is con
   \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/pictorial-diagram-51.png}}
 \end{figure}
 
-Figure~\ref{fig:pictorial-diagram-408} illustrates the physical connections of the system in a realistic way, using the chosen components during hardware requirements. At the center of the system is the ESP32-S3 N16N8 CAM microcontroller, which serves as the brain or the hub for processing both audio and image analysis. Key components include the INMP441 microphone, OV5640 camera, ST7789 TFT IPS display, two 18650 batteries connected in a series, and a push-pull solenoid. Other components include a buck converter to bring down the total voltage of the battery to a stable 5V which the microcontroller needs, a relay to control the solenoid, and a flyback diode to protect the microcontroller from the EMF produced by the push-pull solenoid when it operates.
+Figure~\ref{fig:pictorial-diagram-408} illustrates the physical connections of the system in a realistic way, using the chosen components during hardware requirements. At the center of the system is the ESP32-S3 N16N8 CAM microcontroller, which serves as the brain or the hub for processing both audio and image analysis. Key components include the INMP441 microphone, OV5640 camera, ST7789 TFT IPS display, two 18650 batteries connected in series, and a push-pull solenoid. Other components include a buck converter to bring down the total voltage of the battery to a stable 5V which the microcontroller needs, a relay module to control the solenoid, and a flyback diode to protect the microcontroller from the EMF produced by the push-pull solenoid when it operates.
 
 \subsubsection{Power Management and Consumption Analysis}
 
 Tables~\ref{tab:battery-configuration-414} through~\ref{tab:estimated-time-for-full-battery-charge-426} present the power profile of the portable watermelon ripeness evaluation system, outlining the battery configuration selected to sustain all active components throughout continuous field operation. It details the operating voltage and current draw of each hardware component according to their datasheets, taking into account the peak computational demands placed on the microcontroller while running machine learning inference models alongside camera acquisition and peripheral control. A converter efficiency factor is also applied to reflect real-world power losses between the battery and the components, ensuring that the figures presented are grounded in practical operating conditions rather than ideal assumptions.
 
-\FloatBarrier
-\begingroup
-\small
+\par\addvspace{7pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}
+\captionsetup{type=table,font={normalsize,stretch=1},skip=5pt}
+\caption{Battery configuration}\label{tab:battery-configuration-414}
+\footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Battery configuration}\label{tab:battery-configuration-414}\\
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{BATTERY}}} \\
-\hline
-\endfirsthead
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{BATTERY}}} \\
-\hline
-\endhead
+\setlength{\arrayrulewidth}{.6pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{BATTERY}}} \\
+\noalign{\hrule height 1pt}
+
 Configuration & 2\ensuremath{\times} Li-ion 18650 in series \\
-\hline
+\noalign{\vskip .9pt}
 Voltage (nominal) & 7.2 V (3.6V \ensuremath{\times} 2) 8.4 V (Max charge) \\
-\hline
+\noalign{\vskip .9pt}
 Capacity & 2200 mAh \\
-\hline
+\noalign{\vskip .9pt}
 Total usable energy & 12.72 Wh (85\% DoD) \\
-\hline
-\end{longtable}
-\endgroup
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{minipage}\par
 
 \FloatBarrier
 \begingroup
@@ -680,29 +695,27 @@ Total usable energy & 12.72 Wh (85\% DoD) \\
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Total system power draw}\label{tab:total-system-power-draw-418}\\
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{SYSTEM POWER DRAW}}} \\
-\hline
-\endfirsthead
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{SYSTEM POWER DRAW}}} \\
-\hline
-\endhead
+\begin{wholethesistable}
+\caption{Total system power draw}\label{tab:total-system-power-draw-418}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{SYSTEM POWER DRAW}}} \\
+\noalign{\hrule height 1pt}
 ESP32-S3 (dual TinyML peak) & 0.792 W — 240 mA @ 3.3V \\
-\hline
+\noalign{\vskip .9pt}
 OV5640 Camera & 0.392 W — 140 mA @ 2.8V \\
-\hline
+\noalign{\vskip .9pt}
 IPS Display & 0.297 W — 90 mA @ 3.3V \\
-\hline
+\noalign{\vskip .9pt}
 INMP441 Mic & 0.005 W — 1.4 mA @ 3.3V \\
-\hline
+\noalign{\vskip .9pt}
 Solenoid (avg over 20s session, per 100ms pulse) & 0.060 W — 12 W peak (2 A peak) @ 6V \\
-\hline
+\noalign{\vskip .9pt}
 Total from battery & 1.546 W — 215 mA @ 7.2V \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \FloatBarrier
@@ -711,24 +724,24 @@ Total from battery & 1.546 W — 215 mA @ 7.2V \\
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Estimated total system runtime on battery}\label{tab:estimated-total-system-runtime-on-battery-422}\\
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{RUNTIME}}} \\
-\hline
-\endfirsthead
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{RUNTIME}}} \\
-\hline
-\endhead
+\begin{wholethesistable}
+\caption{Theoretical Power-Budget Estimate (Datasheet-Based, Not Field-Tested)}\label{tab:estimated-total-system-runtime-on-battery-422}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{RUNTIME}}} \\
+\noalign{\hrule height 1pt}
 Continuous runtime & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{8.2 hours}} \\
-\hline
+\noalign{\vskip .9pt}
 Session pace & \textbf{\textit{20 seconds /\allowbreak{} melon}} \\
-\hline
+\noalign{\vskip .9pt}
 Watermelons per charge & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{1,476 melons}} \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
+
+\textit{Note.} These values are analytical design estimates calculated from component datasheet ratings (1.546 W nominal draw) and an assumed 20 s per assessment cycle, rather than measured field performance. Because the field prototype was operated from an external power bank rather than the dual-18650 pack, actual runtime and assessments per charge were not verified during deployment. Field-validated cycle timing and operational volume are reported in Chapter 4 (Section~\ref{sec:runtime}).
 
 \FloatBarrier
 \begingroup
@@ -736,72 +749,73 @@ Watermelons per charge & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{1,47
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}|}
-\caption{Estimated time for full battery charge}\label{tab:estimated-time-for-full-battery-charge-426}\\
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{CHARGING}}} \\
-\hline
-\endfirsthead
-\hline
-\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}|}{{\bfseries \textbf{CHARGING}}} \\
-\hline
-\endhead
+\begin{wholethesistable}
+\caption{Estimated time for full battery charge}\label{tab:estimated-time-for-full-battery-charge-426}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50000\linewidth-2\tabcolsep-1pt\relax}}
+\noalign{\hrule height 1.5pt}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr 1.00000\linewidth-2\tabcolsep-2pt\relax}}{{\bfseries \textbf{CHARGING}}} \\
+\noalign{\hrule height 1pt}
 Module & TP5100 @ 2A (2S Li-ion) \\
-\hline
+\noalign{\vskip .9pt}
 Input required & 9V – 12V \\
-\hline
+\noalign{\vskip .9pt}
 Full recharge time & \textbf{\textit{\textasciitilde{}}}\textbf{\textit{1.1 – 1.3 hours}} \\
-\hline
-\end{longtable}
+\noalign{\hrule height 1.5pt}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 \subsubsection{Hardware Design}
 
-This subsection describes the physical structure of the proposed system used for watermelon ripeness analysis. The design includes a three-dimensional (3D) model to visualize the overall structure and a two-dimensional (2D) model that presents the dimensional layout and component placement.
+This subsection describes the physical structure of the system used for watermelon ripeness analysis. The design includes a three-dimensional (3D) model to visualize the overall structure and a two-dimensional (2D) model that presents the dimensional layout and component placement. The dimensions of the system can be found in Appendix~\ref{app:section-A}.
 
 \subsubsection*{3D Model}
 
 This section shows the arrangement of major components such as the camera module, microphone sensor, tapping mechanism, and LCD display. The model provides a clear visualization of how the components are integrated within the enclosure.
 
 \begin{figure}[htbp]
-  \caption{3D Model of the proposed watermelon analysis device.}
+  \caption{3D Model of the watermelon analysis device.}
   \label{fig:3d-model-of-the-proposed-watermelon-analysis-dev-436}
   \centering
-  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/3d-model-of-the-proposed-watermelon-analysis-device-51.png}}
+  \includegraphics[width=1.000\linewidth,height=.31\textheight,keepaspectratio]{\detokenize{figures/3d-model-of-the-proposed-watermelon-analysis-device-51.png}}
 \end{figure}
 
 The design ensures proper positioning of the imaging and acoustic sensing components to enable consistent data acquisition during the ripeness detection process.
 
+\Needspace{165pt}
 \subsubsection*{2D Model}
 
-The two-dimensional (2D) model of the proposed device. This section includes multiple orthographic views, such as the top, side, front, and back views, to illustrate the structural layout of the hardware system. These views provide a clearer representation of the device’s dimensions, component placement, and overall configuration.
+The two-dimensional (2D) model of the device. This section includes multiple orthographic views, such as the top, side, front, and back views, to illustrate the structural layout of the hardware system. These views provide a clearer representation of the device’s dimensions, component placement, and overall configuration.
 
+\Needspace{540pt}
 \begin{figure}[htbp]
-  \caption{Front view of the proposed watermelon analysis device.}
+  \caption{Front view of the watermelon analysis device.}
   \label{fig:front-view-of-the-proposed-watermelon-analysis-d-441}
   \centering
-  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/front-view-of-the-proposed-watermelon-analysis-device-54.png}}
+  \includegraphics[width=1.000\linewidth,height=.33\textheight,keepaspectratio]{\detokenize{figures/front-view-of-the-proposed-watermelon-analysis-device-54.png}}
 \end{figure}
 
 \begin{figure}[htbp]
-  \caption{Top view of the proposed watermelon analysis device.}
+  \caption{Top view of the watermelon analysis device.}
   \label{fig:top-view-of-the-proposed-watermelon-analysis-dev-443}
   \centering
-  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/top-view-of-the-proposed-watermelon-analysis-device-55.png}}
+  \includegraphics[width=1.000\linewidth,height=.33\textheight,keepaspectratio]{\detokenize{figures/top-view-of-the-proposed-watermelon-analysis-device-55.png}}
 \end{figure}
 
+\Needspace{540pt}
 \begin{figure}[htbp]
-  \caption{Rear view of the proposed watermelon analysis device.}
+  \caption{Rear view of the watermelon analysis device.}
   \label{fig:rear-view-of-the-proposed-watermelon-analysis-de-445}
   \centering
-  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/rear-view-of-the-proposed-watermelon-analysis-device-56.png}}
+  \includegraphics[width=1.000\linewidth,height=.33\textheight,keepaspectratio]{\detokenize{figures/rear-view-of-the-proposed-watermelon-analysis-device-56.png}}
 \end{figure}
 
 \begin{figure}[htbp]
-  \caption{Side view of the proposed watermelon analysis device.}
+  \caption{Side view of the watermelon analysis device.}
   \label{fig:side-view-of-the-proposed-watermelon-analysis-de-447}
   \centering
-  \includegraphics[width=1.000\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/side-view-of-the-proposed-watermelon-analysis-device-57.png}}
+  \includegraphics[width=1.000\linewidth,height=.33\textheight,keepaspectratio]{\detokenize{figures/side-view-of-the-proposed-watermelon-analysis-device-57.png}}
 \end{figure}
 
 \subsection{Software Development}
@@ -809,6 +823,8 @@ The two-dimensional (2D) model of the proposed device. This section includes mul
 This section presents the software development aspect of the system, covering the architectural design and algorithmic foundations that govern its operation. The software architecture is described through a series of diagrams that illustrate the system's structure, data flow, and behavioral logic, followed by a discussion of the algorithm underlying the ripeness detection and classification process.
 
 \subsubsection{Software Architecture}
+
+This section describes how the device software processes the rind image and tap sound and combines their predictions to assess watermelon ripeness.
 
 \paragraph{Context Level Diagram}
 
@@ -867,17 +883,15 @@ Finally, the system displays the result, ending the process. The diagram illustr
 \end{figure}
 
 \FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\par\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-01 \\
+\textbf{Use Case ID:} & \textbf{UC-01} \\
 \hline
-Use Case Name: & Capture Image \\
+\textbf{Use Case Name:} & \textbf{Capture Image} \\
 \hline
 Description: & The camera module captures an image of the watermelon rind for visual analysis. \\
 \hline
@@ -897,21 +911,18 @@ Main Flow: & The farmer presses the trigger and the microcontroller activates th
 \hline
 Alternative Flow: & The system loops back and attempts to capture again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-02 \\
+\textbf{Use Case ID:} & \textbf{UC-02} \\
 \hline
-Use Case Name: & Preprocess Image \\
+\textbf{Use Case Name:} & \textbf{Preprocess Image} \\
 \hline
 Description: & The system preprocesses the captured image to prepare it for classification. \\
 \hline
@@ -931,21 +942,18 @@ Main Flow: & The microcontroller receives the captured image.\par The system app
 \hline
 Alternative Flow: & The system loops back to capture the image again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-03 \\
+\textbf{Use Case ID:} & \textbf{UC-03} \\
 \hline
-Use Case Name: & Classify Image \\
+\textbf{Use Case Name:} & \textbf{Classify Image} \\
 \hline
 Description: & The system classifies the preprocessed image to determine its ripeness indicator. \\
 \hline
@@ -965,21 +973,18 @@ Main Flow: & The microcontroller feeds the preprocessed image into the trained c
 \hline
 Alternative Flow: & The system loops back to capture the image again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-04 \\
+\textbf{Use Case ID:} & \textbf{UC-04} \\
 \hline
-Use Case Name: & Image Classification Result \\
+\textbf{Use Case Name:} & \textbf{Image Classification Result} \\
 \hline
 Description: & The system outputs the result of the image classification as a ripeness indicator. \\
 \hline
@@ -999,21 +1004,18 @@ Main Flow: & The system outputs the image classification result.\par The local d
 \hline
 Alternative Flow: & The system loops back to classify the image again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-05 \\
+\textbf{Use Case ID:} & \textbf{UC-05} \\
 \hline
-Use Case Name: & Trigger Pulse Thumper \\
+\textbf{Use Case Name:} & \textbf{Trigger Pulse Thumper} \\
 \hline
 Description: & The microcontroller activates the pulse thumper to strike the watermelon and produce an acoustic signal. \\
 \hline
@@ -1033,21 +1035,18 @@ Main Flow: & The pulse thumper strikes the watermelon surface.\par The system pr
 \hline
 Alternative Flow: & The system does not proceed to record audio. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-06 \\
+\textbf{Use Case ID:} & \textbf{UC-06} \\
 \hline
-Use Case Name: & Record Audio \\
+\textbf{Use Case Name:} & \textbf{Record Audio} \\
 \hline
 Description: & The microphone captures the acoustic signal produced by the pulse thumper striking the watermelon. \\
 \hline
@@ -1067,21 +1066,18 @@ Main Flow: & The microcontroller activates the microphone.\par The microphone ca
 \hline
 Alternative Flow: & The system loops back and attempts to record again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-07 \\
+\textbf{Use Case ID:} & \textbf{UC-07} \\
 \hline
-Use Case Name: & Preprocess Audio \\
+\textbf{Use Case Name:} & \textbf{Preprocess Audio} \\
 \hline
 Description: & The system preprocesses the recorded audio to prepare it for classification. \\
 \hline
@@ -1101,21 +1097,18 @@ Main Flow: & The microcontroller receives the recorded audio signal.\par The sys
 \hline
 Alternative Flow: & The system loops back to record the audio again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-08 \\
+\textbf{Use Case ID:} & \textbf{UC-08} \\
 \hline
-Use Case Name: & Classify Audio \\
+\textbf{Use Case Name:} & \textbf{Classify Audio} \\
 \hline
 Description: & The system classifies the preprocessed audio to determine its ripeness indicator. \\
 \hline
@@ -1135,21 +1128,18 @@ Main Flow: & The microcontroller feeds the preprocessed audio into the trained m
 \hline
 Alternative Flow: & The system loops back to preprocess the audio again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-09 \\
+\textbf{Use Case ID:} & \textbf{UC-09} \\
 \hline
-Use Case Name: & Audio Classification Result \\
+\textbf{Use Case Name:} & \textbf{Audio Classification Result} \\
 \hline
 Description: & The system outputs the result of the audio classification as a ripeness indicator. \\
 \hline
@@ -1169,21 +1159,18 @@ Main Flow: & The system outputs the audio classification result.\par The local d
 \hline
 Alternative Flow: & The system loops back to record the audio again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-10 \\
+\textbf{Use Case ID:} & \textbf{UC-10} \\
 \hline
-Use Case Name: & Cross Validate Results \\
+\textbf{Use Case Name:} & \textbf{Cross Validate Results} \\
 \hline
 Description: & The system retrieves the image and audio classification results from the local database and cross-validates them through log-likelihood ratio fusion to determine the final result. \\
 \hline
@@ -1203,21 +1190,18 @@ Main Flow: & The microcontroller retrieves the image and audio classification re
 \hline
 Alternative Flow: & The system loops back to retrieve the classification results again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-11 \\
+\textbf{Use Case ID:} & \textbf{UC-11} \\
 \hline
-Use Case Name: & Store Ripeness Result \\
+\textbf{Use Case Name:} & \textbf{Store Ripeness Result} \\
 \hline
 Description: & The system stores the final ripeness classification result in the local database for retrieval and display. \\
 \hline
@@ -1237,21 +1221,18 @@ Main Flow: & The microcontroller sends the final ripeness classification to the 
 \hline
 Alternative Flow: & The system loops back to cross validate the results again. \\
 \hline
-\end{longtable}
-\endgroup
-
-\FloatBarrier
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{0.625pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.49653\linewidth-2\tabcolsep-1.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.50347\linewidth-2\tabcolsep-0.625pt\relax}|}
+\end{tabular}
+\end{minipage}\par
+\addvspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}\fontsize{10.5}{12}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.26\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr.74\linewidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \hline
-Use Case ID: & UC-12 \\
+\textbf{Use Case ID:} & \textbf{UC-12} \\
 \hline
-Use Case Name: & Display Result \\
+\textbf{Use Case Name:} & \textbf{Display Result} \\
 \hline
 Description: & The system displays the final ripeness classification result on the LCD screen for the farmer to view. \\
 \hline
@@ -1271,14 +1252,13 @@ Main Flow: & The microcontroller retrieves the ripeness result from the local da
 \hline
 Alternative Flow: & The system loops back to retrieve the ripeness result from the local database again. \\
 \hline
-\end{longtable}
-\endgroup
+\end{tabular}
+\end{minipage}\par
 
 \paragraph{Algorithm}
 
 \begin{figure}[htbp]
-  \caption{Multimodal ripeness classification workflow}
-  \label{fig:multimodal-ripeness-classification-workflow-549}
+  \caption*{\textbf{Algorithm overview}\par\textit{Multimodal ripeness classification workflow}}
   \centering
   \includegraphics[width=0.659\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/multimodal-ripeness-classification-workflow-64.png}}
 \end{figure}
@@ -1360,9 +1340,9 @@ Alternative Flow: & The system loops back to retrieve the ripeness result from t
   \includegraphics[width=0.886\linewidth,height=.62\textheight,keepaspectratio]{\detokenize{figures/system-pipeline-65.png}}
 \end{figure}
 
-The model development pipeline begins with two datasets, one of rind images and one of audio recordings of the thump, which are each prepared separately. Preprocessing and feature engineering turn the raw data into inputs that the models can learn from. The images are standardized to a uniform size, checked for duplicates, and divided into training, validation and test sets. The audio recordings are converted into numerical features. The prepared data is then passed to two independent training branches. In the image branch, lightweight convolutional neural network architectures are trained to classify the rind as ripe or unripe. In the audio branch, machine learning classifiers are trained on the extracted acoustic features. Within each branch, the candidate models are compared against one another on held-out data. The best-performing model from each modality is then selected and exported for deployment, where the two models serve as the visual and acoustic components of the fused classification described in Section 3.4.3.
+The model development pipeline begins with two datasets, one of rind images and one of audio recordings of the thump, which are each prepared separately. Preprocessing and feature engineering turn the raw data into inputs that the models can learn from. The images are standardized to a uniform size, checked for duplicates, and divided into training, validation, and test sets. The audio recordings are converted into numerical features. The prepared data is then passed to two independent training branches. In the image branch, lightweight convolutional neural network architectures are trained to classify the rind as ripe or unripe. In the audio branch, machine learning classifiers are trained on the extracted acoustic features. Within each branch, the candidate models are compared against one another on held-out data. The best-performing model from each modality is then selected and exported for deployment, where the two models serve as the visual and acoustic components of the fused classification described in Section 3.4.3.
 
-\subsection{System Integration}
+\subsection{System Integration}\label{sec:integration}
 
 \begin{figure}[htbp]
   \caption{System Integration}
@@ -1389,7 +1369,7 @@ Taking the logarithm of the naive Bayes combination converts each classifier’s
   \label{eq:formula-567}
 \end{equation}
 
-The TPR and FPR are selected according to how reliable each classifier’s prediction is expected to be. For the image classifier, one pair of rates is used when its confidence is at least 0.85 and another when it is lower. For the audio classifier, one pair is used when the thump window is detected adaptively and another when it is not and a fallback window is used instead. In the field test records in Table E1 of Appendix E, "Adaptive" refers to a window in which the thump was located automatically and was long enough to analyse, "Padded" refers to a located thump whose window was shorter than 32 samples and was extended forward from its onset to 0.30 s, and "Fixed" refers to a 0.30 s window starting 20 ms before the solenoid relay was activated, used when no thump was located; only the Fixed windows were treated as fallback windows when selecting the acoustic TPR and FPR. A separate pair for weak decision margins was also defined in the firmware but is never selected, since the exported Decision Tree outputs only a class label without a confidence score. This allows a more reliable prediction to carry more weight than a less reliable one.
+The TPR and FPR are selected according to how reliable each classifier’s prediction is expected to be. For the image classifier, one pair of rates is used when its confidence is at least 0.85 and another when it is lower. For the audio classifier, one pair is used when the thump window is detected adaptively and another when it is not and a fallback window is used instead. In the field test records in Table~\ref{app:table-E1} of Appendix~\ref{app:section-E}, "Adaptive" refers to a window in which the thump was located automatically and was long enough to analyse, "Padded" refers to a located thump whose window was shorter than 32 samples and was extended forward from its onset to 0.30 s, and "Fixed" refers to a 0.30 s window starting 20 ms before the solenoid relay was activated, used when no thump was located; only the Fixed windows were treated as fallback windows when selecting the acoustic TPR and FPR. A separate pair for weak decision margins was also defined in the firmware but is never selected, since the exported Decision Tree outputs only a class label without a confidence score. This allows a more reliable prediction to carry more weight than a less reliable one.
 
 The weights of the two classifiers are then added to a prior log-odds term L\textsubscript{0} to give the combined log-odds L, as shown in Equation~\eqref{eq:formula-570}, which is converted into a probability of ripeness using the logistic function in Equation~\eqref{eq:formula-571}. The prior log-odds is set to 0, so that neither class is favored before any evidence is considered. Adding the two weights assumes that the image and audio predictions are independent given the true ripeness of the watermelon (\hyperlink{cite.kuncheva2001}{Kuncheva et al., 2001}), so that each prediction provides separate evidence.
 
@@ -1403,7 +1383,7 @@ The weights of the two classifiers are then added to a prior log-odds term L\tex
   \label{eq:formula-571}
 \end{equation}
 
-The watermelon is classified as ripe when L is greater than 0.40 and as unripe when L is less than \ensuremath{-}0.40. When L falls between \ensuremath{-}0.40 and 0.40, corresponding to a probability of ripeness between about 0.40 and 0.60, the system reports an inconclusive result and the user is prompted to repeat the assessment. When the two classifiers disagree, the one with the larger weight determines the final classification, so that a more reliable prediction can override a less reliable one.
+The watermelon is classified as ripe when L is greater than 0.40 and as unripe when L is less than \ensuremath{-}0.40. When $-0.40 \leq L \leq 0.40$, corresponding to a probability of ripeness between about 0.40 and 0.60, the system reports an inconclusive result and the user is prompted to repeat the assessment. When the classifiers disagree, the prediction with the larger absolute weight determines the verdict only if the combined log-odds fall outside the inconclusive range.
 
 \subsubsection{System Architecture}
 
@@ -1418,15 +1398,15 @@ The system architecture utilizes a multimodal processing framework that integrat
 
 The operational flow begins with image classification through a convolutional neural network, which triggers a mechanical pulse, followed by the capture and processing of acoustic signals through cepstral and spectral feature extraction and classification. The two classifications are then cross-validated through LLR fusion, as described in Section 3.4.3, to determine the final result, which is communicated to the user through the integrated LCD interface.
 
-\section{System Testing}
+\section{System Testing}\label{sec:field}
 
-Field testing was conducted at a watermelon farm in Barangay Balubal, Cagayan de Oro City. Each watermelon was assessed with the handheld prototype, which captured a rind image at approximately 10 cm and was then placed against the fruit for tapping and acoustic recording. The same fruit was also assessed by an experienced farm harvester and then cut open, with the internal flesh inspection serving as the ground truth. In total, 46 assessments were recorded on 43 watermelons, comprising 35 ripe and 8 unripe watermelons according to the destructive inspection.
+Field testing was conducted at a watermelon farm in Barangay Balubal, Cagayan de Oro City, in a single session under open-field conditions, with natural lighting and ambient background noise. Before field testing, the researchers tested each hardware module separately to distinguish component faults from problems that arose when the modules operated together. Section~\ref{sec:individual-component-tests} describes these checks.
 
-Ripe and Unripe were the two prediction classes. An Inconclusive result was coded as an assessment error and prompted a retrial on the same fruit. The three Inconclusive results were excluded from the binary confusion matrix, which used the retrial result for each affected fruit, but they remained errors in the first-attempt evaluation.
+Watermelons selected for testing were assessed by the system and by an experienced farm harvester, then cut open for destructive inspection, which served as the ground truth. The system was operated in its intended handheld configuration, with each watermelon tested individually by holding the device at a 10 cm distance from the watermelon to capture an image of the rind, and then placing the device against the fruit to tap using the thumper and record the generated audio. For each assessment, the individual predictions of the acoustic and image classifiers were recorded alongside the fused result, so that each could be evaluated separately.
 
-Watermelons selected for testing were assessed by the system and by an experienced farm harvester, then cut open for destructive inspection, which served as the ground truth. The system was operated in its intended handheld configuration, with each watermelon tested individually by holding the device at a 10 cm distance from the watermelon to capture an image of the watermelon fruit rind, and then placing the device against the fruit to tap using the thumper and record the generated audio. A retrial was performed only when the system returned an Inconclusive result.
+After each watermelon was cut open, its internal condition was judged by the experienced farm harvester through visual and tactile inspection of the flesh. A watermelon was classified as ripe when its flesh showed the deep red color characteristic of the Sweet 16 variety and a firm, crisp texture, and as unripe when its flesh was pale, whitish, or only lightly colored and lacked this texture. No instruments were used during the inspection, and sugar content, Brix, or total soluble solids were not measured, so the ground truth reflects the harvester's judgment of the cut flesh.
 
-Testing was conducted in a single session under open-field conditions, with natural lighting and ambient background noise. For each assessment, the individual predictions of the acoustic and image classifiers were recorded alongside the fused result, so that each could be evaluated separately.
+Ripe and Unripe were the two prediction classes. An Inconclusive result was coded as an assessment error and prompted a retrial on the same fruit. Only the retrial result was used in the binary confusion matrix, while the first attempt was still counted as an error in the Error Rate.
 
 The testing procedure followed a structured approach:
 
@@ -1460,16 +1440,13 @@ All test results were recorded and analyzed to determine the effectiveness of th
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}
-\caption{Testing Metrics for System Integration}\label{tab:testing-metrics-for-system-integration-589}\\
+\begin{wholethesistable}
+\caption{Testing Metrics for System Integration}\label{tab:testing-metrics-for-system-integration-589}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}
 \hline
 \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Metric}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Category}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Required By}}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-\multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Metric}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Category}}} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.33333\linewidth-2\tabcolsep\relax}}{{\bfseries \textbf{Required By}}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Accuracy & Classification & Objective 3 (explicit) \\
 Precision & Classification & Objective 3 (explicit) \\
 Recall & Classification & Objective 3 (explicit) \\
@@ -1477,28 +1454,30 @@ F1-Score & Classification & Objective 3 (explicit) \\
 Confusion Matrix & Classification & Best practice \\
 Per-class P /\allowbreak{} R /\allowbreak{} F1 & Classification & 2-class problem \\
 ROC-AUC & Classification & Multi-modal comparison \\
-Cohen's Kappa (\ensuremath{\kappa}) & Agreement & vs. manual methods and ground truth \\
+Cohen's Kappa (\ensuremath{\kappa}) & Agreement & System and harvester before cutting \\
 SUS & Usability & Objective 3 (explicit) \\
 Inference Time & System & Objective 2 (real-time) \\
 SNR & Signal & Acoustic pipeline \\
 Per-modality metrics & System & Multi-modal design \\
+Component testing & System & Hardware \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 Accuracy, precision, recall, and F1-score form the core of the classification evaluation and work together to describe how well the system distinguishes between unripe and ripe watermelons. Accuracy provides the most straightforward view by measuring the overall proportion of samples the system classifies correctly, though it can be misleading on its own when one class appears more frequently than others. Precision and recall address this limitation by reporting performance at the individual class level. Precision captures how often the system's positive predictions for a given class are actually correct, essentially measuring how much the system avoids false alarms, while recall captures how many of the true instances of each class the system successfully identifies, measuring how much it avoids misses. The F1-score then combines both into a single balanced figure per class, which is particularly important here because ripe watermelons are expected to be more prevalent in field conditions, meaning a high overall accuracy score could still mask poor detection of the less common unripe category.
 
 While the metrics above summarize performance numerically, the confusion matrix presents the full picture of classification outcomes by showing every combination of predicted versus actual ripeness class in a single table. This makes it possible to see not just how often errors occur, but what kind of errors they are, specifically, whether the system more frequently misclassifies unripe watermelons as ripe or ripe watermelons as unripe, which have different practical consequences for harvest decisions. Beyond evaluating the fused system, the confusion matrix is also used to cross-validate the classifications produced by the acoustic and visual subsystems against each other, revealing whether both pipelines tend to agree on their predictions or whether one modality consistently produces different outputs than the other. Per-class precision, recall, and F1-score extend this by reporting those figures separately for each of the two ripeness categories rather than relying solely on overall averages, ensuring that strong performance on the dominant class does not obscure weaker performance on the other.
 
-The Receiver Operating Characteristic Area Under the Curve (ROC-AUC) is computed independently for the acoustic subsystem and the visual subsystem rather than for the fused system alone. Unlike accuracy or F1-score, which are tied to a specific decision threshold, ROC-AUC evaluates each modality's ability to separate the two classes across the full range of possible thresholds. This makes it a more robust indicator of discriminative ability and is particularly useful for determining which of the two pipelines (the thumping sound analysis or the image-based inspection) contributes more strongly to the final ripeness prediction before they are combined.
+For models that produced prediction scores, the area under the receiver operating characteristic curve (ROC-AUC) summarized how well the scores distinguished ripe from unripe samples across decision thresholds. The contribution of each modality to field performance was assessed separately by comparing the acoustic, image, and fused verdicts on the same watermelons.
 
-Cohen's Kappa coefficient compares the system's classifications against the ground truth labels provided by experienced farm harvesters, but unlike raw accuracy it accounts for the probability that some of that agreement occurs by chance rather than through genuine system performance. This gives a more honest measure of how much the system truly agrees with expert judgment, rather than simply how often their outputs happen to match, making it a more meaningful indicator of real-world reliability against a human reference standard.
+Cohen's kappa measured agreement between the system's final verdict and the harvester's assessment before cutting, accounting for agreement expected by chance. Cut-fruit inspection provided the reference for measuring the accuracy of each assessment method.
 
 The System Usability Scale (SUS) is a reliable and widely validated tool for measuring perceived usability across non-technical user groups (\hyperlink{cite.brooke1996}{Brooke, 1996}), making it appropriate for assessing a handheld agricultural device intended for users with limited technical background. It was administered as a standardized ten-question Likert-scale survey after users interacted with the system during testing. SUS scores range from 0 to 100 and were interpreted using the benchmarks in Table~\ref{tab:interpretation-of-sus-scores-bangor-et-al-2009-653}, based on \hyperlink{cite.bangor2009}{Bangor et al. (2009)} and \hyperlink{cite.sauro2016}{Sauro and Lewis (2016)}. Inference time complemented this by measuring how long the system takes to process sensor inputs and return a ripeness classification, indicating whether each fruit can be assessed on the spot during harvest.
 
 The Signal-to-Noise Ratio is measured specifically for the acoustic pipeline to evaluate whether the thumping audio captured by the INMP441 microphone is clean enough to support reliable feature extraction in an outdoor farm setting. Because the device is intended for use in real field conditions, the audio signal is exposed to background noise from wind, farm machinery, and general ambient activity, all of which can interfere with the acoustic features the system relies on. A sufficient SNR confirms that the microphone and signal processing setup can isolate the meaningful thumping response from that environmental noise before classification even begins.
 
-Across all of these metrics, results are also reported separately for the acoustic subsystem and the visual subsystem before being reported for the fused system, which allows the contribution of each pipeline to be assessed on its own terms and confirms that combining both modalities produces a meaningful improvement over relying on either one alone.
+The field comparison used one final verdict per fruit for each of the acoustic, image, and fused classifiers. The SUS evaluated the complete device, while SNR characterized the acoustic recordings. Processing times were reported separately for the optical and acoustic pipelines and for decision fusion.
 
 \subsection{Accuracy}
 
@@ -1617,11 +1596,11 @@ Because the tap window also contains background sound, the notebook value is a w
 \subsection{Cohen’s Kappa}
 
 \begin{equation}
-  \kappa_{dB} = \frac{{p\ }_{o} - {\ p\ }_{e}}{1\  - \ {p\ }_{e}}
+  \kappa = \frac{p_o - p_e}{1 - p_e}
   \label{eq:formula-640}
 \end{equation}
 
-Cohen’s Kappa measures the level of agreement between two raters, correcting for the probability that agreement occurred purely by chance. Unlike a simple percentage accuracy, which can be artificially inflated if one class is highly dominant (e.g., if most watermelons are ripe), Kappa provides a more robust statistical measure of true reliability. The metric ranges from \ensuremath{-}1 (complete disagreement) to +1 (perfect agreement), with a value of 0 indicating agreement no better than random chance.
+In Equation~\eqref{eq:formula-640}, $p_o$ is the proportion of fruits for which the system and harvester agreed. The expected agreement $p_e$ is the sum, across the two classes, of the proportion assigned to each class by the system multiplied by the proportion assigned to that class by the harvester. A value of $\kappa = 1$ indicates perfect agreement, $\kappa = 0$ indicates agreement at the level expected by chance, and negative values indicate less agreement than expected by chance.
 
 \FloatBarrier
 \begingroup
@@ -1629,16 +1608,13 @@ Cohen’s Kappa measures the level of agreement between two raters, correcting f
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.49795\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.50205\linewidth-2\tabcolsep\relax}}
-\caption[Interpretation of Cohen’s Kappa Values (Landis and Koch, 1977)]{Interpretation of Cohen’s Kappa Values (\protect\hyperlink{cite.landis1977}{Landis and Koch, 1977})}\label{tab:interpretation-of-cohens-kappa-values-landis-and-644}\\
+\begin{wholethesistable}
+\caption[Interpretation of Cohen’s Kappa Values (Landis and Koch, 1977)]{Interpretation of Cohen’s Kappa Values (\protect\hyperlink{cite.landis1977}{Landis and Koch, 1977})}\label{tab:interpretation-of-cohens-kappa-values-landis-and-644}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.49795\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.50205\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Value of} \(\kappa\)} & {\bfseries \textbf{Interpretation}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Value of} \(\kappa\)} & {\bfseries \textbf{Interpretation}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 <0.00 & Poor Agreement \\
 0.00-0.20 & Slight Agreement \\
 0.21-0.40 & Fair Agreement \\
@@ -1646,12 +1622,13 @@ Cohen’s Kappa measures the level of agreement between two raters, correcting f
 0.61-0.80 & Substantial Agreement \\
 0.81-1.00 & Almost Perfect Agreement \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
-In this study, Cohen’s Kappa was used to quantify the practical inter-rater reliability between the automated system’s definitive ripeness classifications (Ripe or Unripe) and the manual assessment of an experienced farm harvester.Because the system utilizes a safety mechanism that outputs an "Inconclusive" result when the combined evidence from the acoustic and optical modalities is too weak to support either class, these abstentions were excluded from the Kappa computation to maintain a strictly binary 2\ensuremath{\times}2 matrix, and were instead evaluated separately as an error/re-trial metric.
+Each watermelon contributed one pair of binary verdicts to the $2 \times 2$ agreement matrix. When the first attempt was Inconclusive, the definitive retrial verdict was paired with the original assessment by the harvester. The initial abstention was retained in the operational error rate.
 
-A high kappa value indicates that the automated system's decisions align strongly with the expert human judgment of the farmer, building confidence in the system's field utility and facilitating adoption. Conversely, a low kappa value would reveal systematic disagreements between the machine and the human, which would require recalibration of the acoustic thresholds or visual classification logic. Ultimately, the Kappa statistic validates whether the system functions as a reliable decision-support tool for pre-harvest operations.
+Agreement alone cannot establish accuracy. The system and the harvester can agree on a verdict that differs from the result of cut-fruit inspection.
 
 \subsection{System Usability Scale (SUS)}
 
@@ -1672,23 +1649,21 @@ Brooke's paper provides the scoring procedure but no interpretation of the resul
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.49795\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.50205\linewidth-2\tabcolsep\relax}}
-\caption[Interpretation of SUS Scores (Bangor et al., 2009; Sauro \& Lewis, 2016)]{Interpretation of SUS Scores (\protect\hyperlink{cite.bangor2009}{Bangor et al., 2009}; \protect\hyperlink{cite.sauro2016}{Sauro \& Lewis, 2016})}\label{tab:interpretation-of-sus-scores-bangor-et-al-2009-653}\\
+\begin{wholethesistable}
+\caption[Interpretation of SUS Scores (Bangor et al., 2009; Sauro \& Lewis, 2016)]{Interpretation of SUS Scores (\protect\hyperlink{cite.bangor2009}{Bangor et al., 2009}; \protect\hyperlink{cite.sauro2016}{Sauro \& Lewis, 2016})}\label{tab:interpretation-of-sus-scores-bangor-et-al-2009-653}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.49795\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.50205\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Value of} SUS Score} & {\bfseries \textbf{Interpretation}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Value of} SUS Score} & {\bfseries \textbf{Interpretation}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 $>$80.3 & Excellent (Grade A) \\
-68--80.3 & Good (Grade B) \\
+$68 < \mathrm{SUS} \leq 80.3$ & Good (Grade B) \\
 68 & Average (Grade C) \\
-51--67 & Poor (Grade D) \\
+$51 \leq \mathrm{SUS} < 68$ & Poor (Grade D) \\
 $<$51 & Awful (Grade F) \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 In this study, the SUS was used to measure the perceived usability of the handheld watermelon ripeness detection device among its intended users. After using the prototype in the field, 20 farmers and harvesters at the Brgy.\ Balubal farm completed the questionnaire. To make the survey accessible, each English statement was accompanied by a Cebuano translation. In addition to the overall score, the item results were expressed on a 1 to 5 scale, in which negatively worded items were reverse-scored so that a higher value always indicates a more favorable response. The ten items were also grouped under the three usability components of ISO 9241-11, namely effectiveness, efficiency, and satisfaction, to help describe where the overall score comes from. This grouping is an interpretive aid of the researchers and is not part of the original instrument.
@@ -1703,21 +1678,26 @@ A high SUS score suggests that users found the system easy to learn and operate,
 \label{eq:error-rate}
 \end{equation}
 
-The Error Rate is an operational metric used to evaluate the system's field performance, particularly in how it handles ambiguous cases. Unlike accuracy, which is computed only from definitive predictions, the Error Rate is a stricter measure because it also counts the system's failure to reach a decision. In Equation~\eqref{eq:error-rate}, $FP$ (false positives) is the number of assessments in which the system classified the fruit as Ripe but the reference assessment judged it Unripe, and $FN$ (false negatives) is the number of assessments in which the system classified the fruit as Unripe but the reference judged it Ripe. $E$ is the number of inconclusive outputs, which occur when the combined evidence from the acoustic and optical classifiers is too weak to support either class. $N$ is the total number of assessments, including those that ended in an inconclusive output.
+The Error Rate is an operational metric used to evaluate the system's field performance, particularly in how it handles ambiguous cases. Unlike accuracy, which is computed only from definitive predictions, the Error Rate is a stricter measure because it also counts the system's failure to reach a decision. In Equation~\eqref{eq:error-rate}, $FP$ (false positives) is the number of assessments in which the system classified the fruit as Ripe but the reference assessment judged it Unripe, and $FN$ (false negatives) is the number of assessments in which the system classified the fruit as Unripe but the reference judged it Ripe. $E$ is the number of inconclusive outputs, which occur when the acoustic and optical classifications conflict and the system abstains from giving a Ripe or Unripe answer. $N$ is the total number of assessments, including those that ended in an inconclusive output.
 
-In this study, the Error Rate was used to account for the three assessments that produced an ``Inconclusive'' result. The system is designed to defer ambiguous cases instead of forcing a potentially incorrect classification. An abstention is not an incorrect classification, but it is also not a usable result, so it was counted as an error to avoid overstating performance. Reporting the Error Rate together with accuracy and kappa therefore gives a more transparent view of the system's operational reliability: accuracy and kappa describe how well the system performs when it commits to a decision, while the Error Rate shows how often the system fails to give a correct answer.
+The system reported Inconclusive when the combined log-odds satisfied $-0.40 \leq L \leq 0.40$. Each such attempt counted once in $E$, even if a retrial produced a correct verdict. The operational error rate was calculated separately against the pre-cut assessment and cut-fruit inspection, using all attempts in both calculations. Classification accuracy and kappa used one definitive verdict per fruit.
+
+\subsection{Component Testing}\label{sec:individual-component-tests}
+Before integration, the researchers tested the OV5640 camera, INMP441 MEMS microphone, ST7789 TFT display, solenoid, two 18650 lithium-ion cells, battery management system (BMS), and 2S charging module individually using the ESP32-S3-N16R8. The tests checked electrical stability, communication, and mechanical operation. A component passed if it operated across repeated test cycles without communication errors, freezes, or unexpected resets. The researchers addressed faults observed in these individual tests before assembly. Integrated operation revealed a separate voltage drop during solenoid actuation, so the prototype used an external power bank for field testing.
 
 \section{Data Set Preparation}
 
 This section presents the preparation of the image and audio datasets used for watermelon ripeness classification. The process covers the collection and labeling of the samples, the analysis of each dataset, the processing applied to the images and recordings, and the augmentation of the training data. The prepared image dataset was used to train eight convolutional neural network architectures, while the audio dataset was used to train seven machine learning classifiers.
 
-\subsection{Data Collection}
+\subsection{Data Collection}\label{sec:data-collection}
 
 The datasets used for both the visual and audio components of the system were collected by the researchers from a local market and a farm in Cagayan de Oro City, and all samples were of the Sweet 16 variety. Ripe watermelon samples were gathered on July 15, 2026, from Cogon Public Market, where the watermelons had already been harvested and were sampled while resting on the vendors’ display surfaces. For the image component, ripe watermelon rind images were captured using a Samsung Galaxy A51 and an iPhone XR, since the camera module had not yet been integrated into the prototype, while for the audio component, tapping sound recordings were collected using the pulse thumper prototype to ensure a consistent striking procedure. Ripe ground truth labels were established based on the vendors’ confirmation that the watermelons were ready for sale, rather than through physical cutting or internal inspection of the fruit.
 
 Unripe watermelon image and audio samples were collected on September 10, 2026, in the field at a farm in Purok 4, Brgy. Balubal, about 7 days before the farm’s first scheduled harvest, while the watermelons were still attached to the vine and resting on the soil. The unripe state of the watermelons was confirmed by the farmer.
 
-For both classes, multiple recordings were taken from each watermelon, and the images and recordings were collected independently, so individual fruits were not tracked and the image and audio samples were not paired by fruit. Since the two classes were collected at different sites, on different dates, and in different fruit positions, differences between them may partly reflect these collection conditions, which is examined in Section 4.2.1.4. All samples were organized and stored according to their assigned binary label prior to preprocessing.
+The labels in the dataset were assigned through non-destructive judgment, based on the vendors' confirmation for the ripe class and the farmer's assessment for the unripe class, and no fruit was cut during data collection. This differs from the field testing described in Section~\ref{sec:actual}, where each assessed watermelon was cut open and its internal flesh inspected to establish the ground truth. Destructive inspection was therefore used only to evaluate the completed system and not to label the training data. In this study, each sample is defined by the watermelon fruit itself and not by the setting in which it was collected. Although the ripe and unripe samples came from different environments, the image model was trained only on photographs of the watermelon rind, and the appearance of the rind is a property of the fruit that remains the same whether the fruit is on a vendor's display or still on the vine. Since watermelon is a non-climacteric fruit that does not continue to ripen after harvest (\hyperlink{cite.tipu2024}{Tipu \& Sherif, 2024}), the ripe fruits sampled at the market had already reached ripeness before they were harvested and not while on display.
+
+For both classes, multiple recordings were taken from each watermelon, and the images and recordings were collected independently, so individual fruits were not tracked and the image and audio samples were not paired by fruit. Since the two classes were collected at different sites, on different dates, and in different fruit positions, differences between them may partly reflect these collection conditions, which is examined in Section~\ref{sec:snr-analysis}. All samples were organized and stored according to their assigned binary label prior to preprocessing.
 
 \subsubsection*{Audio Data Collection}
 
@@ -1727,20 +1707,18 @@ For both classes, multiple recordings were taken from each watermelon, and the i
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.10281\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08729\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15810\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21726\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21726\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21726\linewidth-2\tabcolsep\relax}}
-\caption{Properties of the Audio Recordings by Class}\label{tab:properties-of-the-audio-recordings-by-class-666}\\
+\begin{wholethesistable}
+\caption{Properties of the Audio Recordings by Class}\label{tab:properties-of-the-audio-recordings-by-class-666}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.10281\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08729\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15810\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21726\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21726\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21726\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Class}} & {\bfseries \textbf{n}} & {\bfseries \textbf{Duration Mean \ensuremath{\pm} SD (s)}} & {\bfseries \textbf{Duration Range (s)}} & {\bfseries \textbf{Sampling Rate (Hz)}} & {\bfseries \textbf{Channels}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Class}} & {\bfseries \textbf{n}} & {\bfseries \textbf{Duration Mean \ensuremath{\pm} SD (s)}} & {\bfseries \textbf{Duration Range (s)}} & {\bfseries \textbf{Sampling Rate (Hz)}} & {\bfseries \textbf{Channels}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Ripe & 155 & 1.30 \ensuremath{\pm} 0.06 & 0.60–1.38 & 16,000 & 1 (mono) \\
 Unripe & 339 & 1.32 \ensuremath{\pm} 0.03 & 1.28–1.41 & 16,000 & 1 (mono) \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 The audio dataset consisted of 494 thump recordings, comprising 155 ripe and 339 unripe recordings, which represented approximately 31.4\% and 68.6\% of the dataset, respectively, giving an unripe-to-ripe ratio of approximately 2.19:1. As shown in Table~\ref{tab:properties-of-the-audio-recordings-by-class-666}, all recordings were captured at a sampling rate of 16 kHz as single-channel (mono) audio, and both classes had nearly the same recording lengths, with most lasting between 1.28 and 1.41 seconds. These counts and properties describe the original recordings before augmentation.
@@ -1753,21 +1731,19 @@ Each recording was captured by placing the device against the rind of the waterm
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.13135\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11152\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20198\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27757\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27757\linewidth-2\tabcolsep\relax}}
-\caption{Partitioning of the Audio Dataset}\label{tab:partitioning-of-the-audio-dataset-672}\\
+\begin{wholethesistable}
+\caption{Partitioning of the Audio Dataset}\label{tab:partitioning-of-the-audio-dataset-672}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.13135\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11152\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20198\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27757\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27757\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Set}} & {\bfseries \textbf{Ripe}} & {\bfseries \textbf{Unripe}} & {\bfseries \textbf{Total}} & {\bfseries \textbf{Proportion}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Set}} & {\bfseries \textbf{Ripe}} & {\bfseries \textbf{Unripe}} & {\bfseries \textbf{Total}} & {\bfseries \textbf{Proportion}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Training & 124 & 271 & 395 & 80\% \\
 Test & 31 & 68 & 99 & 20\% \\
 Total & 155 & 339 & 494 & 100\% \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 The recordings were divided into training and test sets using an 80/20 split stratified by class, so that both sets kept the same class ratio, with a fixed random seed of 42 for reproducibility. The split was performed before augmentation and feature scaling, ensuring that no information from the test set influenced the training data. No separate validation set was created, since validation was performed within the training set through k-fold cross-validation during hyperparameter tuning. The class imbalance was not corrected by resampling, but was addressed through the stratified split and by scoring hyperparameter tuning on the F1-score of the ripe class, as described in Section 3.7.
@@ -1801,7 +1777,7 @@ Lighting and image quality were examined through brightness, contrast, sharpness
 
 The red, green, and blue channel histograms showed differences in the pixel-intensity distributions of ripe and unripe images. Unripe images generally had more pronounced peaks at higher intensity values, while ripe images exhibited broader distributions concentrated at lower values, consistent with the brightness measurements. The hue distributions overlapped, although unripe images showed a narrower peak around a hue value of 35, while ripe images had a wider spread around the same region. These patterns characterized the color information available in the collected dataset, but could also reflect differences in illumination and background between the collection sites.
 
-\subsection{Audio Preprocessing}
+\subsection{Audio Preprocessing}\label{sec:audio-preparation}
 
 This subsection describes how the raw recordings were converted into the acoustic features used to train the classifiers. It also presents an exploratory analysis of these features to examine how they related to each other and to the ripeness label.
 
@@ -1835,33 +1811,45 @@ All 494 recordings produced a valid thump window. Sample recordings are shown in
 
 To verify that the windowing behaved consistently across the dataset, the statistics of the detected thump windows were examined, as summarized in Table~\ref{tab:statistics-of-the-detected-thump-windows-709}. The thump peak occurred at around 0.70 seconds for both classes, which indicates that the recording procedure and the peak detection were consistent regardless of the class. The detected windows averaged 43.4 ms for ripe and 49.1 ms for unripe recordings, showing that the windows mainly captured the initial strike of the thump. The ripe windows were also more variable in length, suggesting that the initial response of the ripe samples faded faster and less uniformly than that of the unripe samples.
 
-\FloatBarrier
-\begin{landscape}
+\par\addvspace{9pt}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.10553\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.07873\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19430\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16248\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16918\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13903\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15075\linewidth-2\tabcolsep\relax}}
-\caption{Statistics of the Detected Thump Windows}\label{tab:statistics-of-the-detected-thump-windows-709}\\
-\hline
-{\bfseries \textbf{Class}} & {\bfseries \textbf{n}} & {\bfseries \textbf{Peak Time Mean \ensuremath{\pm} SD (s)}} & {\bfseries \textbf{Peak Time Range (s)}} & {\bfseries \textbf{Window Length Mean \ensuremath{\pm} SD (ms)}} & {\bfseries \textbf{Window Length Median (ms)}} & {\bfseries \textbf{Window Length Range (ms)}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Class}} & {\bfseries \textbf{n}} & {\bfseries \textbf{Peak Time Mean \ensuremath{\pm} SD (s)}} & {\bfseries \textbf{Peak Time Range (s)}} & {\bfseries \textbf{Window Length Mean \ensuremath{\pm} SD (ms)}} & {\bfseries \textbf{Window Length Median (ms)}} & {\bfseries \textbf{Window Length Range (ms)}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\setstretch{1}
+\setlength{\tabcolsep}{1.6pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Statistics of the Detected Thump Windows}\label{tab:statistics-of-the-detected-thump-windows-709}
+\centering
+\fontsize{9}{10.5}\selectfont
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Class} & \textbf{n} & \textbf{Peak Time Mean \ensuremath{\pm} SD (s)} & \textbf{Peak Time Range (s)} & \textbf{Window Length Mean \ensuremath{\pm} SD (ms)} & \textbf{Window Length Median (ms)} & \textbf{Window Length Range (ms)} \\
+\midrule
 Ripe & 155 & 0.704 \ensuremath{\pm} 0.021 & 0.593–0.782 & 43.4 \ensuremath{\pm} 9.6 & 40.0 & 26.6–105.0 \\
+\addlinespace[3pt]
 Unripe & 339 & 0.707 \ensuremath{\pm} 0.021 & 0.676–0.785 & 49.1 \ensuremath{\pm} 4.7 & 50.0 & 35.0–70.0 \\
-\hline
-\end{longtable}
+\bottomrule
+\end{tabular}
+\end{minipage}\par
 \endgroup
-\end{landscape}
+\par\addvspace{9pt}
+
+\Needspace{135pt}
+\subsubsection*{Feature Extraction}
 
 With the thump response isolated, 31 acoustic features were extracted from each window using the librosa library. These features fall into three groups, summarized in Table~\ref{tab:extracted-acoustic-features-715}. The spectral features and MFCCs were computed using librosa’s default short-time Fourier transform settings, with windows shorter than the FFT length zero-padded by the library. The five spectral and time-domain features were averaged across the frames of the thump window, while the mean and standard deviation of each MFCC were taken across the same frames. The definition and formula of each feature are provided in Table~\ref{app:table-B1} in \hyperref[app:section-B]{Appendix~B}.
-
-\subsubsection*{Feature Extraction}
 
 \FloatBarrier
 \begingroup
@@ -1869,22 +1857,20 @@ With the thump response isolated, 31 acoustic features were extracted from each 
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.18182\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15437\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27959\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.38422\linewidth-2\tabcolsep\relax}}
-\caption{Extracted Acoustic Features}\label{tab:extracted-acoustic-features-715}\\
+\begin{wholethesistable}
+\caption{Extracted Acoustic Features}\label{tab:extracted-acoustic-features-715}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.18182\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15437\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27959\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.38422\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Feature Group}} & {\bfseries \textbf{No. of Features}} & {\bfseries \textbf{Features}} & {\bfseries \textbf{What They Describe}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Feature Group}} & {\bfseries \textbf{No. of Features}} & {\bfseries \textbf{Features}} & {\bfseries \textbf{What They Describe}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Spectral & 3 & Spectral centroid, spectral bandwidth, spectral rolloff & How the energy of the thump is distributed across frequencies \\
 Time-domain & 2 & Zero-crossing rate, RMS energy & The noisiness and loudness of the signal \\
 Cepstral & 26 & Mean and standard deviation of MFCC 1 to MFCC 13 & The overall timbre of the thump and how it changes as the response decays \\
 \textbf{Total} & 31 &  &  \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 The features were then standardized to zero mean and unit variance before training, since they differ greatly in scale, with spectral centroid measured in hundreds to thousands of hertz while zero-crossing rate is a small fraction. This prevents features with larger numerical ranges from dominating classifiers that rely on distances or weights, such as the Support Vector Machine, K-Nearest Neighbors, and Logistic Regression.The scaling parameters were computed from the training set only, including the augmented copies described in Section 3.6.4, and applied to the test set, so that no information from the test set influenced the training data. These parameters were also exported as a header file for on-device feature scaling on the ESP32-S3.
@@ -1908,8 +1894,6 @@ Before training the classifiers, an exploratory data analysis was conducted to u
 \par{\small (b) Min-max normalized across both classes\par}
 \end{figure}
 \begin{figure}[htbp]
-  \ContinuedFloat
-  \caption[]{Pairplots of the five acoustic features most correlated with ripeness (continued)}
   \centering
 \includegraphics[width=.90\linewidth,height=.29\textheight,keepaspectratio]{\detokenize{figures/pairplots-of-the-five-acoustic-features-most-correlated-with-76.png}}
 \par{\small (c) Min-max normalized within each class\par}
@@ -1929,21 +1913,19 @@ To compare the recordings with the dominant frequencies reported in the literatu
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.20\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}}
-\caption{Median Dominant Frequency of the Recordings by Search Range}\label{tab:median-dominant-frequency-of-the-recordings-by-s-738}\\
+\begin{wholethesistable}
+\caption{Median Dominant Frequency of the Recordings by Search Range}\label{tab:median-dominant-frequency-of-the-recordings-by-s-738}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.20\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries Search Range} & {\bfseries Ripe (n = 155)} & {\bfseries Unripe (n = 339)} & {\bfseries Mann-Whitney U} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries Search Range} & {\bfseries Ripe (n = 155)} & {\bfseries Unripe (n = 339)} & {\bfseries Mann-Whitney U} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 50--400 Hz & 168.0 Hz (137.2--222.7) & 281.2 Hz (201.2--343.8) & $p < 0.001$ \\
 50--2,000 Hz & 644.5 Hz (350.6--741.7) & 315.4 Hz (205.1--362.3) & $p < 0.001$ \\
 \hline
 \multicolumn{4}{>{\raggedright\arraybackslash}p{\dimexpr\linewidth-2\tabcolsep\relax}}{\textit{Note.} Values are medians with interquartile ranges in parentheses. Dominant frequencies were taken from 20 ms before to 300 ms after the thump peak.} \\
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 As shown in Table~\ref{tab:median-dominant-frequency-of-the-recordings-by-s-738}, ripe recordings had a lower median dominant frequency than unripe recordings within 50 to 400 Hz (Mann-Whitney U, p < 0.001), which agrees with the decrease in dominant frequency with maturity reported by \hyperlink{cite.pamungkas2021}{Pamungkas and Bintoro (2021)}. Over 50 to 2,000 Hz, the order reversed, with ripe recordings having more than twice the median dominant frequency of unripe recordings (Mann-Whitney U, p < 0.001). In the narrower range, 3 ripe and 1 unripe recordings had their peak at the 50 Hz limit, which is too few to affect the medians.
@@ -1979,7 +1961,7 @@ Lighting and color normalization were performed using OpenCV’s 8-bit CIELAB re
   \includegraphics[width=0.485\linewidth,height=.6\textheight,keepaspectratio]{\detokenize{figures/sample-of-raw-unripe-watermelon-image-left-and-cleaned-unrip-80.png}}\hfill\includegraphics[width=0.485\linewidth,height=.6\textheight,keepaspectratio]{\detokenize{figures/sample-of-raw-unripe-watermelon-image-left-and-cleaned-unrip-81.png}}
 \end{figure}
 
-\subsection{Audio Augmentation}
+\subsection{Audio Augmentation}\label{sec:audio-augmentation}
 
 Audio augmentation was applied to the training recordings using NumPy and librosa, prior to feature scaling, hyperparameter tuning, and model training. The signal-to-noise ratio (SNR) of each recording was computed as the ratio of the thump window’s power to that of the background segment before the thump, expressed in decibels. The ripe recordings, collected at the market, had a median SNR of 29.5 dB within the thump window, while the unripe recordings, collected at the farm, had a median of 54.0 dB, so neither set reflected the louder background noise the device may encounter in open fields. Additive background noise was therefore used to improve the generalization of the classifiers to noisier field conditions, since it changes the recording environment without altering the frequency content of the thump that separates ripe from unripe samples. Each training recording was given two augmented copies, one per noise type described below, while the test set was left unchanged.
 
@@ -1987,31 +1969,46 @@ Audio augmentation was applied to the training recordings using NumPy and libros
 
 To select the noise types and levels, a sensitivity test was conducted on the training recordings using white, pink, brown, and real background noise at SNRs of 30, 20, 10, and 5 dB. The share of noisy copies assigned to the wrong class by a reference classifier trained on the clean data was measured, along with the length of the detected thump windows. At 10 dB and below, the windows lengthened for all noise types, reaching the 0.6-second limit for white and pink noise, and the misclassification rate rose sharply, with 30\% to 41\% of the ripe copies misclassified even under real and brown noise. White and pink noise also shifted the spectral features toward the opposite class at higher SNRs, while real and brown noise kept the misclassification rate near that of the clean data at 20 and 30 dB, as summarized in Table~\ref{tab:misclassification-rate-of-noisy-training-copies-758} and Figure~\ref{fig:noise-sensitivity-of-classification-and-window-d-760}. Real and brown noise were therefore selected, each added at an SNR drawn at random between 20 and 30 dB relative to the power of the clean thump window.
 
-\FloatBarrier
-\begin{landscape}
+\par\addvspace{9pt}
 \begingroup
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.11551\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10231\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13201\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08911\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11881\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08911\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12211\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11386\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11716\linewidth-2\tabcolsep\relax}}
-\caption{Misclassification Rate of Noisy Training Copies (\%)}\label{tab:misclassification-rate-of-noisy-training-copies-758}\\
-\hline
-{\bfseries \textbf{Noise Type}} & {\bfseries \textbf{30 dB Ripe}} & {\bfseries \textbf{30 dB Unripe}} & {\bfseries \textbf{20 dB Ripe}} & {\bfseries \textbf{20 dB Unripe}} & {\bfseries \textbf{10 dB Ripe}} & {\bfseries \textbf{10 dB Unripe}} & {\bfseries \textbf{5 dB Ripe}} & {\bfseries \textbf{5 dB Unripe}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Noise Type}} & {\bfseries \textbf{30 dB Ripe}} & {\bfseries \textbf{30 dB Unripe}} & {\bfseries \textbf{20 dB Ripe}} & {\bfseries \textbf{20 dB Unripe}} & {\bfseries \textbf{10 dB Ripe}} & {\bfseries \textbf{10 dB Unripe}} & {\bfseries \textbf{5 dB Ripe}} & {\bfseries \textbf{5 dB Unripe}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
+\setstretch{1}
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\heavyrulewidth}{1pt}
+\setlength{\lightrulewidth}{.5pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table,font={normalsize,stretch=1.15},skip=7pt}
+\caption{Misclassification Rate of Noisy Training Copies (\%)}\label{tab:misclassification-rate-of-noisy-training-copies-758}
+\centering
+\fontsize{9.5}{11.4}\selectfont
+\begin{tabular}{%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\textbf{Noise Type} & \textbf{30~dB\newline Ripe} & \textbf{30~dB\newline Unripe} & \textbf{20~dB\newline Ripe} & \textbf{20~dB\newline Unripe} & \textbf{10~dB\newline Ripe} & \textbf{10~dB\newline Unripe} & \textbf{5~dB\newline Ripe} & \textbf{5~dB\newline Unripe} \\
+\midrule
 White & 28.2 & 0.4 & 82.3 & 1.1 & 99.2 & 0.0 & 99.2 & 0.0 \\
+\addlinespace[3pt]
 Pink & 7.3 & 0.7 & 21.0 & 8.5 & 83.9 & 8.1 & 99.2 & 0.0 \\
+\addlinespace[3pt]
 Brown & 2.4 & 2.6 & 4.0 & 12.2 & 29.8 & 31.7 & 59.7 & 29.2 \\
+\addlinespace[3pt]
 Real & 3.2 & 2.2 & 4.0 & 3.3 & 41.1 & 7.4 & 62.1 & \textbf{7.7} \\
-\hline
-\end{longtable}
+\bottomrule
+\end{tabular}
+\end{minipage}\par
 \endgroup
-\end{landscape}
+\par\addvspace{9pt}
 
 \begin{figure}[htbp]
   \caption{Noise Sensitivity of Classification and Window Detection}
@@ -2048,21 +2045,19 @@ Brown noise was generated by shaping random Gaussian noise in the frequency doma
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.12460\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15335\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21565\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15016\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.35623\linewidth-2\tabcolsep\relax}}
-\caption{Audio Dataset Before and After Augmentation}\label{tab:audio-dataset-before-and-after-augmentation-771}\\
+\begin{wholethesistable}
+\caption{Audio Dataset Before and After Augmentation}\label{tab:audio-dataset-before-and-after-augmentation-771}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.12460\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15335\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21565\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15016\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.35623\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Class}} & {\bfseries \textbf{Original}} & {\bfseries \textbf{Training (80\%)}} & {\bfseries \textbf{Test (20\%)}} & {\bfseries \textbf{Training After Augmentation}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endfirsthead
-\hline
-{\bfseries \textbf{Class}} & {\bfseries \textbf{Original}} & {\bfseries \textbf{Training (80\%)}} & {\bfseries \textbf{Test (20\%)}} & {\bfseries \textbf{Training After Augmentation}} \\
-\noalign{{\color[HTML]{000000}\hrule height 1pt}}
-\endhead
 Ripe & 155 & 124 & 31 & 372 \\
 Unripe & 339 & 271 & 68 & 813 \\
 \textbf{Total} & \textbf{494} & \textbf{395} & \textbf{99} & \textbf{1,185} \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 After noise was added, the thump window of each augmented copy was detected and its features were extracted in the same way as for the original recordings. A small share of the copies (39 of 790, or 4.9\%), mostly near the 20 dB end of the range, produced longer thump windows than any original recording; these were kept, since equally noisy field recordings would be windowed the same way. The final dataset composition before and after augmentation is shown in Table~\ref{tab:audio-dataset-before-and-after-augmentation-771}. Separate noisy versions of the test set were also created with real and brown noise at 30, 25, and 20 dB, using noise drawn only from the test recordings, to compare the robustness of the classifiers trained with and without augmentation in Chapter 4.
@@ -2177,6 +2172,8 @@ MobileNetV1 is built on depthwise separable convolutions, which split a standard
 
 The ImageNet weights were frozen and the input was scaled to the range \ensuremath{-}1 to 1. The backbone has 218,544 parameters, and the dense layer adds 257 trainable parameters.
 
+MobileNetV1 served as a compact reference model for classifying the 96 \ensuremath{\times} 96 rind photographs. As a photograph passed through the network, its filters produced feature maps, or grids showing where particular visual patterns appeared. The model averaged each of its 256 final maps into one value, giving the classifier 256 numbers to describe the rind. During training, only the final classification layer learned from the ripe and unripe labels. This provided a reference for how well a narrow, pretrained network could perform the task within the storage limits of a handheld device.
+
 \subsubsection*{MobileNetV2}
 
 \begin{figure}[htbp]
@@ -2188,7 +2185,7 @@ The ImageNet weights were frozen and the input was scaled to the range \ensurema
 
 MobileNetV2 replaces the blocks of its predecessor with inverted residual blocks and linear bottlenecks (\hyperlink{cite.sandler2018}{Sandler et al., 2018}). Each block expands the channels with a 1\ensuremath{\times}1 convolution by a factor of six, filters them with a 3\ensuremath{\times}3 depthwise convolution, and projects them back to a narrow representation with a 1\ensuremath{\times}1 convolution that has no activation. The input is added to the output when the stride is 1 and the channel counts match. ReLU6 follows the expansion and depthwise layers. The network has a 3\ensuremath{\times}3 stride-2 stem of 32 filters, 17 blocks, and a final 1\ensuremath{\times}1 convolution to 1280 channels. The first block has no expansion and produces 16 channels. The remaining blocks form six stages with 24, 32, 64, 96, 160 and 320 output channels, containing 2, 3, 4, 3, 3 and 1 blocks. Stride-2 convolutions at the start of the 24-, 32-, 64- and 160-channel stages reduce the feature map to 3\ensuremath{\times}3. The backbone outputs 3\ensuremath{\times}3\ensuremath{\times}1280 features, and ten of its blocks have skip connections.
 
-This study used the full-width model (width multiplier 1.0) with frozen ImageNet weights and the input scaled to the range \ensuremath{-}1 to 1. The backbone has 2,257,984 parameters, and the dense layer adds 1,281 trainable parameters.
+This study used the full-width model (width multiplier 1.0) with frozen ImageNet weights and the input scaled to the range \ensuremath{-}1 to 1. The backbone has 2,257,984 parameters, and the dense layer adds 1,281 trainable parameters. The study used the full-width MobileNetV2 to examine whether a more detailed description of the same rind photograph would improve classification. Within each block, the model expanded the incoming maps into more combinations, examined neighboring areas, and compressed the results before passing them forward. At the end of the network, each photograph was represented by 1,280 values. The final layer learned which combinations of those values were associated with ripe and unripe fruit. Evaluating MobileNetV1 and MobileNetV2 on the same photographs allowed their predictions and storage requirements to be compared directly.
 
 \subsubsection*{MobileNetV3}
 
@@ -2201,7 +2198,7 @@ This study used the full-width model (width multiplier 1.0) with frozen ImageNet
 
 MobileNetV3 was designed with hardware-aware architecture search and combines the inverted residual blocks of MobileNetV2 with squeeze-and-excitation modules and the hard-swish activation (\hyperlink{cite.howard2019}{Howard et al., 2019}). This study used the minimalistic variant of the Small model, which removes squeeze-and-excitation and hard-swish and uses ReLU with 3\ensuremath{\times}3 depthwise kernels only. The network has a 3\ensuremath{\times}3 stride-2 stem of 16 filters, 11 inverted residual blocks, and a final 1\ensuremath{\times}1 convolution to 576 channels. The first block has no expansion and a stride of 2. The next ten blocks have expansion sizes of 72, 88, 96, 240, 240, 120, 144, 288, 576 and 576 channels and output 24, 24, 40, 40, 40, 48, 48, 96, 96 and 96 channels. Blocks 1, 3 and 8 use stride 2, so the feature map is reduced to 3\ensuremath{\times}3, and six blocks have skip connections.
 
-The ImageNet weights were frozen, and the scaling of the input to the range \ensuremath{-}1 to 1 is part of the Keras model. The backbone has 441,000 parameters, and the dense layer adds 577 trainable parameters.
+The ImageNet weights were frozen, and the scaling of the input to the range \ensuremath{-}1 to 1 is part of the Keras model. The backbone has 441,000 parameters, and the dense layer adds 577 trainable parameters. The Small minimalistic version of MobileNetV3 was evaluated as a compact alternative to MobileNetV2. It examined each rind photograph through a series of 3 \ensuremath{\times} 3 filters. Early filters covered small patches of the rind, while later filters combined responses from several patches and could therefore represent patterns extending across a larger area. The network summarized the photograph in 576 values, which the final layer used to predict ripeness. This allowed the study to assess how much classification performance was retained with a smaller image representation.
 
 \subsubsection*{EfficientNet-B0}
 
@@ -2214,7 +2211,7 @@ The ImageNet weights were frozen, and the scaling of the input to the range \ens
 
 EfficientNet-B0 is the baseline network of the EfficientNet family, which was found by architecture search and is enlarged by scaling depth, width and resolution together with a compound coefficient (\hyperlink{cite.tan2019}{Tan \& Le, 2019}). It is built from mobile inverted bottleneck (MBConv) blocks. Each block has a 1\ensuremath{\times}1 expansion convolution, a depthwise convolution, a squeeze-and-excitation module (\hyperlink{cite.hu2018}{Hu et al., 2018}), and a 1\ensuremath{\times}1 projection convolution, with batch normalization and the swish activation. The squeeze-and-excitation module reduces the channels to a quarter of the block input and rescales the channels of the expanded feature map. The network has a 3\ensuremath{\times}3 stride-2 stem of 32 filters and 16 MBConv blocks in seven stages, followed by a 1\ensuremath{\times}1 convolution to 1280 channels. The stages have 1, 2, 2, 3, 3, 4 and 1 blocks, output 16, 24, 40, 80, 112, 192 and 320 channels, use depthwise kernels of 3\ensuremath{\times}3, 3\ensuremath{\times}3, 5\ensuremath{\times}5, 3\ensuremath{\times}3, 5\ensuremath{\times}5, 5\ensuremath{\times}5 and 3\ensuremath{\times}3, and use an expansion factor of 1 in the first stage and 6 in the others. Stride-2 convolutions in stages 2, 3, 4 and 6 reduce the feature map to 3\ensuremath{\times}3, and nine blocks have skip connections.
 
-The Keras model contains its own rescaling and normalization layers, so it received pixel values from 0 to 255. The ImageNet weights were frozen. The backbone has 4,049,571 parameters, and the dense layer adds 1,281 trainable parameters. An L2 penalty of 0.001 was applied to the weights of the dense layer.
+The Keras model contains its own rescaling and normalization layers, so it received pixel values from 0 to 255. The ImageNet weights were frozen. The backbone has 4,049,571 parameters, and the dense layer adds 1,281 trainable parameters. An L2 penalty of 0.001 was applied to the weights of the dense layer. EfficientNet-B0 was used to assess whether giving different visual patterns different emphasis for each photograph helped distinguish ripe from unripe watermelons. Within a block, the model summarized the response of each feature map and used those summaries to adjust how much each map contributed to the next stage. The final layer learned how to combine the resulting image measurements into a ripeness prediction. EfficientNet-B0 was subsequently selected for the handheld device. On the ESP32-S3, it processed the prepared camera image and supplied the image prediction and its confidence to the software that combined the image and acoustic assessments.
 
 \subsubsection*{EfficientNet-Lite0}
 
@@ -2227,7 +2224,7 @@ The Keras model contains its own rescaling and normalization layers, so it recei
 
 EfficientNet-Lite0 is a variant of EfficientNet-B0 adapted for mobile and edge devices (\hyperlink{cite.liu2020}{Liu, 2020}). It keeps the stage layout of B0, with the same block counts, kernel sizes, strides and channel widths, and a 1280-channel final convolution. It removes the squeeze-and-excitation modules and replaces swish with ReLU6, which makes the network easier to quantize. Its stem and final convolution are also left unscaled.
 
-This study loaded a pretrained feature-extraction version from TensorFlow Hub and kept it frozen. Its input was scaled to the range 0 to 1, and it returns a vector of 1280 values, so no additional pooling was needed. The model has 3,414,305 parameters, of which 1,281 in the dense layer were trained. An L2 penalty of 0.001 was applied to the weights of the dense layer.
+This study loaded a pretrained feature-extraction version from TensorFlow Hub and kept it frozen. Its input was scaled to the range 0 to 1, and it returns a vector of 1280 values, so no additional pooling was needed. The model has 3,414,305 parameters, of which 1,281 in the dense layer were trained. An L2 penalty of 0.001 was applied to the weights of the dense layer. EfficientNet-Lite0 provided a direct comparison with EfficientNet-B0 for use on the handheld device. Both models processed the same rind photographs and summarized each image in 1,280 values. Lite0 used simpler operations and omitted the step that adjusts the emphasis of individual feature maps for each photograph. Its pretrained feature extractor produced the 1,280 values directly, and a classification layer was trained on the watermelon labels. Both models were also evaluated after conversion to the reduced-precision format used for deployment, allowing the study to compare their predictions in the form intended for the device.
 
 \subsubsection*{ShuffleNetV1}
 
@@ -2240,7 +2237,7 @@ This study loaded a pretrained feature-extraction version from TensorFlow Hub an
 
 ShuffleNetV1 lowers the cost of the 1\ensuremath{\times}1 convolutions, which dominate the computation of efficient networks, by replacing them with group convolutions. A channel shuffle operation lets information pass between the groups (\hyperlink{cite.zhang2018}{Zhang et al., 2018}). Each unit contains a 1\ensuremath{\times}1 group convolution, a channel shuffle, a 3\ensuremath{\times}3 depthwise convolution, and a second 1\ensuremath{\times}1 group convolution, with batch normalization throughout and ReLU after the first convolution. The bottleneck width of a unit is one quarter of its output channels. In a unit with stride 1, the input is added to the output. In a unit with stride 2, a 3\ensuremath{\times}3 stride-2 average pooling of the input is concatenated with the output instead. This study used 3 groups. The network has a 3\ensuremath{\times}3 stride-2 stem of 24 filters followed by 3\ensuremath{\times}3 stride-2 max pooling, and then three stages of 4, 8 and 4 units with 240, 480 and 960 output channels at resolutions of 12\ensuremath{\times}12, 6\ensuremath{\times}6 and 3\ensuremath{\times}3. The first 1\ensuremath{\times}1 convolution of the first unit is not grouped because its input has only 24 channels.
 
-The network was trained from scratch with the input scaled to the range \ensuremath{-}1 to 1. The backbone has 929,208 parameters, and the dense layer adds 961.
+The network was trained from scratch with the input scaled to the range \ensuremath{-}1 to 1. The backbone has 929,208 parameters, and the dense layer adds 961. ShuffleNetV1 was used to determine how well an image model could learn visual patterns directly from the study’s labeled rind photographs. Its filters were trained from scratch. Within each block, separate groups processed different feature maps. The model then rearranged the maps so that the next groups received information from several earlier groups. During training, an incorrect prediction could lead to adjustments throughout the network, from the filters examining local rind patterns to the final layer assigning the ripeness label. This gave the study a comparison with the models that used fixed, pretrained filters.
 
 \subsubsection*{ShuffleNetV2}
 
@@ -2253,7 +2250,7 @@ The network was trained from scratch with the input scaled to the range \ensurem
 
 ShuffleNetV2 was designed using practical guidelines about memory access cost and parallelism, which led to equal channel widths in the convolutions of a unit, no group convolutions, and fewer element-wise operations (\hyperlink{cite.ma2018}{Ma et al., 2018}). Each basic unit splits its input channels into two halves. One half is passed through unchanged, and the other goes through a 1\ensuremath{\times}1 convolution, a 3\ensuremath{\times}3 depthwise convolution and a second 1\ensuremath{\times}1 convolution, with batch normalization and ReLU. The two halves are concatenated and a channel shuffle follows. The first unit of each stage downsamples. In this unit both branches receive the full input, the left branch applies a 3\ensuremath{\times}3 stride-2 depthwise convolution and a 1\ensuremath{\times}1 convolution, the right branch applies a 1\ensuremath{\times}1 convolution, a 3\ensuremath{\times}3 stride-2 depthwise convolution and a 1\ensuremath{\times}1 convolution, and the branches are concatenated and shuffled. The network has the same stem as ShuffleNetV1, then three stages of 4, 8 and 4 units with 116, 232 and 464 output channels at resolutions of 12\ensuremath{\times}12, 6\ensuremath{\times}6 and 3\ensuremath{\times}3, and a final 1\ensuremath{\times}1 convolution to 1024 channels. It has no addition-based skip connections.
 
-The network was trained from scratch with the input scaled to the range \ensuremath{-}1 to 1. The backbone has 1,269,784 parameters, and the dense layer adds 1,025.
+The network was trained from scratch with the input scaled to the range \ensuremath{-}1 to 1. The backbone has 1,269,784 parameters, and the dense layer adds 1,025. ShuffleNetV2 was trained on the same rind photographs as ShuffleNetV1. In a typical block, one half of the feature maps passed forward unchanged while the other half underwent further filtering. The two halves were then joined and shuffled, giving the next block access to both the earlier patterns and the newly processed information. The ripe and unripe labels guided the training of both the filters and the final classifier. Using the same training and test sets for both ShuffleNet versions allowed their different ways of processing the maps to be evaluated on the same fruit images.
 
 \subsubsection*{SqueezeNet v1.1}
 
@@ -2266,7 +2263,7 @@ The network was trained from scratch with the input scaled to the range \ensurem
 
 SqueezeNet reduces the number of parameters by building the network from fire modules (\hyperlink{cite.iandola2016}{Iandola et al., 2016}). A fire module contains a 1\ensuremath{\times}1 squeeze convolution, followed by an expand layer in which 1\ensuremath{\times}1 and 3\ensuremath{\times}3 convolutions run in parallel and their outputs are concatenated. Version 1.1 starts with a 3\ensuremath{\times}3 stride-2 convolution of 64 filters instead of the 7\ensuremath{\times}7 convolution of 96 filters used in the original version, followed by 3\ensuremath{\times}3 stride-2 max pooling. Eight fire modules follow, with max pooling after the first pair and after the second pair. The squeeze layers have 16, 16, 32, 32, 48, 48, 64 and 64 filters, and each expand branch has 64, 64, 128, 128, 192, 192, 256 and 256 filters. The module outputs therefore have 128, 128, 256, 256, 384, 384, 512 and 512 channels, and the backbone outputs 5\ensuremath{\times}5\ensuremath{\times}512 features. All convolutions use ReLU, and the network has neither batch normalization nor skip connections.
 
-The network was assembled layer by layer and loaded with published ImageNet weights, which were frozen. The input was converted to BGR channel order and the ImageNet channel means were subtracted, without scaling. The backbone has 722,496 parameters, and the dense layer adds 513 trainable parameters.
+The network was assembled layer by layer and loaded with published ImageNet weights, which were frozen. The input was converted to BGR channel order and the ImageNet channel means were subtracted, without scaling. The backbone has 722,496 parameters, and the dense layer adds 513 trainable parameters. SqueezeNet v1.1 was evaluated as another way to keep the image classifier small enough for a portable device. As a rind photograph passed through each Fire module, one branch combined responses at the same position, while a second branch included responses from neighboring positions. This allowed a location on the rind to be represented both by its local appearance and by the pattern immediately around it. The final maps were averaged into 512 values, and the classification layer learned how those values corresponded to the ripe and unripe labels. Its classification results and converted model size were compared with those of the other compact architectures.
 
 % Scope the temporary page layout and its baseline to this landscape page.
 \begingroup
@@ -2294,23 +2291,21 @@ Figure~\ref{fig:audio-classification-pipeline-882} presents the audio classifica
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.37674\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19097\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21181\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.22049\linewidth-2\tabcolsep\relax}}
-\caption{Distribution of the Watermelon Thump Recordings}\label{tab:distribution-of-the-watermelon-thump-recordings-886}\\
+\begin{wholethesistable}
+\caption{Distribution of the Watermelon Thump Recordings}\label{tab:distribution-of-the-watermelon-thump-recordings-886}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{\dimexpr 0.37674\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19097\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21181\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.22049\linewidth-2\tabcolsep\relax}}
 \noalign{{\color[HTML]{000000}\hrule height 1.5pt}}
 {\bfseries \textbf{Set}} & {\bfseries \textbf{Ripe}} & {\bfseries \textbf{Unripe}} & {\bfseries \textbf{Total}} \\
 \hline
-\endfirsthead
-\noalign{{\color[HTML]{000000}\hrule height 1.5pt}}
-{\bfseries \textbf{Set}} & {\bfseries \textbf{Ripe}} & {\bfseries \textbf{Unripe}} & {\bfseries \textbf{Total}} \\
-\hline
-\endhead
 Train (original) & 124 & 271 & 395 \\
 Train (augmented copies) & 248 & 542 & 790 \\
 Train (total) & 372 & 813 & 1,185 \\
 Test & 31 & 68 & 99 \\
 Total (original recordings) & 155 & 339 & 494 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 Table~\ref{tab:distribution-of-the-watermelon-thump-recordings-886} shows the distribution of the watermelon thump recordings used for training and testing. The 494 recordings comprised 155 ripe and 339 unripe recordings, which were divided into training and test sets in an 80\% to 20\% proportion, stratified by ripeness so that both sets kept the same class proportions. The training set contained 395 original recordings, each of which was given two noise-augmented copies, for a total of 1,185 training samples (372 ripe and 813 unripe). The test set contained 99 original recordings (31 ripe and 68 unripe) and was not augmented. The classifiers were trained on the 31 acoustic features described in Section 3.6.2, whose definitions and formulas are provided in Table~\ref{app:table-B1} in \hyperref[app:section-B]{Appendix~B}.
@@ -2327,6 +2322,7 @@ Each of the seven classifiers described in Section 3.7.1.1 was trained in two st
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1.5pt}
+\Needspace{165pt}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.23611\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26389\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18056\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.31944\linewidth-2\tabcolsep\relax}}
 \caption{Hyperparameter Search Space for Acoustic Classifiers}\label{tab:hyperparameter-search-space-for-acoustic-classif-893}\\
 \hline
@@ -2338,44 +2334,44 @@ Each of the seven classifiers described in Section 3.7.1.1 was trained in two st
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
 \endhead
 Naive Bayes & var\_\allowbreak{}smoothing & 10\textsuperscript{-}\textsuperscript{9} & 200 log-spaced values, 10\textsuperscript{-}\textsuperscript{1}\textsuperscript{2} to 10\textsuperscript{-}\textsuperscript{6} \\
-Support Vector Machine & C & 1.0 & Log-uniform, 10\textsuperscript{-}\textsuperscript{3} to 10\textsuperscript{3} \\
- & kernel & rbf & linear, rbf, poly, sigmoid \\
- & gamma & scale & Log-uniform, 10\textsuperscript{-}\textsuperscript{4} to 10\textsuperscript{1} \\
- & degree & 3 & 2, 3, 4, 5 \\
- & coef0 & 0.0 & 0.0, 0.1, 0.5, 1.0 \\
+Support Vector Machine & C & 1.0 & Log-uniform, 10\textsuperscript{-}\textsuperscript{3} to 10\textsuperscript{3} \\*
+ & kernel & rbf & linear, rbf, poly, sigmoid \\*
+ & gamma & scale & Log-uniform, 10\textsuperscript{-}\textsuperscript{4} to 10\textsuperscript{1} \\*
+ & degree & 3 & 2, 3, 4, 5 \\*
+ & coef0 & 0.0 & 0.0, 0.1, 0.5, 1.0 \\*
  & class\_\allowbreak{}weight & None & None, balanced \\
-Decision Tree & max\_\allowbreak{}depth & None & 2–8, 10, 12, 15, 20, 25, None \\
- & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 2, 3, 4, 5, 7, 10, 15, 20, 30 \\
- & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 1, 2, 3, 4, 5, 7, 10, 15 \\
- & criterion & gini & gini, entropy, log\_\allowbreak{}loss \\
- & max\_\allowbreak{}features & None & sqrt, log2, None, 0.5, 0.7, 0.9 \\
+Decision Tree & max\_\allowbreak{}depth & None & 2–8, 10, 12, 15, 20, 25, None \\*
+ & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 2, 3, 4, 5, 7, 10, 15, 20, 30 \\*
+ & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 1, 2, 3, 4, 5, 7, 10, 15 \\*
+ & criterion & gini & gini, entropy, log\_\allowbreak{}loss \\*
+ & max\_\allowbreak{}features & None & sqrt, log2, None, 0.5, 0.7, 0.9 \\*
  & class\_\allowbreak{}weight & None & None, balanced \\
-Random Forest & n\_\allowbreak{}estimators & 100 & 50, 100, 150, 200, 300, 400, 500, 700, 1000 \\
- & max\_\allowbreak{}depth & None & 3–8, 10, 12, 15, 20, None \\
- & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 2, 3, 5, 7, 10, 15, 20 \\
- & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 1, 2, 3, 4, 5, 7, 10 \\
- & max\_\allowbreak{}features & sqrt & sqrt, log2, None, 0.3, 0.5, 0.7, 0.9 \\
- & bootstrap & True & True, False \\
+Random Forest & n\_\allowbreak{}estimators & 100 & 50, 100, 150, 200, 300, 400, 500, 700, 1000 \\*
+ & max\_\allowbreak{}depth & None & 3–8, 10, 12, 15, 20, None \\*
+ & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 2, 3, 5, 7, 10, 15, 20 \\*
+ & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 1, 2, 3, 4, 5, 7, 10 \\*
+ & max\_\allowbreak{}features & sqrt & sqrt, log2, None, 0.3, 0.5, 0.7, 0.9 \\*
+ & bootstrap & True & True, False \\*
  & class\_\allowbreak{}weight & None & None, balanced, balanced\_\allowbreak{}subsample \\
-XGBoost & n\_\allowbreak{}estimators & 100 & 50, 100, 150, 200, 300, 400, 500, 700, 1000 \\
- & max\_\allowbreak{}depth & 6 & 2–8, 10 \\
- & learning\_\allowbreak{}rate & 0.3 & Log-uniform, 0.005 to 0.5 \\
- & subsample & 1.0 & 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 \\
- & colsample\_\allowbreak{}bytree & 1.0 & 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 \\
- & colsample\_\allowbreak{}bylevel & 1.0 & 0.5, 0.7, 0.9, 1.0 \\
- & min\_\allowbreak{}child\_\allowbreak{}weight & 1 & 1, 2, 3, 5, 7, 10 \\
- & gamma & 0 & 0, 0.01, 0.05, 0.1, 0.3, 0.5, 1.0 \\
- & reg\_\allowbreak{}alpha & 0 & 0, 0.001, 0.01, 0.1, 1, 5 \\
+XGBoost & n\_\allowbreak{}estimators & 100 & 50, 100, 150, 200, 300, 400, 500, 700, 1000 \\*
+ & max\_\allowbreak{}depth & 6 & 2–8, 10 \\*
+ & learning\_\allowbreak{}rate & 0.3 & Log-uniform, 0.005 to 0.5 \\*
+ & subsample & 1.0 & 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 \\*
+ & colsample\_\allowbreak{}bytree & 1.0 & 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 \\*
+ & colsample\_\allowbreak{}bylevel & 1.0 & 0.5, 0.7, 0.9, 1.0 \\*
+ & min\_\allowbreak{}child\_\allowbreak{}weight & 1 & 1, 2, 3, 5, 7, 10 \\*
+ & gamma & 0 & 0, 0.01, 0.05, 0.1, 0.3, 0.5, 1.0 \\*
+ & reg\_\allowbreak{}alpha & 0 & 0, 0.001, 0.01, 0.1, 1, 5 \\*
  & reg\_\allowbreak{}lambda & 1 & 0.1, 0.5, 1, 2, 5, 10 \\
-Logistic Regression & C & 1.0 & Log-uniform, 10\textsuperscript{-}\textsuperscript{4} to 10\textsuperscript{3} \\
- & penalty & l2 & l1, l2, elasticnet \\
- & solver & lbfgs & liblinear, saga \\
- & l1\_\allowbreak{}ratio & None & 0.0, 0.15, 0.3, 0.5, 0.7, 0.85, 1.0 \\
+Logistic Regression & C & 1.0 & Log-uniform, 10\textsuperscript{-}\textsuperscript{4} to 10\textsuperscript{3} \\*
+ & penalty & l2 & l1, l2, elasticnet \\*
+ & solver & lbfgs & liblinear, saga \\*
+ & l1\_\allowbreak{}ratio & None & 0.0, 0.15, 0.3, 0.5, 0.7, 0.85, 1.0 \\*
  & class\_\allowbreak{}weight & None & None, balanced \\
-K-Nearest Neighbors & n\_\allowbreak{}neighbors & 5 & Odd values from 1 to 31 \\
- & weights & uniform & uniform, distance \\
- & metric & minkowski & euclidean, manhattan, minkowski, chebyshev \\
- & p & 2 & 1, 2, 3 \\
+K-Nearest Neighbors & n\_\allowbreak{}neighbors & 5 & Odd values from 1 to 31 \\*
+ & weights & uniform & uniform, distance \\*
+ & metric & minkowski & euclidean, manhattan, minkowski, chebyshev \\*
+ & p & 2 & 1, 2, 3 \\*
  & leaf\_\allowbreak{}size & 30 & 10, 20, 30, 40, 50, 70, 100 \\
 \hline
 \end{longtable}
@@ -2409,16 +2405,13 @@ The eight image architectures described in Section 3.7.1.2 were trained on the r
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.14}
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-2pt\relax}!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}}
-\caption{Distribution of the watermelon rind images}\label{tab:distribution-of-the-watermelon-rind-images-928}\\
+\begin{wholethesistable}
+\caption{Distribution of the watermelon rind images}\label{tab:distribution-of-the-watermelon-rind-images-928}
+\small
+\begin{tabular}{!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-2pt\relax}!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}>{\centering\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1pt\relax}!{\textcolor[HTML]{F8F8F8}{\vrule width 1pt}}}
 \noalign{{\color[HTML]{000000}\hrule height 1.5pt}}
 {\bfseries \textbf{Set}} & {\bfseries \textbf{Ripe}} & {\bfseries \textbf{Unripe}} & {\bfseries \textbf{Total}} \\
 \hline
-\endfirsthead
-\noalign{{\color[HTML]{000000}\hrule height 1.5pt}}
-{\bfseries \textbf{Set}} & {\bfseries \textbf{Ripe}} & {\bfseries \textbf{Unripe}} & {\bfseries \textbf{Total}} \\
-\hline
-\endhead
 Train & 202 & 186 & 388 \\
 \noalign{{\color[HTML]{F8F8F8}\hrule height 1pt}}
 Validation & 25 & 23 & 48 \\
@@ -2427,7 +2420,8 @@ Test & 25 & 24 & 49 \\
 \noalign{{\color[HTML]{F8F8F8}\hrule height 1pt}}
 Total & 252 & 233 & 485 \\
 \hline
-\end{longtable}
+\end{tabular}
+\end{wholethesistable}
 \endgroup
 
 Table~\ref{tab:distribution-of-the-watermelon-rind-images-928} illustrates the distribution of watermelon rind images for training, validation, and testing. The 485 photographs comprised 252 ripe and 233 unripe images. The images were divided into training, validation, and test sets in approximately 80\%, 10\%, and 10\% proportions. The training set contained 388 images (202 ripe and 186 unripe), the validation set contained 48 (25 ripe and 23 unripe), and the test set contained 49 (25 ripe and 24 unripe). Stratifying the split by ripeness kept both classes represented in similar proportions across the three sets. All runs used the same split.
@@ -2476,11 +2470,11 @@ Performance was measured using accuracy, precision, recall, and F1-score, with t
 
 Because the test set contained only 31 ripe recordings, a single misclassified ripe sample changes recall by about 3.2 percentage points. To show how much the scores could vary by chance, 95\% confidence intervals were computed for accuracy and F1-score by resampling the test set with replacement 2,000 times. Differences between classifiers that fell within these intervals were not treated as meaningful on their own.
 
-To assess the effect of augmentation, the tuned classifiers were also evaluated on six noisy versions of the test set, containing real and brown noise at 30, 25, and 20 dB, created using background noise drawn only from the test recordings (Section 3.6.4). The results were compared with those of the same classifiers trained without augmentation, since the clean test set alone cannot show whether training on noisy copies improves robustness to noise. Lower SNRs were not tested because the thump detection itself becomes unreliable below 20 dB, as shown in the sensitivity test.
+To assess the effect of augmentation, the tuned classifiers were also evaluated on six noisy versions of the test set, containing real and brown noise at 30, 25, and 20 dB, using background sound drawn only from the test recordings for the real-noise condition and synthetically generated brown noise for the other condition (Section~\ref{sec:audio-augmentation}). The results were compared with those of the same classifiers trained without augmentation, since the clean test set alone cannot show whether training on noisy copies improves robustness to noise. Lower SNRs were not tested because the thump detection itself becomes unreliable below 20 dB, as shown in the sensitivity test.
 
 The model for deployment was selected based on its F1-score on the test set, its memory footprint, and whether it could be converted into C code for on-device inference on the ESP32-S3, since the classifier must run entirely on the microcontroller. The tuned classifiers were converted into C header files using the micromlgen library, which supported five of the seven: XGBoost could not be converted, and K-Nearest Neighbors is not supported, since it would require the entire training set to be stored on the device. The predictions of each exported model were compared against the Python model on all test samples to confirm that the conversion preserved its behavior. Each exported model was then compiled for the ESP32-S3 to confirm that it fit within the device’s memory, and the flash memory it added beyond a baseline program was measured.
 
-The feature importances of the tree-based classifiers (Decision Tree, Random Forest, and XGBoost) were also examined to identify which features contributed most to their predictions. This was done to check whether the classifiers relied on acoustic characteristics of the thump response or on features that could reflect differences in the recording environment between the market and farm collection sites, given the difference in background noise identified in Section 3.6.4.
+The feature importances of the tree-based classifiers (Decision Tree, Random Forest, and XGBoost) were also examined to identify which features contributed most to their predictions. This was done to check whether the classifiers relied on acoustic characteristics of the thump response or on features that could reflect differences in the recording environment between the market and farm collection sites, given the difference in background noise identified in Section~\ref{sec:snr-analysis}.
 
 \subsubsection*{Image Model Testing}
 
@@ -2495,5 +2489,30 @@ To examine how image preparation affected the results, each prepared test photog
 The eight retained configurations were converted to TensorFlow Lite with 8-bit integer inputs and outputs. A representative set of 100 prepared training images was sampled without replacement to calibrate the conversion. The saved weights were converted with augmentation and dropout disabled. Each model was exported as a TensorFlow Lite file and a C array.
 
 Each converted model was tested on the same 49 prepared images. The input scale and zero point converted the RGB values to integers, and the output scale and zero point were used to recover the unripe score. Predictions were assigned at the same 0.5 cutoff.
+
+\subsection{Testing Documentation}
+
+Photographs were taken during field testing at the Balubal farm to document the procedure. Figure~\ref{fig:field-testing} shows the device placed on a watermelon during assessment, Figure~\ref{fig:device-output} shows a classification result displayed on the device screen, and Figure~\ref{fig:cut-verification} shows an assessed watermelon being cut open to establish the ground truth.
+
+\begin{figure}[htbp]
+  \caption{Field Testing}
+  \label{fig:field-testing}
+  \centering
+  \includegraphics[trim=0 639.86 0 204.19,clip,width=.82\linewidth,height=.60\textheight,keepaspectratio]{figures/field-testing.jpg}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Device Output Screens}
+  \label{fig:device-output}
+  \centering
+  \includegraphics[width=.90\linewidth,height=.60\textheight,keepaspectratio]{figures/device-output.png}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Ground Truth Verification}
+  \label{fig:cut-verification}
+  \centering
+  \includegraphics[trim=0 307.73 0 385.37,clip,width=.82\linewidth,height=.60\textheight,keepaspectratio]{figures/cut-verification.jpg}
+\end{figure}
 
 \end{thesisprose}

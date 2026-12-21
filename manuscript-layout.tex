@@ -1,0 +1,32 @@
+% Page and table layout for the manuscript
+\usepackage{needspace}
+\makeatletter
+% lscape globally sets the output dimensions, even inside a geometry group.
+\AddToHook{cmd/restoregeometry/after}{%
+  \global\@colht=\textheight\relax
+  \global\@colroom=\textheight\relax
+  \global\vsize=\textheight\relax}
+\@ifpackageloaded{tocloft}{%
+  \cftsetpnumwidth{2.5em}
+  \cftsetrmarg{3.5em}
+  \renewcommand{\cftsubsubsecnumwidth}{4.5em}
+}{}
+% Match the folio position on the opening pages of lists and references.
+\renewcommand{\ps@plain}{%
+  \def\@oddhead{\hfil\normalfont\thepage}%
+  \let\@evenhead\@oddhead
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+% Single-page tables stay with their captions, in reading order.
+\newenvironment{wholethesistable}{%
+  \par\addvspace{9pt}\noindent
+  \begin{minipage}{\linewidth}
+  \setstretch{1}\centering
+  \captionsetup{type=table,font={normalsize,stretch=1.15},skip=6pt}%
+}{%
+  \end{minipage}\par\addvspace{9pt}%
+}

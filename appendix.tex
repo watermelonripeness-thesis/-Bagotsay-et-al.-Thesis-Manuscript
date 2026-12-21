@@ -81,22 +81,23 @@
 \end{figure}
 
 \begin{figure}[htbp]
-\appendixexhibit{figure}{A10}{Friction hinge assembly}
+\appendixexhibit{figure}{A9}{Friction hinge assembly}
 {\centering 
 \includegraphics[width=0.980\linewidth,height=.66\textheight,keepaspectratio]{\detokenize{figures/appendix-A10-1.png}}\par}
 \end{figure}
 
-\thesisappendix{B}{Acoustic Feature Definitions and Specifications}
+\begingroup\setstretch{1}\thesisappendix{B}{Acoustic Feature Definitions and Specifications}
 
 \FloatBarrier
 \appendixexhibit{table}{B1}{Acoustic Feature Definitions and Specifications}
 \begingroup
-\small
+\footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.36}
+\setlength{\extrarowheight}{3pt}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.33000\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.45000\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.20600\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.34400\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.45000\linewidth-2\tabcolsep\relax}}
 \hline
 {\bfseries \textbf{Feature Name}} & {\bfseries \textbf{Description}} & {\bfseries \textbf{Specification /\allowbreak{} Formula}} \\
 \noalign{{\color[HTML]{000000}\hrule height 1pt}}
@@ -110,44 +111,56 @@ spectral\_\allowbreak{}bandwidth & Spread of the spectrum around the spectral ce
 spectral\_\allowbreak{}rolloff & Frequency below which 85\% of the spectral energy lies. & \(f_{roll} = \min_{}f(R):\sum_{k \leq R}^{}{}S(k) \geq 0.85\sum_{k}^{}{}S(k)\), averaged across frames \\
 zero\_\allowbreak{}crossing\_\allowbreak{}rate & Rate at which the signal changes sign. Higher values indicate noisier or higher-frequency content. & \(ZCR = \frac{1}{N}\sum_{n = 1}^{N - 1}{}1\lbrack x(n)x(n - 1) < 0\rbrack\), averaged across frames \\
 rms & Root mean square energy, indicating the loudness of the thump. & \(RMS = \sqrt{\frac{1}{N}\sum_{n = 0}^{N - 1}x(n)^{2}}\), averaged across frames \\
-mfcc1\_\allowbreak{}mean & Average overall log energy of the thump across the Mel bands. & \(\mu_{0} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(0)\) \\
+mfcc1\_\allowbreak{}mean & Average overall log energy of the thump across the Mel bands. & \(\mu_{0} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(0)\) \\*
 mfcc1\_\allowbreak{}std & Variation in overall energy within the thump window. & \(\sigma_{0} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(0) - \mu_{0})^{2}}\) \\
-mfcc2\_\allowbreak{}mean & Average balance of energy between low and high frequencies (spectral tilt). & \(\mu_{1} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(1)\) \\
+mfcc2\_\allowbreak{}mean & Average balance of energy between low and high frequencies (spectral tilt). & \(\mu_{1} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(1)\) \\*
 mfcc2\_\allowbreak{}std & Variation in spectral tilt within the thump window. & \(\sigma_{1} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(1) - \mu_{1})^{2}}\) \\
-mfcc3\_\allowbreak{}mean & Average energy of the middle frequencies relative to the low and high ends. & \(\mu_{2} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(2)\) \\
+mfcc3\_\allowbreak{}mean & Average energy of the middle frequencies relative to the low and high ends. & \(\mu_{2} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(2)\) \\*
 mfcc3\_\allowbreak{}std & Variation in the mid-frequency balance within the thump window. & \(\sigma_{2} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(2) - \mu_{2})^{2}}\) \\
-mfcc4\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{3} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(3)\) \\
+mfcc4\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{3} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(3)\) \\*
 mfcc4\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{3} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(3) - \mu_{3})^{2}}\) \\
-mfcc5\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{4} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(4)\) \\
+mfcc5\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{4} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(4)\) \\*
 mfcc5\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{4} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(4) - \mu_{4})^{2}}\) \\
-mfcc6\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{5} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(5)\) \\
+mfcc6\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{5} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(5)\) \\*
 mfcc6\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{5} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(5) - \mu_{5})^{2}}\) \\
-mfcc7\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{6} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(6)\) \\
+mfcc7\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{6} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(6)\) \\*
 mfcc7\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{6} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(6) - \mu_{6})^{2}}\) \\
-mfcc8\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{7} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(7)\) \\
+mfcc8\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{7} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(7)\) \\*
 mfcc8\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{7} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(7) - \mu_{7})^{2}}\) \\
-mfcc9\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{8} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(8)\) \\
+mfcc9\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{8} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(8)\) \\*
 mfcc9\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{8} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(8) - \mu_{8})^{2}}\) \\
-mfcc10\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{9} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(9)\) \\
+mfcc10\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{9} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(9)\) \\*
 mfcc10\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{9} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(9) - \mu_{9})^{2}}\) \\
-mfcc11\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{10} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(10)\) \\
+mfcc11\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{10} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(10)\) \\*
 mfcc11\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{10} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(10) - \mu_{10})^{2}}\) \\
-mfcc12\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{11} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(11)\) \\
+mfcc12\_\allowbreak{}mean & Average finer detail of the spectral envelope. & \(\mu_{11} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(11)\) \\*
 mfcc12\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{11} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(11) - \mu_{11})^{2}}\) \\
-mfcc13\_\allowbreak{}mean & Average finest detail of the spectral envelope captured. & \(\mu_{12} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(12)\) \\
+mfcc13\_\allowbreak{}mean & Average finest detail of the spectral envelope captured. & \(\mu_{12} = \frac{1}{T}\sum_{t = 1}^{T}{}c_{t}(12)\) \\*
 mfcc13\_\allowbreak{}std & Variation of this detail within the thump window. & \(\sigma_{12} = \sqrt{\frac{1}{T}\sum_{t = 1}^{T}(c_{t}(12) - \mu_{12})^{2}}\) \\
 \hline
 \end{longtable}
 \endgroup
 
-\textit{Note.} \(S(k)\) is the magnitude of frequency bin \(k\), \(f(k)\) is its frequency in hertz, \(x(n)\) is the \(n\)-th sample of a frame, \(N\) is the number of samples per frame, and \(T\) is the number of frames in the thump window. The MFCC of frame \(t\) is computed as
+\noindent\begin{minipage}{\linewidth}
+\textit{Note.} \(S(k)\) is the magnitude of frequency bin \(k\), \(f(k)\) is its frequency in hertz, \(x(n)\) is the \(n\)-th sample of a frame, \(N\) is the number of samples per frame, and \(T\) is the number of frames in the thump window. For frame \(t\), the \(m\)-th Mel-frequency cepstral coefficient is
+\[
+  c_t(m) = \alpha_m \sum_{j=1}^{M} L_{t,j}
+  \cos\!\left(\frac{\pi m(j-\tfrac{1}{2})}{M}\right),
+  \qquad m=0,\ldots,12,
+\]
+where \(M\) is the number of Mel filters, \(L_{t,j}\) is the log energy of filter \(j\) in frame \(t\), and \(\alpha_m\) is the normalization factor of the discrete cosine transform.
+\end{minipage}\par\endgroup
 
 \thesisappendix{C}{Acoustic Model Training and Validation Results}
 
 \begin{figure}[htbp]
 \appendixexhibit{figure}{C1}{Cross-Validation F1-Scores of the Sampled Decision Tree Configurations by Maximum Depth}
 {\centering 
-\includegraphics[width=0.980\linewidth,height=.66\textheight,keepaspectratio]{\detokenize{figures/cross-validation-f1-scores-by-maximum-depth.png}}\par}
+\IfFileExists{figures/cross-validation-f1-scores-by-maximum-depth.png}{%
+  \includegraphics[width=.98\linewidth,height=.66\textheight,keepaspectratio]{figures/cross-validation-f1-scores-by-maximum-depth.png}%
+}{%
+  \includegraphics[width=.98\linewidth,height=.66\textheight,keepaspectratio]{figures/cross-validation-f1-scores-by-maximum-depth.png.png}%
+}\par}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -342,12 +355,13 @@ K-Nearest Neighbors & Without aug. & 0.967 & 0.967 & 0.967 & 0.967 & 0.967 & 0.9
 \end{landscape}
 
 \FloatBarrier
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
 \begin{landscape}
 \appendixexhibit{table}{E2}{Per-Sample Inference Time in Milliseconds of Image Preprocessing, Image Inference, Acoustic DSP \& Decision Tree, and Fused Decision, (46 Attempts, 43 Watermelons)}
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.12}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.05907\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19368\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16209\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16071\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13462\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13187\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15797\linewidth-2\tabcolsep\relax}}
@@ -381,6 +395,7 @@ K-Nearest Neighbors & Without aug. & 0.967 & 0.967 & 0.967 & 0.967 & 0.967 & 0.9
 20 & 1,728.191 ms & 15,218.783 ms & 16,946.975 ms & 6.529 ms & 0.070 ms & 16,953.574 ms \\
 21 & 1,722.102 ms & 15,226.186 ms & 16,948.287 ms & 6.508 ms & 0.062 ms & 16,954.857 ms \\
 22 & 1,723.941 ms & 15,189.547 ms & 16,913.488 ms & 6.517 ms & 0.056 ms & 16,920.062 ms \\
+\pagebreak[4]
 23 & 1,713.019 ms & 15,154.438 ms & 16,867.457 ms & 6.466 ms & 0.060 ms & 16,873.984 ms \\
 24 & 1,721.554 ms & 15,223.553 ms & 16,945.107 ms & 5.330 ms & 0.057 ms & 16,950.494 ms \\
 25 & 1,713.506 ms & 15,144.998 ms & 16,858.504 ms & 6.519 ms & 0.057 ms & 16,865.080 ms \\
@@ -409,13 +424,14 @@ K-Nearest Neighbors & Without aug. & 0.967 & 0.967 & 0.967 & 0.967 & 0.967 & 0.9
 \end{longtable}
 \endgroup
 \end{landscape}
+\restoregeometry
 
-\FloatBarrier
+\clearpage
 \appendixexhibit{table}{E3}{Signal-to-Noise Ratio When the Device Is Off the Watermelon (25 Trials)}
 \begingroup
-\footnotesize
+\small
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.25}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep\relax}}
@@ -456,12 +472,12 @@ K-Nearest Neighbors & Without aug. & 0.967 & 0.967 & 0.967 & 0.967 & 0.967 & 0.9
 \end{longtable}
 \endgroup
 
-\FloatBarrier
+\clearpage
 \appendixexhibit{table}{E4}{Signal-to-Noise Ratio When the Device Is On the Watermelon (25 Trials)}
 \begingroup
-\footnotesize
+\small
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.25}
 \setlength{\arrayrulewidth}{1.5pt}
 \def\LTcaptype{uncaptionedgrid}
 \begin{longtable}{>{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep\relax}}
@@ -683,7 +699,7 @@ Source: \hyperlink{cite.brooke1996}{Brooke, J. (1996)}. SUS: A “quick and dirt
 
 \FloatBarrier
 \begin{landscape}
-\appendixexhibit{table}{F1}{System Usability Scale Tally per Questions}
+\appendixexhibit{table}{F1}{System Usability Scale Tally by Question}
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -2260,52 +2276,61 @@ Department Head &  \\
 \includepdf[noautoscale,pages={4},pagecommand={\thispagestyle{empty}},picturecommand={\setlength{\unitlength}{1bp}\put(294.04,522.60){\hyperlink{cite.brooke1996}{\phantom{\rule{49.79bp}{9.41bp}}}}}]{figures/appendix-records.pdf}
 \includepdf[noautoscale,pages={5},pagecommand={\thispagestyle{empty}}]{figures/appendix-records.pdf}
 \includepdf[noautoscale,pages={6},pagecommand={\thispagestyle{empty}},picturecommand={\setlength{\unitlength}{1bp}\put(139.99,134.28){\hyperlink{cite.brooke1996}{\phantom{\rule{65.99bp}{9.97bp}}}}}]{figures/appendix-records.pdf}
+\includepdf[pages=-,noautoscale,pagecommand={\thispagestyle{empty}}]{figures/appendix-f-responses.pdf}
 
 \clearpage
-\FloatBarrier\begin{landscape}
-\appendixexhibit{table}{F1}{System Usability Scale Tally per Questions}
+\FloatBarrier
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\begin{landscape}
+\appendixexhibit{table}{F1}{System Usability Scale Tally by Question}
 \begingroup
-\footnotesize
+\setstretch{1}\fontsize{10}{11.6}\selectfont
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\arrayrulewidth}{1.125pt}
-\def\LTcaptype{uncaptionedgrid}
-\begin{longtable}{|>{\centering\arraybackslash}p{\dimexpr 0.08446\linewidth-2\tabcolsep-2.25pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.35618\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.09058\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.08201\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.10404\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.09302\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.11628\linewidth-2\tabcolsep-1.125pt\relax}|>{\centering\arraybackslash}p{\dimexpr 0.07344\linewidth-2\tabcolsep-1.125pt\relax}|}
-\hline
-\cellcolor[HTML]{CFE2F3}{\bfseries Number} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.35618\linewidth-2\tabcolsep-1.125pt\relax}|}{\cellcolor[HTML]{CFE2F3}{\bfseries Questions}} & \cellcolor[HTML]{CFE2F3}{\bfseries 1} & \cellcolor[HTML]{CFE2F3}{\bfseries 2} & \cellcolor[HTML]{CFE2F3}{\bfseries 3} & \cellcolor[HTML]{CFE2F3}{\bfseries 4} & \cellcolor[HTML]{CFE2F3}{\bfseries 5} & \cellcolor[HTML]{CFE2F3}{\bfseries Total Row} \\
-\cline{3-7}
-\endfirsthead
-\hline
-\cellcolor[HTML]{CFE2F3}{\bfseries Number} & \multicolumn{1}{>{\centering\arraybackslash}p{\dimexpr 0.35618\linewidth-2\tabcolsep-1.125pt\relax}|}{\cellcolor[HTML]{CFE2F3}{\bfseries Questions}} & \cellcolor[HTML]{CFE2F3}{\bfseries 1} & \cellcolor[HTML]{CFE2F3}{\bfseries 2} & \cellcolor[HTML]{CFE2F3}{\bfseries 3} & \cellcolor[HTML]{CFE2F3}{\bfseries 4} & \cellcolor[HTML]{CFE2F3}{\bfseries 5} & \cellcolor[HTML]{CFE2F3}{\bfseries Total Row} \\
-\cline{3-7}
-\endhead
-\multicolumn{1}{|>{\raggedright\arraybackslash}p{\dimexpr 0.08446\linewidth-2\tabcolsep-2.25pt\relax}|}{\cellcolor[HTML]{CFE2F3}} & \cellcolor[HTML]{CFE2F3} & \cellcolor[HTML]{F4CCCC}Strongly Disagree & \cellcolor[HTML]{FCE5CD}Disagree & \cellcolor[HTML]{CCCCCC}Neither Agree nor Disagree & \cellcolor[HTML]{FFE599}Agree & \cellcolor[HTML]{B6D7A8}Strongly Agree & \multicolumn{1}{>{\raggedright\arraybackslash}p{\dimexpr 0.07344\linewidth-2\tabcolsep-1.125pt\relax}|}{\cellcolor[HTML]{CFE2F3}} \\
-\hline
+\renewcommand{\arraystretch}{1.08}
+\noindent\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight},center}
+\begin{tabular}{%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+  >{\hspace{0pt}\raggedright\arraybackslash}p{\dimexpr 0.47\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}%
+  >{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}%
+}
+\toprule
+\rowcolor[HTML]{CFE2F3}
+\textbf{Number} & \textbf{Questions} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{Total Row} \\
+ & & \cellcolor[HTML]{F4CCCC}Strongly Disagree & \cellcolor[HTML]{FCE5CD}Disagree & \cellcolor[HTML]{CCCCCC}Neither Agree nor Disagree & \cellcolor[HTML]{FFE599}Agree & \cellcolor[HTML]{B6D7A8}Strongly Agree & \\
+\midrule
 1 & I think that I would like to use this system frequently. \textit{(Sa akong hunahuna, gusto nako nga gamiton kanunay kini nga sistema.)} & 0 & 0 & 5 & 15 & 0 & 20 \\
-\hline
+\midrule
 2 & I found the system unnecessarily complex. \textit{(Para nako, mas komplikado ang sistema kaysa gikinahanglan.)} & 3 & 17 & 0 & 0 & 0 & 20 \\
-\hline
+\midrule
 3 & I thought the system was easy to use. \textit{(Para nako, sayon ra gamiton ang sistema.)} & 0 & 0 & 0 & 17 & 3 & 20 \\
-\hline
+\midrule
 4 & I think that I would need the support of a technical person to be able to use this system. \textit{(Sa akong hunahuna, kinahanglan nako ang tabang sa usa ka tawo nga adunay teknikal nga kahibalo aron magamit nako kini nga sistema.)} & 0 & 19 & 1 & 0 & 0 & 20 \\
-\hline
+\midrule
 5 & I found the various functions in this system were well integrated. \textit{(Para nako, maayo ang pagkahiusa sa nagkalainlaing mga gimbuhaton niini nga sistema.)} & 0 & 0 & 1 & 15 & 4 & 20 \\
-\hline
+\midrule
 6 & I thought there was too much inconsistency in this system. \textit{(Para nako, daghan kaayong dili magkatakdo sa paagi sa paglihok niini nga sistema.)} & 3 & 10 & 7 & 0 & 0 & 20 \\
-\hline
+\midrule
 7 & I would imagine that most people would learn to use this system very quickly. \textit{(Sa akong hunahuna, kadaghanan sa mga tawo dali ra kaayong makakat-on sa paggamit niini nga sistema.)} & 0 & 0 & 0 & 20 & 0 & 20 \\
-\hline
+\midrule
 8 & I found the system very cumbersome to use. \textit{(Para nako, hasol kaayo gamiton ang sistema.)} & 4 & 15 & 1 & 0 & 0 & 20 \\
-\hline
+\midrule
 9 & I felt very confident using the system. \textit{(Kompyansa kaayo ko sa akong paggamit sa sistema.)} & 0 & 0 & 0 & 20 & 0 & 20 \\
-\hline
+\midrule
 10 & I needed to learn a lot of things before I could get going with this system. \textit{(Kinahanglan pa nako nga makat-on og daghang butang sa dili pa ko makasugod sa paggamit niini nga sistema.)} & 3 & 17 & 0 & 0 & 0 & 20 \\
-\hline
-\multicolumn{2}{|>{\centering\arraybackslash}p{\dimexpr 0.44064\linewidth-2\tabcolsep-2.25pt\relax}|}{\cellcolor[HTML]{CFE2F3}Total Column} & 10 & 42 & 15 & 123 & 10 & 200 \\
-\hline
-\end{longtable}
+\midrule
+\rowcolor[HTML]{CFE2F3}
+\multicolumn{2}{l}{\textbf{Total Column}} & 10 & 42 & 15 & 123 & 10 & 200 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
 \endgroup
 \end{landscape}
+\restoregeometry
 
 
 
